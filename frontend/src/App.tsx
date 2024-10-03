@@ -1,11 +1,10 @@
-import './App.css';
-import { Routes, Route } from 'react-router-dom';
+import { Route, Routes } from "react-router-dom";
+import Homepage from "./pages/Homepage";
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<h1>Mainpage</h1>} />
-      <Route path="/discover" element={<h1>discover</h1>} />
+      <Route path="/" element={<Homepage />} />
     </Routes>
   );
 }
