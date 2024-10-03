@@ -1,7 +1,7 @@
-import Hero from '../components/layout/Hero';
-import FeaturedMovie from '../components/FeaturedMovie';
-import MovieCard from '../components/cards/MovieCard';
-import ActorCard from '../components/cards/ActorCard';
+import Hero from "../components/layout/Hero";
+import FeaturedMovie from "../components/FeaturedMovie";
+import MovieCard from "../components/cards/MovieCard";
+import ActorCard from "../components/cards/ActorCard";
 
 export default function Homepage() {
   return (
