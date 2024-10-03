@@ -4,9 +4,12 @@ import App from './App.tsx';
 import './index.css';
 import Navbar from './components/layout/Navbar.tsx';
 import Footer from './components/layout/Footer.tsx';
+import { BrowserRouter as Router } from 'react-router-dom';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+        <Router basename="/project2">
+
     <div className="flex flex-col min-h-screen">
       <Navbar />
       <main className="flex-grow">
@@ -14,5 +17,7 @@ createRoot(document.getElementById('root')!).render(
       </main>
       <Footer />
     </div>
+    </Router>
+
   </StrictMode>,
 );
