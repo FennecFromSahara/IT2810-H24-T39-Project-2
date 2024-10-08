@@ -27,7 +27,7 @@ export default function MovieCard({
         <img src={posterUrl} alt={`${title} Poster`} />
       </CardContent>
       <CardFooter>
-        <StarFilledIcon />
+        <StarFilledIcon color="orange" />
         {rating}/5
       </CardFooter>
     </Card>
