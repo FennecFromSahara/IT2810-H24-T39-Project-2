@@ -19,12 +19,15 @@ export default function MovieCard({
   posterUrl,
 }: MovieCardProps) {
   return (
-    <Card>
+    <Card className="w-full">
       <CardHeader>
         <CardTitle>{title}</CardTitle>
       </CardHeader>
       <CardContent>
-        <img src={posterUrl} alt={`${title} Poster`} />
+        <div className="bg-gray-300 w-full h-64 flex items-center justify-center">
+          temporary poster for poster {posterUrl}
+        </div>
+        {/* <img src={posterUrl} alt={`${title} Poster`} /> */}
       </CardContent>
       <CardFooter>
         <StarFilledIcon color="orange" />
