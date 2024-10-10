@@ -1,23 +1,18 @@
 import Hero from "../components/layout/Hero";
 import FeaturedMovie from "../components/FeaturedMovie";
-import MovieCard from "../components/cards/MovieCard";
 import ActorCard from "../components/cards/ActorCard";
+import TopRatedMovies from "@/components/hero-sections/TopRatedMovies";
+import NewestMovies from "@/components/hero-sections/NewestMovies";
 
 export default function Homepage() {
   return (
     <div>
       <FeaturedMovie />
-      <Hero>
-        <h1>Popular Movies</h1>
-        <MovieCard />
-      </Hero>
+      <TopRatedMovies />
       <Hero>
         <ActorCard />
       </Hero>
-      <Hero>
-        <h1>New Movies</h1>
-        <MovieCard />
-      </Hero>
+      <NewestMovies />
     </div>
   );
 }
