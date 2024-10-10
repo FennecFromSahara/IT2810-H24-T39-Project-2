@@ -1,8 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  MagnifyingGlassIcon as Search,
-  HamburgerMenuIcon as DropdownIcon,
-} from "@radix-ui/react-icons";
+import { Menu, Search } from "lucide-react";
 
 export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState(false);
@@ -73,7 +70,7 @@ export default function Navbar() {
         </div>
         {/* Mobile Menu Icon */}
         <div className="md:hidden ml-auto">
-          <DropdownIcon
+          <Menu
             className={`${
               openDropdown ? "rotate-90" : "rotate-0"
             } transform transition-transform duration-200 text-white hover:cursor-pointer`}
