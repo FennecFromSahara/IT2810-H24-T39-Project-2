@@ -7,6 +7,23 @@ interface HeroProps {
   backgroundImage?: string;
 }
 
-export default function Hero({ children, className }: HeroProps) {
-  return <div className={cn("px-16 pb-4", className)}>{children}</div>;
+export default function Hero({
+  children,
+  className,
+  backgroundImage,
+}: HeroProps) {
+  return (
+    <div
+      style={
+        backgroundImage
+          ? {
+              backgroundImage: `linear-gradient(to right, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0)), url(${backgroundImage})`,
+            }
+          : {}
+      }
+      className={cn("px-16 pb-4", className)}
+    >
+      {children}
+    </div>
+  );
 }

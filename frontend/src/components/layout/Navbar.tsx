@@ -33,7 +33,10 @@ export default function Navbar() {
         </a>
         {/* Desktop Navigation */}
         <nav className="hidden md:flex space-x-6 mr-6">
-          <a href="#" className="hover:text-gray-300">
+          <a
+            href={`${import.meta.env.BASE_URL}discover`}
+            className="hover:text-gray-300"
+          >
             Discover
           </a>
           <a href="#" className="hover:text-gray-300">
@@ -96,7 +99,10 @@ export default function Navbar() {
             />
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
           </div>
-          <a href="#" className="hover:text-gray-300">
+          <a
+            href={`${import.meta.env.BASE_URL}discover`}
+            className="hover:text-gray-300"
+          >
             Discover
           </a>
           <a href="#" className="hover:text-gray-300">

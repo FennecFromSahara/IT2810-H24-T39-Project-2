@@ -11,7 +11,7 @@ export interface Movie {
 export const movies: Movie[] = [
   {
     id: 1,
-    posterUrl: '/posters/inception.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'Inception',
     rating: 4.8,
     releaseDate: '2010-07-16',
@@ -21,7 +21,7 @@ export const movies: Movie[] = [
   },
   {
     id: 2,
-    posterUrl: '/posters/the-godfather.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'The Godfather',
     rating: 4.9,
     releaseDate: '1972-03-24',
@@ -31,7 +31,7 @@ export const movies: Movie[] = [
   },
   {
     id: 3,
-    posterUrl: '/posters/the-dark-knight.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'The Dark Knight',
     rating: 4.7,
     releaseDate: '2008-07-18',
@@ -41,7 +41,7 @@ export const movies: Movie[] = [
   },
   {
     id: 4,
-    posterUrl: '/posters/pulp-fiction.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'Pulp Fiction',
     rating: 4.6,
     releaseDate: '1994-10-14',
@@ -51,7 +51,7 @@ export const movies: Movie[] = [
   },
   {
     id: 5,
-    posterUrl: '/posters/fight-club.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'Fight Club',
     rating: 4.5,
     releaseDate: '1999-10-15',
@@ -61,7 +61,7 @@ export const movies: Movie[] = [
   },
   {
     id: 6,
-    posterUrl: '/posters/forrest-gump.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'Forrest Gump',
     rating: 4.7,
     releaseDate: '1994-07-06',
@@ -71,7 +71,7 @@ export const movies: Movie[] = [
   },
   {
     id: 7,
-    posterUrl: '/posters/the-matrix.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'The Matrix',
     rating: 4.6,
     releaseDate: '1999-03-31',
@@ -81,7 +81,7 @@ export const movies: Movie[] = [
   },
   {
     id: 8,
-    posterUrl: '/posters/interstellar.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'Interstellar',
     rating: 4.8,
     releaseDate: '2014-11-07',
@@ -91,7 +91,7 @@ export const movies: Movie[] = [
   },
   {
     id: 9,
-    posterUrl: '/posters/the-shawshank-redemption.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'The Shawshank Redemption',
     rating: 4.9,
     releaseDate: '1994-09-23',
@@ -101,7 +101,7 @@ export const movies: Movie[] = [
   },
   {
     id: 10,
-    posterUrl: '/posters/avatar.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'Avatar',
     rating: 4.4,
     releaseDate: '2009-12-18',
@@ -111,7 +111,7 @@ export const movies: Movie[] = [
   },
   {
     id: 11,
-    posterUrl: '/posters/parasite.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'Parasite',
     rating: 4.8,
     releaseDate: '2019-05-30',
@@ -121,7 +121,7 @@ export const movies: Movie[] = [
   },
   {
     id: 12,
-    posterUrl: '/posters/whiplash.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'Whiplash',
     rating: 4.5,
     releaseDate: '2014-10-10',
@@ -131,7 +131,7 @@ export const movies: Movie[] = [
   },
   {
     id: 13,
-    posterUrl: '/posters/the-lord-of-the-rings.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'The Lord of the Rings: The Return of the King',
     rating: 4.9,
     releaseDate: '2003-12-17',
@@ -141,18 +141,20 @@ export const movies: Movie[] = [
   },
   {
     id: 14,
-    posterUrl: '/posters/the-lion-king.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'The Lion King',
     rating: 4.3,
     releaseDate: '2019-07-19',
     duration: '1h 58m',
     description:
       'After the murder of his father, a young lion prince flees his kingdom only to learn the true meaning of responsibility and bravery.',
-  },
-  {
+
+  }
+  , {
     id: 15,
-    posterUrl: '/posters/joker.jpg',
-    title: 'Joker',
+    title: "Batman",
+
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     rating: 4.6,
     releaseDate: '2019-10-04',
     duration: '2h 2m',
@@ -161,7 +163,7 @@ export const movies: Movie[] = [
   },
   {
     id: 16,
-    posterUrl: '/posters/avengers-infinity-war.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'Avengers: Infinity War',
     rating: 4.7,
     releaseDate: '2018-04-27',
@@ -171,7 +173,7 @@ export const movies: Movie[] = [
   },
   {
     id: 17,
-    posterUrl: '/posters/titanic.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'Titanic',
     rating: 4.5,
     releaseDate: '1997-12-19',
@@ -181,7 +183,7 @@ export const movies: Movie[] = [
   },
   {
     id: 18,
-    posterUrl: '/posters/black-panther.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
     title: 'Black Panther',
     rating: 4.6,
     releaseDate: '2018-02-16',
@@ -191,7 +193,8 @@ export const movies: Movie[] = [
   },
   {
     id: 19,
-    posterUrl: '/posters/get-out.jpg',
+    posterUrl: 'https://i.scdn.co/image/ab67616d0000b273a883e26f90ab617c91b90e56',
+
     title: 'Get Out',
     rating: 4.4,
     releaseDate: '2017-02-24',
