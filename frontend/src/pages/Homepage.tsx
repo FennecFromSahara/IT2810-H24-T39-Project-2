@@ -1,8 +1,8 @@
 import FeaturedMovie from "../components/hero-sections/FeaturedMovie";
 import TopRatedMovies from "@/components/hero-sections/TopRatedMovies";
 import NewestMovies from "@/components/hero-sections/NewestMovies";
-import { movies } from "../../../backend/movies.ts";
 import TopActors from "@/components/hero-sections/TopActors";
+import { movies } from "../../../backend/src/data/movies";
 
 export default function Homepage() {
   return (

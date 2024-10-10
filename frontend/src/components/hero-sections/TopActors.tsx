@@ -1,6 +1,6 @@
 import Hero from "../layout/Hero";
 import ActorCard from "../cards/ActorCard";
-import { actors } from "../../../../backend/actors.ts";
+import { actors } from "../../../../backend/src/data/actors";
 
 const topActors = actors.slice(0, 4);
 

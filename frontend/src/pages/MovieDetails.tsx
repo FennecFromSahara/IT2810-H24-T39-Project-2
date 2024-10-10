@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import { movies } from "../../../backend/movies.ts";
+import { movies } from "../../../backend/src/data/movies";
 import Hero from "@/components/layout/Hero";
 import { Star, Calendar, Clock } from "lucide-react";
 
