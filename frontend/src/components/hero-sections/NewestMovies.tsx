@@ -1,6 +1,6 @@
 import Hero from "@/components/layout/Hero";
 import MovieCard from "@/components/cards/MovieCard";
-import { movies } from "../../../../backend/movies.ts";
+import { movies } from "../../../../backend/src/data/movies";
 
 const newestMovies = movies
   .sort(
