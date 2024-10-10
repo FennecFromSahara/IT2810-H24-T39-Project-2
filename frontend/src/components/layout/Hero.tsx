@@ -1,11 +1,12 @@
 import { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 interface HeroProps {
   children: ReactNode;
+  className?: string;
+  backgroundImage?: string;
 }
 
-export default function Hero({ children }: HeroProps) {
-  return (
-    <div className="bg-gray-100 p-8 rounded-lg shadow-lg mb-6">{children}</div>
-  );
+export default function Hero({ children, className }: HeroProps) {
+  return <div className={cn("px-16 pb-4", className)}>{children}</div>;
 }

@@ -1,8 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  MagnifyingGlassIcon as Search,
-  HamburgerMenuIcon as DropdownIcon,
-} from "@radix-ui/react-icons";
+import { Menu, Search } from "lucide-react";
 
 export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState(false);
@@ -36,9 +33,6 @@ export default function Navbar() {
         </a>
         {/* Desktop Navigation */}
         <nav className="hidden md:flex space-x-6 mr-6">
-          <a href="/" className="hover:text-gray-300">
-            Home
-          </a>
           <a href="#" className="hover:text-gray-300">
             Discover
           </a>
@@ -76,7 +70,7 @@ export default function Navbar() {
         </div>
         {/* Mobile Menu Icon */}
         <div className="md:hidden ml-auto">
-          <DropdownIcon
+          <Menu
             className={`${
               openDropdown ? "rotate-90" : "rotate-0"
             } transform transition-transform duration-200 text-white hover:cursor-pointer`}
@@ -102,9 +96,6 @@ export default function Navbar() {
             />
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
           </div>
-          <a href="/" className="hover:text-gray-300">
-            Home
-          </a>
           <a href="#" className="hover:text-gray-300">
             Discover
           </a>
