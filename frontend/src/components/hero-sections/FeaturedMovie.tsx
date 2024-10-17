@@ -18,7 +18,7 @@ export default function FeaturedMovie({
   return (
     <Hero
       backgroundImage={backgroundImage}
-      className="h-[70vh] w-full flex items-end bg-gray-100 md:pb-24"
+      className="h-[70vh] w-full flex items-end bg-gray-100 md:pb-24 bg-no-repeat bg-cover bg-center "
     >
       <div className="container">
         <h1 className="text-4xl md:text-6xl font-bold text-black mb-4">
