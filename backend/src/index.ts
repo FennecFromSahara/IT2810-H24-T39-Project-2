@@ -4,7 +4,7 @@ import { typeDefs } from './schema';
 import { resolvers } from './resolvers';
 
 const app: Application = express();
-const PORT = process.env.PORT || 3001; // port 3001 following the project description
+const PORT = process.env.PORT || 3001;
 
 // Middleware
 app.use(express.json());
