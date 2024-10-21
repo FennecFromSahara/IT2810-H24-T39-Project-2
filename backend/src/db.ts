@@ -4,13 +4,13 @@ dotenv.config();
 
 // Create a connection pool with database credentials
 export const pool = new Pool({
-  user: 'postgres',
-  host: 'it2810-39.idi.ntnu.no',
-  database: 'imdb',
-  password: process.env.DB_PASSWORD, // Use environment variables for security
-  port: 5432,
+  user: process.env.DB_USER,
+  host: process.env.DB_HOST,
+  database: process.env.DB_NAME,
+  password: process.env.DB_PASS,
+  port: process.env.DB_PORT ? parseInt(process.env.DB_PORT) : 5432,
   ssl: {
-    rejectUnauthorized: false, // Ensure SSL connection
+    rejectUnauthorized: false,
   },
 });
 
