@@ -1,18 +1,13 @@
 import { useParams } from "react-router-dom";
 import Hero from "@/components/layout/Hero";
 import { Star, Calendar, Clock } from "lucide-react";
-import { useMovies } from "@/hooks/useMovies";
+import { useMovie } from "@/hooks/getMovie";
 
 export default function MovieDetails() {
   const { id } = useParams<{ id: string }>();
   const movieId = parseInt(id || "", 10);
-  const { movies, loading, error } = useMovies({
-    search: "",
-    sortBy: "id",
-    sortOrder: "asc",
-    page: 1,
-    limit: 1,
-  });
+
+  const { movie, loading, error } = useMovie({ id: movieId });
 
   if (loading) {
     return (
@@ -29,8 +24,6 @@ export default function MovieDetails() {
       </div>
     );
   }
-
-  const movie = movies.find((m) => m.id === movieId);
 
   if (!movie) {
     return (
@@ -66,7 +59,7 @@ export default function MovieDetails() {
 
             <div className="flex items-center mb-4">
               <Star className="w-5 h-5 text-yellow-500 mr-2" />
-              <span className="text-gray-800">{movie.imdbRating}/5</span>
+              <span className="text-gray-800">{movie.imdbRating}/10</span>
             </div>
 
             <div className="flex items-center mb-4">

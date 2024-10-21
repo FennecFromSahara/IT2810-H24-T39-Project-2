@@ -1,36 +1,35 @@
-import {
-  Card,
-  CardHeader,
-  CardFooter,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "../ui/card";
 import { Actor } from "@/lib/types";
 
-export default function ActorCard({ actor }: { actor: Actor }) {
+interface ActorCardProps {
+  actor: Actor;
+}
+
+export default function ActorCard({ actor }: ActorCardProps) {
   return (
-    <Card className="actor-card shadow-md border rounded-lg overflow-hidden bg-white">
-      <CardHeader className="p-4">
-        <div className="bg-gray-300 w-full h-64 flex items-center justify-center">
-          <img
-            src={actor.photoUrl}
-            alt={`${actor.fullname} Poster`}
-            className="w-full h-full object-cover"
-          />
+    <div className="bg-white rounded-lg shadow-md p-4">
+      {actor.photoUrl ? (
+        <img
+          src={actor.photoUrl}
+          alt={actor.fullname}
+          className="w-full h-48 object-cover rounded-t-lg"
+        />
+      ) : (
+        <div className="w-full h-48 bg-gray-200 flex items-center justify-center rounded-t-lg">
+          <span>No Image</span>
         </div>
-      </CardHeader>
-      <CardContent className="p-4">
-        <CardTitle className="actor-name text-xl font-bold">
-          {actor.fullname}
-        </CardTitle>
-        <CardDescription className="actor-bio text-gray-700">
-          {actor.bio}
-        </CardDescription>
-      </CardContent>
-      <CardFooter className="p-4">
-        <div className="text-sm text-gray-500">More info...</div>
-      </CardFooter>
-    </Card>
+      )}
+      <div className="mt-4">
+        <h2 className="text-xl font-semibold">{actor.fullname}</h2>
+        {actor.bio && <p className="text-gray-600 mt-2">{actor.bio}</p>}
+        <div className="mt-2">
+          <h3 className="font-semibold">Movies:</h3>
+          <ul className="list-disc list-inside">
+            {actor.movieActors.map((ma) => (
+              <li key={ma.movieId}>{ma.movie.title}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
   );
 }

@@ -26,7 +26,7 @@ export default function MovieCard({ movie }: { movie: Movie }) {
           {/* Rating */}
           <div className="flex items-center text-yellow-500 mb-2">
             <Star className="fill-current w-5 h-5" />
-            <span className="ml-1 text-gray-700">{movie.imdbRating}/5</span>
+            <span className="ml-1 text-gray-700">{movie.imdbRating}/10</span>
           </div>
 
           {/* Release Date */}

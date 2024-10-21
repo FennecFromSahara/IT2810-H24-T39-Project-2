@@ -11,6 +11,15 @@ const GET_ACTORS = gql`
         movie {
           id
           title
+          posterUrl
+          imdbRating
+          plot
+          releaseYear
+          duration
+        }
+        actor {
+          id
+          fullname
         }
       }
     }

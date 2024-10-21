@@ -56,6 +56,20 @@ export const movieResolvers = {
       try {
         const movie = await prisma.movie.findUnique({
           where: { id: args.id },
+          include: {
+            country: true,
+            movieActors: {
+              include: {
+                actor: true,
+              },
+            },
+            movieGenres: {
+              include: {
+                genre: true,
+              },
+            },
+            reviews: true,
+          },
         });
         return movie;
       } catch (err) {

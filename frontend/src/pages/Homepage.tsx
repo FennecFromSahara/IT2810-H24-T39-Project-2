@@ -32,9 +32,9 @@ export default function Homepage() {
   return (
     <>
       <FeaturedMovie movie={movies[0]} />
-      <TopRatedMovies movies={movies} />
-      <TopActors actors={actors} />
-      <NewestMovies movies={movies} />
+      <TopRatedMovies movies={movies.slice(0, 4)} />
+      <TopActors actors={actors.slice(0, 4)} />
+      <NewestMovies movies={movies.slice(0, 4)} />
     </>
   );
 }
