@@ -1,4 +1,4 @@
-import useIMDBStore from "../../store/IMDBStore";
+import useIMDBStore from "../../lib/store/IMDBStore";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export default function Pagination() {
