@@ -1,9 +1,9 @@
 import { IResolvers } from '@graphql-tools/utils';
-import { movies } from './data/movies';
+import { pool } from './db';
 
 export const resolvers: IResolvers = {
   Query: {
-    movies: (
+    movies: async (
       _: unknown,
       args: {
         search?: string;
@@ -13,64 +13,52 @@ export const resolvers: IResolvers = {
         limit?: number;
       }
     ) => {
-      let filteredMovies = movies;
+      let query = 'SELECT * FROM Movie';
+      const values: string[] = [];
 
-      // Search
+      // Search filtering
       if (args.search) {
-        const searchLower = args.search.toLowerCase();
-        filteredMovies = filteredMovies.filter((movie) =>
-          movie.title.toLowerCase().includes(searchLower)
-        );
+        query += ` WHERE LOWER(title) LIKE $1`;
+        values.push(`%${args.search.toLowerCase()}%`);
       }
 
       // Sorting
       if (args.sortBy) {
-        filteredMovies = filteredMovies.sort((a, b) => {
-          if (
-            a[args.sortBy as keyof typeof a] < b[args.sortBy as keyof typeof b]
-          ) {
-            return args.sortOrder === 'desc' ? 1 : -1;
-          }
-          if (
-            a[args.sortBy as keyof typeof a] > b[args.sortBy as keyof typeof b]
-          ) {
-            return args.sortOrder === 'desc' ? -1 : 1;
-          }
-          return 0;
-        });
+        query += ` ORDER BY ${args.sortBy}`;
+        if (args.sortOrder === 'desc') {
+          query += ' DESC';
+        } else {
+          query += ' ASC';
+        }
       }
 
       // Pagination
       const page = args.page || 1;
       const limit = args.limit || 10;
-      const start = (page - 1) * limit;
-      const end = start + limit;
+      const offset = (page - 1) * limit;
 
-      return filteredMovies.slice(start, end);
-    },
-    movie: (_: unknown, args: { id: string }) => {
-      return movies.find((movie) => movie.id === Number(args.id));
-    },
-  },
-  Mutation: {
-    addMovie: (
-      _: unknown,
-      args: {
-        title: string;
-        rating: number;
-        posterUrl: string;
-        releaseDate: string;
-        duration: string;
-        description: string;
+      query += ` LIMIT $${values.length + 1} OFFSET $${values.length + 2}`;
+      values.push(limit.toString(), offset.toString());
+
+      try {
+        const result = await pool.query(query, values);
+        return result.rows;
+      } catch (err) {
+        console.error(err);
+        throw new Error('Failed to fetch movies from database');
       }
-    ) => {
-      const newMovie = {
-        id: movies.length + 1,
-        ...args,
-      };
-      movies.push(newMovie);
-      return newMovie;
     },
-    // Implement additional mutations as needed
+
+    movie: async (_: unknown, args: { id: string }) => {
+      try {
+        const result = await pool.query('SELECT * FROM Movie WHERE id = $1', [
+          args.id,
+        ]);
+        return result.rows[0];
+      } catch (err) {
+        console.error(err);
+        throw new Error('Failed to fetch movie');
+      }
+    },
   },
 };
