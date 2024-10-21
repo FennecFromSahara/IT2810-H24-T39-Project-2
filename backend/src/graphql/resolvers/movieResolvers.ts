@@ -1,0 +1,86 @@
+import { PrismaClient, Prisma } from '@prisma/client';
+
+interface Context {
+  prisma: PrismaClient;
+}
+
+export const movieResolvers = {
+  Query: {
+    movies: async (
+      _: unknown,
+      args: {
+        search?: string;
+        sortBy?: keyof Prisma.MovieOrderByWithRelationInput;
+        sortOrder?: Prisma.SortOrder;
+        page?: number;
+        limit?: number;
+      },
+      context: Context
+    ) => {
+      const { prisma } = context;
+      const {
+        search,
+        sortBy = 'title',
+        sortOrder = 'asc',
+        page = 1,
+        limit = 10,
+      } = args;
+
+      const skip = (page - 1) * limit;
+
+      try {
+        const movies = await prisma.movie.findMany({
+          where: search
+            ? {
+                title: {
+                  contains: search,
+                  mode: 'insensitive',
+                },
+              }
+            : {},
+          orderBy: {
+            [sortBy]: sortOrder,
+          },
+          skip,
+          take: limit,
+        });
+        return movies;
+      } catch (err) {
+        console.error(err);
+        throw new Error('Failed to fetch movies from database');
+      }
+    },
+
+    movie: async (_: unknown, args: { id: number }, context: Context) => {
+      const { prisma } = context;
+      try {
+        const movie = await prisma.movie.findUnique({
+          where: { id: args.id },
+        });
+        return movie;
+      } catch (err) {
+        console.error(err);
+        throw new Error('Failed to fetch movie');
+      }
+    },
+  },
+
+  Mutation: {
+    addMovie: async (
+      _: unknown,
+      args: Prisma.MovieCreateInput,
+      context: Context
+    ) => {
+      const { prisma } = context;
+      try {
+        const movie = await prisma.movie.create({
+          data: args,
+        });
+        return movie;
+      } catch (err) {
+        console.error(err);
+        throw new Error('Failed to add movie');
+      }
+    },
+  },
+};

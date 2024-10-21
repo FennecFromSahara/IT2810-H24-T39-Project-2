@@ -1,9 +1,10 @@
-import express, { Application } from 'express';
+import express from 'express';
 import { ApolloServer } from 'apollo-server-express';
-import { typeDefs } from './schema';
-import { resolvers } from './resolvers';
+import { typeDefs } from './graphql/schema';
+import { resolvers } from './graphql/resolvers/index';
+import { prisma } from './prisma/client';
 
-const app: Application = express();
+const app = express();
 const PORT = process.env.PORT || 3001;
 
 // Middleware
@@ -13,6 +14,7 @@ app.use(express.json());
 const server = new ApolloServer({
   typeDefs,
   resolvers,
+  context: () => ({ prisma }),
 });
 
 // Start Apollo Server
