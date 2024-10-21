@@ -4,11 +4,11 @@ export const typeDefs = gql`
   type Movie {
     id: ID!
     title: String!
-    rating: Float!
-    posterUrl: String!
-    releaseDate: String!
-    duration: String!
-    description: String!
+    release_year: String!
+    duration: Int!
+    poster_url: String
+    plot: String
+    imdb_rating: String
   }
 
   type Query {
@@ -31,6 +31,5 @@ export const typeDefs = gql`
       duration: String!
       description: String!
     ): Movie!
-    # Add more mutations as needed (e.g., addReview, addRating)
   }
 `;
