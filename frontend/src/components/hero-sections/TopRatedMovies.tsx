@@ -3,11 +3,11 @@ import MovieCard from "@/components/cards/MovieCard";
 import { useMovies } from "@/hooks/useMovies";
 
 export default function TopRatedMovies() {
-  const {
-    movies,
-    loading: moviesLoading,
-    error: moviesError,
-  } = useMovies({ limit: 4, sortBy: "imdbRating", sortOrder: "desc" });
+  const { movies, loading, error } = useMovies({
+    limit: 4,
+    sortBy: "imdbRating",
+    sortOrder: "desc",
+  });
 
   return (
     <Hero className="bg-white">
@@ -15,8 +15,8 @@ export default function TopRatedMovies() {
         Top rated Movies
       </h1>
 
-      {moviesLoading && <p>Loading...</p>}
-      {moviesError && <p>Error loading movies: {moviesError.message}</p>}
+      {loading && <p>Loading...</p>}
+      {error && <p>Error loading movies: {error.message}</p>}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-4">
         {movies.map((movie) => (
           <MovieCard key={movie.id} movie={movie} />
