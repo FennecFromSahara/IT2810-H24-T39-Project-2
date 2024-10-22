@@ -1,15 +1,21 @@
 import Hero from "@/components/layout/Hero";
-import { useMovie } from "@/hooks/getMovie";
+import { useMovies } from "@/hooks/useMovies";
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export default function FeaturedMovie() {
-  const { movie, loading, error } = useMovie({ id: 153 });
+  const { movies, loading, error } = useMovies({
+    limit: 1,
+    sortBy: "imdbRating",
+    sortOrder: "desc",
+  });
+
+  const movie = movies[0];
 
   return (
     <>
       {loading && <p>Loading...</p>}
-      {error && <p>Error loading movies: {error.message}</p>}
+      {error && <p>Error loading movie: {error.message}</p>}
       {movie === null && <p>No movie found</p>}
       <Hero
         backgroundImage={movie?.posterUrl}
