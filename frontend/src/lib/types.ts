@@ -1,0 +1,24 @@
+export type Movie = {
+  id: number;
+  title: string;
+  posterUrl?: string;
+  imdbRating?: string;
+  plot?: string;
+  releaseYear: Date;
+  duration?: number;
+};
+
+export type MovieActor = {
+  movieId: number;
+  actorId: number;
+  movie: Movie;
+  actor: Actor;
+};
+
+export type Actor = {
+  id: number;
+  fullname: string;
+  photoUrl?: string;
+  bio?: string;
+  movieActors: MovieActor[];
+};

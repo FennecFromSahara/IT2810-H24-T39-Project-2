@@ -1,4 +1,4 @@
-import useIMDBStore from "../../store/IMDBStore";
+import useIMDBStore from "../../lib/store/IMDBStore";
 import {
   Search,
   Type,

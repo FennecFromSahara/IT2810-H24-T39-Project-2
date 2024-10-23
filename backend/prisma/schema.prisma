@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Actor {
+  id          Int          @id @default(autoincrement())
+  fullname    String
+  movieActors MovieActor[]
+}
+
+model Country {
+  id     Int     @id @default(autoincrement())
+  name   String
+  movies Movie[]
+}
+
+model Genre {
+  id          Int          @id @default(autoincrement())
+  name        String
+  movieGenres MovieGenre[]
+}
+
+model Movie {
+  id          Int          @id @default(autoincrement())
+  title       String
+  releaseYear DateTime     @db.Date
+  duration    Int?
+  posterUrl   String?
+  plot        String?
+  imdbRating  String?
+  countryId   Int?
+  country     Country?     @relation(fields: [countryId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  movieActors MovieActor[]
+  movieGenres MovieGenre[]
+  reviews     Review[]
+}
+
+model MovieActor {
+  movieId Int
+  actorId Int
+  actor   Actor @relation(fields: [actorId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  movie   Movie @relation(fields: [movieId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([movieId, actorId])
+}
+
+model MovieGenre {
+  movieId Int
+  genreId Int
+  genre   Genre @relation(fields: [genreId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  movie   Movie @relation(fields: [movieId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([movieId, genreId])
+}
+
+model Review {
+  id         Int      @id @default(autoincrement())
+  movieId    Int
+  rating     Int
+  review     String?
+  username   String
+  reviewDate DateTime @db.Date
+  movie      Movie    @relation(fields: [movieId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
