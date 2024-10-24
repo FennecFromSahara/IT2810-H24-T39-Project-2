@@ -14,7 +14,8 @@
     "prisma:migrate": "npx prisma migrate deploy",
     "prisma:push": "prisma db push",
     "prisma:studio": "prisma studio",
-    "seed": "ts-node prisma/seed.ts"
+    "seed": "ts-node prisma/seed.ts",
+    "genbuildstart": "prisma generate && npm run build && npm run start"
   },
   "keywords": [],
   "author": "",

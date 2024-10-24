@@ -74,6 +74,8 @@ export const typeDefs = gql`
     # Add these queries
     actors: [Actor!]!
     actor(id: Int!): Actor
+
+    reviews(movieId: Int!): [Review!]!
   }
 
   input MovieCreateInput {
@@ -86,7 +88,20 @@ export const typeDefs = gql`
     countryId: Int
   }
 
+  input MovieWhereUniqueInput {
+   id: Int!
+  }
+
+  input ReviewCreateInput {
+    rating: Int!
+    review: String
+    username: String!
+    movieId: Int!
+}
+
   type Mutation {
     addMovie(data: MovieCreateInput!): Movie!
+    addReview(data: ReviewCreateInput!): Review!
   }
+
 `;
