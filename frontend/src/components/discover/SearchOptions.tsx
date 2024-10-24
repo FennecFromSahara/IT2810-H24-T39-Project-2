@@ -6,13 +6,26 @@ import {
   Columns3,
   ArrowDownNarrowWide,
 } from "lucide-react";
+import { useState } from "react";
 
 export default function SearchOptions() {
   const {
     setSearchParameters: { setGenre, setSortBy, setTitle, setYear },
   } = useIMDBStore();
 
-  const handleSearch = () => {};
+  // Local state to hold input values
+  const [title, setLocalTitle] = useState("");
+  const [year, setLocalYear] = useState("");
+  const [genre, setLocalGenre] = useState("");
+  const [sortBy, setLocalSortBy] = useState("");
+
+  const handleSearch = () => {
+    // Update the store only when the search button is pressed
+    setTitle(title);
+    setYear(year);
+    setGenre(genre);
+    setSortBy(sortBy);
+  };
 
   const inputdivclass = "m-2";
   const inputclass =
@@ -24,7 +37,6 @@ export default function SearchOptions() {
       <div className="flex flex-col align-middle ">
         <div className={inputdivclass}>
           <label htmlFor="title" className="flex gap-2 items-center">
-            {" "}
             <Type size={20} className="inline" />
             Title
           </label>
@@ -32,31 +44,28 @@ export default function SearchOptions() {
             type="search"
             placeholder="Search movies, TV shows, actors..."
             className={inputclass}
-            onKeyUp={(e) => setTitle(e.currentTarget.value)}
+            onChange={(e) => setLocalTitle(e.currentTarget.value)} // Set local title state
           />
         </div>
         <div className={inputdivclass}>
           <label htmlFor="year" className="flex gap-2 items-center">
-            {" "}
             <Calendar size={20} className="inline" />
             Year
           </label>
-
           <input
             type="search"
             placeholder="Year"
             className={inputclass}
-            onKeyUp={(e) => setYear(e.currentTarget.value)}
+            onChange={(e) => setLocalYear(e.currentTarget.value)} // Set local year state
           />
         </div>
         <div className={inputdivclass}>
           <label htmlFor="genre" className="flex gap-2 items-center">
-            {" "}
             <Columns3 size={20} className="inline" />
             Genre
           </label>
           <select
-            onChange={(e) => setGenre(e.currentTarget.value)}
+            onChange={(e) => setLocalGenre(e.currentTarget.value)} // Set local genre state
             className={inputclass}
           >
             <option value="">None</option>
@@ -71,26 +80,25 @@ export default function SearchOptions() {
           </select>
         </div>
         <div className={inputdivclass}>
-          <label htmlFor="genre" className="flex gap-2 items-center">
-            {" "}
+          <label htmlFor="sortBy" className="flex gap-2 items-center">
             <ArrowDownNarrowWide size={20} className="inline" />
             Sort by
           </label>
           <select
-            onChange={(e) => setSortBy(e.currentTarget.value)}
+            onChange={(e) => setLocalSortBy(e.currentTarget.value)} // Set local sort by state
             className={inputclass}
           >
             <option value="">None</option>
-            <option value="+rating">Rating ASC</option>
-            <option value="-rating">Rating DESC</option>
-            <option value="+year">Year ASC</option>
-            <option value="-year">Year DESC</option>
+            <option value="+imdbRating">Rating ASC</option>
+            <option value="-imdbRating">Rating DESC</option>
+            <option value="+releaseYear">Year ASC</option>
+            <option value="-releaseYear">Year DESC</option>
           </select>
         </div>
 
         <button
           className="m-5 p-2 flex rounded-lg bg-blue-400 text-white justify-center gap-3 align-middle hover:bg-blue-500 items-center w-[100px] mx-auto"
-          onClick={handleSearch}
+          onClick={handleSearch} // Call handleSearch on button click
         >
           Search
           <Search size={20} className="" />

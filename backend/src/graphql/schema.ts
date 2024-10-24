@@ -68,6 +68,7 @@ export const typeDefs = gql`
       sortOrder: String
       page: Int
       limit: Int
+      genre: String
     ): [Movie!]!
     movie(id: Int!): Movie
 

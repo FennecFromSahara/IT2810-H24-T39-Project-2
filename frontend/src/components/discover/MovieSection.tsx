@@ -22,7 +22,7 @@ export default function MovieSection({ movies }: { movies: Movie[] }) {
         }
       >
         {paginatedMovies.map((movie: Movie) => (
-          <MovieCard movie={movie} />
+          <MovieCard key={movie.id} movie={movie} />
         ))}
       </section>
       <Pagination />

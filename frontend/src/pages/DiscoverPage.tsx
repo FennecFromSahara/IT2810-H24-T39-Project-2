@@ -1,9 +1,25 @@
 import SearchOptions from "../components/discover/SearchOptions";
 import MovieSection from "../components/discover/MovieSection";
 import { useMovies } from "@/hooks/useMovies";
+import useIMDBStore from "@/lib/store/IMDBStore";
 
 export default function DiscoverPage() {
-  const { movies, loading, error } = useMovies({ limit: 10 });
+  const {
+    searchParameters: { title, genre, sortby },
+    discoverPagination: { currentPage },
+  } = useIMDBStore();
+
+  const sortOrder = sortby.startsWith("-") ? "desc" : "asc"; // determine sort order
+  const sortbyString = sortby.replace(/^[-+]/, ""); // remove leading '+' or '-'
+
+  const { movies, loading, error } = useMovies({
+    search: title,
+    sortBy: sortbyString,
+    sortOrder: sortOrder,
+    genre: genre,
+    page: currentPage,
+    limit: 10,
+  });
 
   if (loading) {
     return (

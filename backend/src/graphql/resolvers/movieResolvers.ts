@@ -14,6 +14,7 @@ export const movieResolvers = {
         sortOrder?: Prisma.SortOrder;
         page?: number;
         limit?: number;
+        genre?: string;
       },
       context: Context
     ) => {
@@ -24,20 +25,39 @@ export const movieResolvers = {
         sortOrder = 'asc',
         page = 1,
         limit = 10,
+        genre,
       } = args;
 
       const skip = (page - 1) * limit;
 
       try {
         const movies = await prisma.movie.findMany({
-          where: search
-            ? {
-                title: {
-                  contains: search,
-                  mode: 'insensitive',
-                },
-              }
-            : {},
+          where: {
+            AND: [
+              search
+                ? {
+                    title: {
+                      contains: search,
+                      mode: 'insensitive',
+                    },
+                  }
+                : {},
+              genre
+                ? {
+                    movieGenres: {
+                      some: {
+                        genre: {
+                          name: {
+                            equals: genre,
+                            mode: 'insensitive',
+                          },
+                        },
+                      },
+                    },
+                  }
+                : {},
+            ],
+          },
           orderBy: {
             [sortBy]: sortOrder,
           },

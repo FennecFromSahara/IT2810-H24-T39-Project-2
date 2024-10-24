@@ -8,6 +8,7 @@ const GET_MOVIES = gql`
     $sortOrder: String
     $page: Int
     $limit: Int
+    $genre: String
   ) {
     movies(
       search: $search
@@ -15,6 +16,7 @@ const GET_MOVIES = gql`
       sortOrder: $sortOrder
       page: $page
       limit: $limit
+      genre: $genre
     ) {
       id
       title
@@ -33,6 +35,7 @@ interface UseMoviesOptions {
   sortOrder?: string;
   page?: number;
   limit?: number;
+  genre?: string;
 }
 
 interface GetMoviesData {
@@ -49,6 +52,7 @@ export const useMovies = (options?: UseMoviesOptions) => {
         sortOrder: options?.sortOrder || "asc",
         page: options?.page || 1,
         limit: options?.limit || 10,
+        genre: options?.genre || "",
       },
     },
   );
