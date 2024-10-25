@@ -39,7 +39,8 @@ export default function Navbar() {
           >
             Discover
           </a>
-          <a href="#" className="hover:text-gray-300">
+          
+          <a href={`discoverActors`} className="hover:text-gray-300">
             Actors
           </a>
         </nav>
@@ -105,7 +106,8 @@ export default function Navbar() {
           >
             Discover
           </a>
-          <a href="#" className="hover:text-gray-300">
+          
+          <a href={`discoverActors`} className="hover:text-gray-300">
             Actors
           </a>
           <hr className="border-gray-600" />

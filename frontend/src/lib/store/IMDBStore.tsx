@@ -7,11 +7,19 @@ interface IMDBStore {
     setYear: (year: string) => void;
     setGenre: (genres: string) => void;
     setSortBy: (sortby: string) => void;
+    setName: (name: string) => void;
   };
   discoverPagination: {
     currentPage: number;
   };
   setDiscoverPagination: {
+    nextPage: () => void;
+    prevPage: () => void;
+  };
+  actorDiscoverPagination: {
+    currentPage: number;
+  };
+  setActorDiscoverPagination: {
     nextPage: () => void;
     prevPage: () => void;
   };
@@ -22,6 +30,7 @@ interface SearchParameterState {
   year: string;
   genre: string;
   sortby: string;
+  name: string;
 }
 
 const useIMDBStore = create<IMDBStore>()((set) => ({
@@ -30,6 +39,7 @@ const useIMDBStore = create<IMDBStore>()((set) => ({
     year: "",
     genre: "",
     sortby: "",
+    name: "",
   },
   setSearchParameters: {
     setTitle: (title: string) =>
@@ -48,7 +58,12 @@ const useIMDBStore = create<IMDBStore>()((set) => ({
       set((state) => ({
         searchParameters: { ...state.searchParameters, sortby },
       })),
+      setName: (name: string) => 
+      set((state) => ({
+        searchParameters: { ...state.searchParameters, name },
+      })),
   },
+  
   discoverPagination: {
     currentPage: 1,
   },
@@ -69,6 +84,29 @@ const useIMDBStore = create<IMDBStore>()((set) => ({
             state.discoverPagination.currentPage == 1
               ? 1
               : state.discoverPagination.currentPage - 1,
+        },
+      })),
+  },
+  actorDiscoverPagination: {
+    currentPage: 1,
+  },
+  setActorDiscoverPagination: {
+    nextPage: () =>
+      set((state) => ({
+        actorDiscoverPagination: {
+          currentPage:
+            state.actorDiscoverPagination.currentPage === 2
+              ? 2
+              : state.actorDiscoverPagination.currentPage + 1,
+        },
+      })),
+    prevPage: () =>
+      set((state) => ({
+        actorDiscoverPagination: {
+          currentPage:
+            state.actorDiscoverPagination.currentPage === 1
+              ? 1
+              : state.actorDiscoverPagination.currentPage - 1,
         },
       })),
   },
