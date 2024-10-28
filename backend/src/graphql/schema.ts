@@ -89,7 +89,7 @@ export const typeDefs = gql`
   }
 
   input MovieWhereUniqueInput {
-   id: Int!
+    id: Int!
   }
 
   input ReviewCreateInput {
@@ -97,11 +97,10 @@ export const typeDefs = gql`
     review: String
     username: String!
     movieId: Int!
-}
+  }
 
   type Mutation {
     addMovie(data: MovieCreateInput!): Movie!
     addReview(data: ReviewCreateInput!): Review!
   }
-
 `;

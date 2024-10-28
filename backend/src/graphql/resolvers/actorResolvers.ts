@@ -16,7 +16,11 @@ export const actorResolvers = {
     },
   },
   Actor: {
-    movieActors: async (parent: { id: number }, __: unknown, context: Context) => {
+    movieActors: async (
+      parent: { id: number },
+      __: unknown,
+      context: Context
+    ) => {
       const { prisma } = context;
       return prisma.movieActor.findMany({
         where: { actorId: parent.id },

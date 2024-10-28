@@ -4,8 +4,6 @@ import { actorResolvers } from './actorResolvers';
 import { movieActorResolvers } from './movieActorResolvers';
 import { reviewResolvers } from './reviewResolvers';
 
-
-
 export const resolvers = {
   DateTime: DateTimeResolver,
   Query: {

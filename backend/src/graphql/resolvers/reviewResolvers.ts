@@ -8,10 +8,17 @@ export const reviewResolvers = {
   Mutation: {
     addReview: async (
       _: unknown,
-      args: {data: { rating: number, review: string, username: string, movieId: number }},
+      args: {
+        data: {
+          rating: number;
+          review: string;
+          username: string;
+          movieId: number;
+        };
+      },
       context: Context
     ) => {
-      console.log("addReview called");
+      console.log('addReview called');
       console.log(args);
 
       const { prisma } = context;
@@ -34,14 +41,15 @@ export const reviewResolvers = {
         throw new Error('Failed to add review');
       }
     },
-
   },
   Query: {
-    reviews: async (_: unknown, args: { movieid: number }, context: Context) => {
+    reviews: async (
+      _: unknown,
+      args: { movieid: number },
+      context: Context
+    ) => {
       const { prisma } = context;
-      return prisma.review.findMany(
-        { where: { movieId: args.movieid } },
-      );
+      return prisma.review.findMany({ where: { movieId: args.movieid } });
     },
   },
 };
