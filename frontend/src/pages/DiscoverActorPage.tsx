@@ -1,7 +1,5 @@
-
-
-import ActorSearchOptions from '../components/discoverActors/ActorSearchOptions';
-import ActorSection from '../components/discoverActors/ActorSection';
+import ActorSearchOptions from "../components/discoverActors/ActorSearchOptions";
+import ActorSection from "../components/discoverActors/ActorSection";
 
 export default function DiscoverActorsPage() {
   return (
