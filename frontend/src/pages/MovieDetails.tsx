@@ -22,9 +22,10 @@ export default function MovieDetails() {
 
   const { addReview } = useReview();
 
+
+  
   const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
-
     const data: PostReviewData = {
       movieId,
       review: reviewText,
@@ -113,16 +114,13 @@ export default function MovieDetails() {
           </div>
         </div>
       </Hero>
-      {/* Review Section */}
-      <div className="mt-12 p-3">
+      <div className="mt-12 p-3 max-w-[1100px] mx-auto">
         <h2 className="text-2xl font-semibold mb-6">
           Reviews ({movie.reviews.length})
         </h2>
-
-        {/* Review Form */}
         <Card className="mb-8">
           <CardHeader>
-            <CardTitle>Write a Review</CardTitle>
+            <CardTitle className="text-xl">Write review</CardTitle>
           </CardHeader>
           <CardContent>
             <form
@@ -161,7 +159,7 @@ export default function MovieDetails() {
               />
               <button
                 type="submit"
-                className="border rounded-lg w-fit flex p-4 items-center"
+                className="border rounded-lg w-fit flex p-4 items-center hover:bg-gray-50"
               >
                 <Send className="w-4 h-4 mr-2" />
                 Submit Review
@@ -169,8 +167,6 @@ export default function MovieDetails() {
             </form>
           </CardContent>
         </Card>
-
-        {/* Display Reviews */}
         <div className="space-y-6">
           {movie.reviews.map((review) => (
             <Card key={review.id}>
