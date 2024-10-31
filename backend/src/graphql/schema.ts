@@ -69,6 +69,8 @@ export const typeDefs = gql`
       page: Int
       limit: Int
       genre: String
+      startYear: Int
+      endYear: Int
     ): [Movie!]!
     movie(id: Int!): Movie
 

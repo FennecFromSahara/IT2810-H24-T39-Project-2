@@ -2,27 +2,37 @@ import useIMDBStore from "../../lib/store/IMDBStore";
 import {
   Search,
   Type,
-  Calendar,
   Columns3,
   ArrowDownNarrowWide,
+  Calendar,
 } from "lucide-react";
 import { useState } from "react";
+import { Slider } from "@/components/ui/slider";
 
 export default function SearchOptions() {
   const {
-    setSearchParameters: { setGenre, setSortBy, setTitle, setYear },
+    setSearchParameters: {
+      setGenre,
+      setSortBy,
+      setTitle,
+      setStartYear,
+      setEndYear,
+    },
   } = useIMDBStore();
+
+  const currentYear = new Date().getFullYear();
 
   // Local state to hold input values
   const [title, setLocalTitle] = useState("");
-  const [year, setLocalYear] = useState("");
+  const [yearRange, setYearRange] = useState<number[]>([1900, currentYear]); // Range slider for years
   const [genre, setLocalGenre] = useState("");
   const [sortBy, setLocalSortBy] = useState("");
 
   const handleSearch = () => {
     // Update the store only when the search button is pressed
     setTitle(title);
-    setYear(year);
+    setStartYear(yearRange[0]);
+    setEndYear(yearRange[1]);
     setGenre(genre);
     setSortBy(sortBy);
   };
@@ -42,30 +52,40 @@ export default function SearchOptions() {
           </label>
           <input
             type="search"
-            placeholder="Search movies, TV shows, actors..."
+            placeholder="Search movies, TV shows"
             className={inputclass}
-            onChange={(e) => setLocalTitle(e.currentTarget.value)} // Set local title state
+            onChange={(e) => setLocalTitle(e.currentTarget.value)}
           />
         </div>
+
+        {/* Year Range Slider */}
         <div className={inputdivclass}>
-          <label htmlFor="year" className="flex gap-2 items-center">
+          <label htmlFor="yearRange" className="flex gap-2 items-center">
             <Calendar size={20} className="inline" />
-            Year
+            Year Range
           </label>
-          <input
-            type="search"
-            placeholder="Year"
-            className={inputclass}
-            onChange={(e) => setLocalYear(e.currentTarget.value)} // Set local year state
+          <Slider
+            defaultValue={[1900, currentYear]}
+            min={1900}
+            max={currentYear}
+            step={1}
+            minStepsBetweenThumbs={10}
+            onValueChange={(values) => setYearRange(values)}
+            className="mt-4"
           />
+          <div className="flex justify-between text-gray-700 mt-2">
+            <span>{yearRange[0]}</span>
+            <span>{yearRange[1]}</span>
+          </div>
         </div>
+
         <div className={inputdivclass}>
           <label htmlFor="genre" className="flex gap-2 items-center">
             <Columns3 size={20} className="inline" />
             Genre
           </label>
           <select
-            onChange={(e) => setLocalGenre(e.currentTarget.value)} // Set local genre state
+            onChange={(e) => setLocalGenre(e.currentTarget.value)}
             className={inputclass}
           >
             <option value="">None</option>
@@ -79,13 +99,14 @@ export default function SearchOptions() {
             <option value="Thriller">Thriller</option>
           </select>
         </div>
+
         <div className={inputdivclass}>
           <label htmlFor="sortBy" className="flex gap-2 items-center">
             <ArrowDownNarrowWide size={20} className="inline" />
             Sort by
           </label>
           <select
-            onChange={(e) => setLocalSortBy(e.currentTarget.value)} // Set local sort by state
+            onChange={(e) => setLocalSortBy(e.currentTarget.value)}
             className={inputclass}
           >
             <option value="">None</option>
@@ -98,7 +119,7 @@ export default function SearchOptions() {
 
         <button
           className="m-5 p-2 flex rounded-lg bg-blue-400 text-white justify-center gap-3 align-middle hover:bg-blue-500 items-center w-[100px] mx-auto"
-          onClick={handleSearch} // Call handleSearch on button click
+          onClick={handleSearch}
         >
           Search
           <Search size={20} className="" />

@@ -5,7 +5,7 @@ import useIMDBStore from "@/lib/store/IMDBStore";
 
 export default function DiscoverPage() {
   const {
-    searchParameters: { title, genre, sortby },
+    searchParameters: { title, genre, sortby, startYear, endYear },
     discoverPagination: { currentPage },
   } = useIMDBStore();
 
@@ -19,6 +19,8 @@ export default function DiscoverPage() {
     genre: genre,
     page: currentPage,
     limit: 10,
+    startYear: startYear,
+    endYear: endYear,
   });
 
   if (loading) {

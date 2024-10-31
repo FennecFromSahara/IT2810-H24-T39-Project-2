@@ -4,8 +4,9 @@ interface IMDBStore {
   searchParameters: SearchParameterState;
   setSearchParameters: {
     setTitle: (title: string) => void;
-    setYear: (year: string) => void;
-    setGenre: (genres: string) => void;
+    setStartYear: (startYear: number) => void;
+    setEndYear: (endYear: number) => void;
+    setGenre: (genre: string) => void;
     setSortBy: (sortby: string) => void;
   };
   discoverPagination: {
@@ -19,7 +20,8 @@ interface IMDBStore {
 
 interface SearchParameterState {
   title: string;
-  year: string;
+  startYear: number;
+  endYear: number;
   genre: string;
   sortby: string;
 }
@@ -27,7 +29,8 @@ interface SearchParameterState {
 const useIMDBStore = create<IMDBStore>()((set) => ({
   searchParameters: {
     title: "",
-    year: "",
+    startYear: 0,
+    endYear: 0,
     genre: "",
     sortby: "",
   },
@@ -36,9 +39,13 @@ const useIMDBStore = create<IMDBStore>()((set) => ({
       set((state) => ({
         searchParameters: { ...state.searchParameters, title },
       })),
-    setYear: (year: string) =>
+    setStartYear: (startYear: number) =>
       set((state) => ({
-        searchParameters: { ...state.searchParameters, year },
+        searchParameters: { ...state.searchParameters, startYear },
+      })),
+    setEndYear: (endYear: number) =>
+      set((state) => ({
+        searchParameters: { ...state.searchParameters, endYear },
       })),
     setGenre: (genre: string) =>
       set((state) => ({

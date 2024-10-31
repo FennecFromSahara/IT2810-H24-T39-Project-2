@@ -15,6 +15,8 @@ export const movieResolvers = {
         page?: number;
         limit?: number;
         genre?: string;
+        startYear?: number;
+        endYear?: number;
       },
       context: Context
     ) => {
@@ -26,9 +28,19 @@ export const movieResolvers = {
         page = 1,
         limit = 10,
         genre,
+        startYear,
+        endYear,
       } = args;
 
       const skip = (page - 1) * limit;
+
+      // Convert startYear and endYear to Date objects if they are provided
+      const startDate = startYear
+        ? new Date(`${startYear}-01-01T00:00:00.000Z`)
+        : undefined;
+      const endDate = endYear
+        ? new Date(`${endYear}-12-31T23:59:59.999Z`)
+        : undefined;
 
       try {
         const movies = await prisma.movie.findMany({
@@ -53,6 +65,20 @@ export const movieResolvers = {
                           },
                         },
                       },
+                    },
+                  }
+                : {},
+              startDate
+                ? {
+                    releaseYear: {
+                      gte: startDate,
+                    },
+                  }
+                : {},
+              endDate
+                ? {
+                    releaseYear: {
+                      lte: endDate,
                     },
                   }
                 : {},
