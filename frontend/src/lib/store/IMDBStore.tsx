@@ -63,19 +63,16 @@ const useIMDBStore = create<IMDBStore>()((set) => ({
     nextPage: () =>
       set((state) => ({
         discoverPagination: {
-          currentPage:
-            state.discoverPagination.currentPage == 2
-              ? 2
-              : state.discoverPagination.currentPage + 1,
+          currentPage: state.discoverPagination.currentPage + 1,
         },
       })),
     prevPage: () =>
       set((state) => ({
         discoverPagination: {
           currentPage:
-            state.discoverPagination.currentPage == 1
-              ? 1
-              : state.discoverPagination.currentPage - 1,
+            state.discoverPagination.currentPage > 1
+              ? state.discoverPagination.currentPage - 1
+              : 1,
         },
       })),
   },
