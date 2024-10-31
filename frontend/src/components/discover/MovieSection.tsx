@@ -41,7 +41,7 @@ export default function MovieSection() {
   }
 
   return (
-    <div>
+    <div className="flex-1">
       <section
         className={
           "grid sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 max-w-[1111px]"
