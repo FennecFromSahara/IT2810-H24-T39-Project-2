@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Menu, Search } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState(false);
@@ -28,20 +29,20 @@ export default function Navbar() {
   return (
     <header className="bg-gray-900 text-white">
       <div className="container mx-auto px-4 py-6 flex items-center">
-        <a href="/" className="text-2xl font-bold mr-6">
+        <Link to="/" className="text-2xl font-bold mr-6">
           IMDB++
-        </a>
+        </Link>
         {/* Desktop Navigation */}
         <nav className="hidden md:flex space-x-6 mr-6">
-          <a
-            href={`${import.meta.env.BASE_URL}discover`}
+          <Link
+            to={`${import.meta.env.BASE_URL}discover`}
             className="hover:text-gray-300"
           >
             Discover
-          </a>
-          <a href="#" className="hover:text-gray-300">
+          </Link>
+          <Link to="#" className="hover:text-gray-300">
             Actors
-          </a>
+          </Link>
         </nav>
         {/* Search Bar */}
         <div className="flex-grow max-w-md mx-auto hidden md:block">
@@ -61,15 +62,15 @@ export default function Navbar() {
         </div>
         {/* Desktop Sign In */}
         <div className="hidden md:flex items-center ml-6 space-x-4">
-          <a href="#" className="hover:text-gray-300">
+          <Link to="#" className="hover:text-gray-300">
             Sign In
-          </a>
-          <a
-            href="#"
+          </Link>
+          <Link
+            to="#"
             className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-full"
           >
             Create Account
-          </a>
+          </Link>
         </div>
         {/* Mobile Menu Icon */}
         <div className="md:hidden ml-auto">
@@ -99,19 +100,19 @@ export default function Navbar() {
             />
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
           </div>
-          <a
-            href={`${import.meta.env.BASE_URL}discover`}
+          <Link
+            to={`${import.meta.env.BASE_URL}discover`}
             className="hover:text-gray-300"
           >
             Discover
-          </a>
-          <a href="#" className="hover:text-gray-300">
+          </Link>
+          <Link to="#" className="hover:text-gray-300">
             Actors
-          </a>
+          </Link>
           <hr className="border-gray-600" />
-          <a href="#" className="hover:text-gray-300">
+          <Link to="#" className="hover:text-gray-300">
             Sign In
-          </a>
+          </Link>
         </div>
       </div>
     </header>
