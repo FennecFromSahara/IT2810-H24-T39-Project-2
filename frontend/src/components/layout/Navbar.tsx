@@ -35,7 +35,7 @@ export default function Navbar() {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex space-x-6 mr-6">
           <Link
-            to={`${import.meta.env.BASE_URL}discover`}
+            to={`discover`}
             className="hover:text-gray-300"
           >
             Discover
@@ -101,7 +101,7 @@ export default function Navbar() {
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
           </div>
           <Link
-            to={`${import.meta.env.BASE_URL}discover`}
+            to={`discover`}
             className="hover:text-gray-300"
           >
             Discover
