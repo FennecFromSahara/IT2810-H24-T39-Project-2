@@ -5,11 +5,11 @@ import DiscoverPage from "./pages/DiscoverPage";
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Homepage />} />
-      <Route path="/movies/:id" element={<MovieDetails />} />
-      <Route path="/discover" element={<DiscoverPage />} />
-    </Routes>
+      <Routes>
+        <Route path="/" element={<Homepage />} />
+        <Route path="/movies/:id" element={<MovieDetails />} />
+        <Route path="/discover" element={<DiscoverPage />} />
+      </Routes>
   );
 }
 

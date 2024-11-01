@@ -5,6 +5,9 @@ import { defineConfig } from "vite";
 export default defineConfig({
   base: "/project2/",
   plugins: [react()],
+  server: {
+    open: true
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
