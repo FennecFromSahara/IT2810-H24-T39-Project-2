@@ -15,7 +15,7 @@ Please follow the steps precisely, and in the given order.
 
 ## Backend
 1. From the root, navigate to the `backend`-folder
-2. Create a file named `.env` in the root of the `backend`-folder with the following content:
+2. Create a file named `.env` in the root of the `backend`-folder with the following content (replace `<username>`, `<password>` and `<host>` with your own values):
 ```
 DATABASE_URL="postgresql://<username>:<password>@<host>/imdb?schema=public"
 ```
@@ -30,11 +30,11 @@ The server will be available at [localhost:3001](http://localhost:3001) (/graphq
 
 ## Frontend
 
-1. From the root, navigate to the `frontend`-folder
+1. In a new terminal, navigate to the `frontend`-folder
 2. Run `npm install`
 3. Run `npm run dev` to start the frontend
 
-The website will be available at [localhost:3000](http://localhost:3000)
+The website will be available at [localhost:5173](http://localhost:5173)
 
 To build frontend, run `npm run build`
 
