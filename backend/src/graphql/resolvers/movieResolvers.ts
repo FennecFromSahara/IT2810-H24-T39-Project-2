@@ -14,6 +14,9 @@ export const movieResolvers = {
         sortOrder?: Prisma.SortOrder;
         page?: number;
         limit?: number;
+        genre?: string;
+        startYear?: number;
+        endYear?: number;
       },
       context: Context
     ) => {
@@ -24,20 +27,63 @@ export const movieResolvers = {
         sortOrder = 'asc',
         page = 1,
         limit = 10,
+        genre,
+        startYear,
+        endYear,
       } = args;
 
       const skip = (page - 1) * limit;
 
+      // Convert startYear and endYear to Date objects if they are provided
+      const startDate = startYear
+        ? new Date(`${startYear}-01-01T00:00:00.000Z`)
+        : undefined;
+      const endDate = endYear
+        ? new Date(`${endYear}-12-31T23:59:59.999Z`)
+        : undefined;
+
       try {
         const movies = await prisma.movie.findMany({
-          where: search
-            ? {
-                title: {
-                  contains: search,
-                  mode: 'insensitive',
-                },
-              }
-            : {},
+          where: {
+            AND: [
+              search
+                ? {
+                    title: {
+                      contains: search,
+                      mode: 'insensitive',
+                    },
+                  }
+                : {},
+              genre
+                ? {
+                    movieGenres: {
+                      some: {
+                        genre: {
+                          name: {
+                            equals: genre,
+                            mode: 'insensitive',
+                          },
+                        },
+                      },
+                    },
+                  }
+                : {},
+              startDate
+                ? {
+                    releaseYear: {
+                      gte: startDate,
+                    },
+                  }
+                : {},
+              endDate
+                ? {
+                    releaseYear: {
+                      lte: endDate,
+                    },
+                  }
+                : {},
+            ],
+          },
           orderBy: {
             [sortBy]: sortOrder,
           },

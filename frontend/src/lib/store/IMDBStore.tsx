@@ -4,8 +4,9 @@ interface IMDBStore {
   searchParameters: SearchParameterState;
   setSearchParameters: {
     setTitle: (title: string) => void;
-    setYear: (year: string) => void;
-    setGenre: (genres: string) => void;
+    setStartYear: (startYear: number) => void;
+    setEndYear: (endYear: number) => void;
+    setGenre: (genre: string) => void;
     setSortBy: (sortby: string) => void;
     setName: (name: string) => void;
   };
@@ -27,7 +28,8 @@ interface IMDBStore {
 
 interface SearchParameterState {
   title: string;
-  year: string;
+  startYear: number;
+  endYear: number;
   genre: string;
   sortby: string;
   name: string;
@@ -36,7 +38,8 @@ interface SearchParameterState {
 const useIMDBStore = create<IMDBStore>()((set) => ({
   searchParameters: {
     title: "",
-    year: "",
+    startYear: 0,
+    endYear: 0,
     genre: "",
     sortby: "",
     name: "",
@@ -46,9 +49,13 @@ const useIMDBStore = create<IMDBStore>()((set) => ({
       set((state) => ({
         searchParameters: { ...state.searchParameters, title },
       })),
-    setYear: (year: string) =>
+    setStartYear: (startYear: number) =>
       set((state) => ({
-        searchParameters: { ...state.searchParameters, year },
+        searchParameters: { ...state.searchParameters, startYear },
+      })),
+    setEndYear: (endYear: number) =>
+      set((state) => ({
+        searchParameters: { ...state.searchParameters, endYear },
       })),
     setGenre: (genre: string) =>
       set((state) => ({
@@ -71,19 +78,16 @@ const useIMDBStore = create<IMDBStore>()((set) => ({
     nextPage: () =>
       set((state) => ({
         discoverPagination: {
-          currentPage:
-            state.discoverPagination.currentPage == 2
-              ? 2
-              : state.discoverPagination.currentPage + 1,
+          currentPage: state.discoverPagination.currentPage + 1,
         },
       })),
     prevPage: () =>
       set((state) => ({
         discoverPagination: {
           currentPage:
-            state.discoverPagination.currentPage == 1
-              ? 1
-              : state.discoverPagination.currentPage - 1,
+            state.discoverPagination.currentPage > 1
+              ? state.discoverPagination.currentPage - 1
+              : 1,
         },
       })),
   },

@@ -8,6 +8,7 @@ import ActorDetails from "./pages/ActorDetails";
 
 function App() {
   return (
+
     <Routes>
       <Route path="/" element={<Homepage />} />
       <Route path="/movies/:id" element={<MovieDetails />} />
@@ -15,6 +16,7 @@ function App() {
       <Route path="/discoverActors" element={<DiscoverActorPage />} />
       <Route path="/actors/:id" element={<ActorDetails />} />
     </Routes>
+
   );
 }
 

@@ -1,38 +1,52 @@
 # IMDB++
 
-<!-- http://it2810-39.idi.ntnu.no/project2/ -->
+http://it2810-39.idi.ntnu.no/project2/
 
-IMDB++ is a website that lets users search for movies and tv-shows, and view information about them.
+IMDB++ is a website that lets users discover movies by using advanced search filters. Users can search for movies by genre, rating, release year, and more. The website also lets users explore information about actors, and see what movies they have been in. Users can also see information about movies, such as the plot, release year, and rating. The website also lets users see reviews of movies, and leave their own reviews. Users can also see what other users think about their favorite movies.
 
-## Set-up
 
-1. Make sure node is installed on your device ([download](https://nodejs.org/en/download/package-manager))
-2. Clone the project
-3. Navigate to the frontend folder and run
-- `npm install`
+# Set-up
 
-## Run project
+Please follow the steps precisely, and in the given order.
+## Project
 
-1. Navigate to the frontend folder and run
+1. Clone the project
+2. Make sure node is installed on your device ([download](https://nodejs.org/en/download/package-manager))
 
-- `npm run dev`
+## Backend
+1. From the root, navigate to the `backend`-folder
+2. Create a file named `.env` in the root of the `backend`-folder with the following content (replace `<username>`, `<password>` and `<host>` with your own values):
+```
+DATABASE_URL="postgresql://<username>:<password>@<host>/imdb?schema=public"
+```
+3. Run `npm install`
+4. Run `npm run prisma:generate`
+5. Run `npm run build`
+6. Run `npm run start` to start the server
 
-2. Open http://localhost:5173/project2/
+The server will be available at [localhost:3001](http://localhost:3001) (/graphql)
 
-## Build project
 
-1. Navigate to the frontend folder and run
 
-- `npm run build`
+## Frontend
 
-## Run tests
+1. In a new terminal, navigate to the `frontend`-folder
+2. Run `npm install`
+3. Run `npm run dev` to start the frontend
 
-1. Navigate to the frontend folder and run
+The website will be available at [localhost:5173](http://localhost:5173)
 
-- `npm run test`
+To build frontend, run `npm run build`
 
-## Test coverage
+# Technologies
+## Frontend
+### React, Typescript, TailwindCSS, Apollo, Zustand
+IMDB++ is made in react with typescript. Apollo is used to handle the graphql queries, and zustand is used for global state management. TailwindCSS is used for styling.
 
-1. Navigate to the frontend folder and run
+## Backend
+### Node, Prisma, Apollo, GraphQL, TypeScript
+The backend is made in node with typescript. Prisma is used to handle the database, and Apollo is used to handle the graphql queries.
 
-- `npm run coverage`
+## Database
+### PostgreSQL
+IMDB++ uses a PostgreSQL database to store information about movies, actors and reviews.
