@@ -38,8 +38,8 @@ interface SearchParameterState {
 const useIMDBStore = create<IMDBStore>()((set) => ({
   searchParameters: {
     title: "",
-    startYear: 0,
-    endYear: 0,
+    startYear: 1900,
+    endYear: new Date().getFullYear(),
     genre: "",
     sortby: "",
     name: "",
@@ -65,12 +65,12 @@ const useIMDBStore = create<IMDBStore>()((set) => ({
       set((state) => ({
         searchParameters: { ...state.searchParameters, sortby },
       })),
-      setName: (name: string) => 
+    setName: (name: string) =>
       set((state) => ({
         searchParameters: { ...state.searchParameters, name },
       })),
   },
-  
+
   discoverPagination: {
     currentPage: 1,
   },
