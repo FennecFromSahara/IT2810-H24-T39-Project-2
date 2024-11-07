@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Menu, Search } from "lucide-react";
+import { LogOut, Menu, Search, User} from "lucide-react";
 import { Link } from "react-router-dom";
+import useIMDBStore from "../../lib/store/IMDBStore";
 
 export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState(false);
@@ -11,11 +12,19 @@ export default function Navbar() {
     }
   };
 
+  const {userInfo: { username}, setUserInfo: { setToken, setUsername }} = useIMDBStore();
+
   const handleResize = () => {
     if (window.innerWidth >= 768) {
       setOpenDropdown(false);
     }
   };
+
+  const logOut = () => {
+    setToken("");
+    setUsername("");
+  }
+
 
   useEffect(() => {
     handleResize();
@@ -62,15 +71,29 @@ export default function Navbar() {
         </div>
         {/* Desktop Sign In */}
         <div className="hidden md:flex items-center ml-6 space-x-4">
-          <Link to="#" className="hover:text-gray-300">
+          { username ? (
+            <>
+          <span className="text-gray-300 flex gap-3"><User/>{username}</span>
+          <button className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-full flex gap-3 items-center" onClick={logOut}>
+            <LogOut />
+            Sign Out
+          </button>
+          </>
+          ) : (
+          <>
+          <Link to="login?t=login" className="hover:text-gray-300">
             Sign In
           </Link>
           <Link
-            to="#"
+            to="login?t=signup"
             className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-full"
           >
             Create Account
           </Link>
+          </>
+          
+        )}
+          
         </div>
         {/* Mobile Menu Icon */}
         <div className="md:hidden ml-auto">
@@ -111,7 +134,7 @@ export default function Navbar() {
             Actors
           </Link>
           <hr className="border-gray-600" />
-          <Link to="#" className="hover:text-gray-300">
+          <Link to="login?t=signup" className="hover:text-gray-300">
             Sign In
           </Link>
         </div>

@@ -4,11 +4,15 @@ import { Star, Calendar, Clock, Send } from "lucide-react";
 import { CardContent, CardHeader, Card, CardTitle } from "@/components/ui/card";
 import { useMovie } from "@/hooks/getMovie";
 import * as React from "react";
+import useIMDBStore from "@/lib/store/IMDBStore";
 import { useReview, PostReviewData } from "@/hooks/useReview";
+import { Link } from "react-router-dom";
 
 export default function MovieDetails() {
   const { id } = useParams<{ id: string }>();
   const movieId = parseInt(id || "", 10);
+  const { userInfo: { username } } = useIMDBStore();
+
 
   const {
     movie,
@@ -16,27 +20,24 @@ export default function MovieDetails() {
     error: movieError,
   } = useMovie({ id: movieId });
 
-  const [username, setUsername] = React.useState("");
   const [rating, setRating] = React.useState<number>();
   const [reviewText, setReviewText] = React.useState("");
 
   const { addReview } = useReview();
 
 
-  
+
   const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
     const data: PostReviewData = {
       movieId,
       review: reviewText,
       rating: rating || 0,
-      username,
     };
 
     try {
       const res = await addReview({ variables: data });
       console.log("Review posted successfully:", res.data?.addReview);
-      setUsername("");
       setRating(0);
       setReviewText("");
       window.location.reload();
@@ -118,61 +119,56 @@ export default function MovieDetails() {
         <h2 className="text-2xl font-semibold mb-6">
           Reviews ({movie.reviews.length})
         </h2>
-        <Card className="mb-8">
-          <CardHeader>
-            <CardTitle className="text-xl">Write review</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form
-              onSubmit={handleSubmitReview}
-              className="space-y-4 flex flex-col"
-            >
-              <label htmlFor="username">Username</label>
-              <input
-                name="username"
-                type="text"
-                placeholder="Username"
-                className="border rounded-lg p-4"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                required
-              />
-              <label htmlFor="rating">Rating</label>
-              <input
-                name="rating"
-                type="number"
-                placeholder="Rating (1-10)"
-                className="border w-fit p-3 rounded-lg min-w-40"
-                min="1"
-                max="10"
-                value={rating || ""}
-                onChange={(e) => setRating(parseInt(e.target.value, 10))}
-                required
-              />
-              <label htmlFor="comment">Comment</label>
-              <textarea
-                name="comment"
-                className="border rounded-lg p-4"
-                placeholder="Write your review here..."
-                value={reviewText}
-                onChange={(e) => setReviewText(e.target.value)}
-              />
-              <button
-                type="submit"
-                className="border rounded-lg w-fit flex p-4 items-center hover:bg-gray-50"
+        {username ? (
+          <Card className="mb-8">
+            <CardHeader>
+              <CardTitle className="text-xl">Write review</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form
+                onSubmit={handleSubmitReview}
+                className="space-y-4 flex flex-col"
               >
-                <Send className="w-4 h-4 mr-2" />
-                Submit Review
-              </button>
-            </form>
-          </CardContent>
-        </Card>
+                <label htmlFor="rating">Rating</label>
+                <input
+                  name="rating"
+                  type="number"
+                  placeholder="Rating (1-10)"
+                  className="border w-fit p-3 rounded-lg min-w-40"
+                  min="1"
+                  max="10"
+                  value={rating || ""}
+                  onChange={(e) => setRating(parseInt(e.target.value, 10))}
+                  required
+                />
+                <label htmlFor="comment">Comment</label>
+                <textarea
+                  name="comment"
+                  className="border rounded-lg p-4"
+                  placeholder="Write your review here..."
+                  value={reviewText}
+                  onChange={(e) => setReviewText(e.target.value)}
+                />
+                <button
+                  type="submit"
+                  className="border rounded-lg w-fit flex p-4 items-center hover:bg-gray-50"
+                >
+                  <Send className="w-4 h-4 mr-2" />
+                  Submit Review
+                </button>
+              </form>
+            </CardContent>
+          </Card>
+        ) : (
+          <p className="mb-4">Please <Link className="text-blue-500 font-bold hover:text-blue-600" to="/login?t=login">sign in</Link> to write a review</p>
+        )
+        }
         <div className="space-y-6">
           {movie.reviews.map((review) => (
             <Card key={review.id}>
               <CardHeader>
                 <CardTitle className="flex justify-between items-center">
-                  <span>{review.username}</span>
+                  <span>{review.user.username}</span>
                   <span className="text-yellow-500 flex items-center">
                     <Star className="w-4 h-4 mr-1" />
                     {review.rating}/10

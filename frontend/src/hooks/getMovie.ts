@@ -35,8 +35,10 @@ const GET_MOVIE = gql`
         id
         rating
         review
-        username
         reviewDate
+        user {
+          username
+        }
       }
     }
   }
@@ -69,7 +71,7 @@ interface GetMovieData {
           id: number;
           rating: number;
           review: string | null;
-          username: string;
+          user: { username: string};
           reviewDate: string;
         }[];
       })
