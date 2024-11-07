@@ -19,7 +19,7 @@ export default function MovieSection() {
     sortOrder: sortOrder,
     genre: genre,
     page: currentPage,
-    limit: 10,
+    limit: 12,
     startYear: startYear,
     endYear: endYear,
   });
@@ -42,11 +42,7 @@ export default function MovieSection() {
 
   return (
     <div className="flex-1">
-      <section
-        className={
-          "grid sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 max-w-[1111px]"
-        }
-      >
+      <section className={"grid sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4"}>
         {movies.map((movie: Movie) => (
           <MovieCard key={movie.id} movie={movie} />
         ))}
