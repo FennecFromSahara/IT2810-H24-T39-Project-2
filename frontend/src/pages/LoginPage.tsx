@@ -83,7 +83,7 @@ export default function LoginPage() {
 
 
   return (
-    <div className="flex items-center justify-center h-screen">
+    <div className="flex items-center justify-center mt-20">
       <Card className="w-full max-w-md mx-auto">
         <CardHeader>
           <CardTitle>{isLogin ? "Sign in" : "Create account"}</CardTitle>
@@ -124,7 +124,7 @@ export default function LoginPage() {
             </div>
           </CardContent>
           <CardFooter>
-            <Button type="submit" className="w-full">{isLogin ? "Sign in" : "Create account"}</Button>
+            <Button type="submit" className="w-full bg-gray-900">{isLogin ? "Sign in" : "Create account"}</Button>
           </CardFooter>
         </form>
       </Card>

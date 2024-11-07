@@ -134,9 +134,26 @@ export default function Navbar() {
             Actors
           </Link>
           <hr className="border-gray-600" />
-          <Link to="login?t=signup" className="hover:text-gray-300">
+          { username ? (
+            <>
+            <p className="flex gap-3">
+              <User />
+              {username}</p>
+              <button className="hover:underline py-2 rounded-full flex gap-3 items-center" onClick={logOut}>
+                <LogOut />
+                Sign out
+                </button>
+             </>
+          ) :  (
+            <>
+          <Link to="login?t=login" className="hover:text-gray-300">
             Sign In
           </Link>
+          <Link to="login?t=signup" className="hover:text-gray-300">
+            Create Account
+          </Link>
+          </>) 
+       }
         </div>
       </div>
     </header>
