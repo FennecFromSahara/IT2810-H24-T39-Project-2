@@ -26,7 +26,11 @@ CREATE TABLE Movie
 CREATE TABLE Actor
 (
     id SERIAL PRIMARY KEY ,
-    fullname TEXT NOT NULL
+    fullname TEXT NOT NULL,
+    birth_date DATE NOT NULL,
+    description TEXT,
+    image_url TEXT,
+    country_id INTEGER REFERENCES Country(id)
 );
 
 
