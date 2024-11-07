@@ -67,3 +67,4 @@ model Review {
   reviewDate DateTime @db.Date
   movie      Movie    @relation(fields: [movieId], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }
+
