@@ -22,13 +22,16 @@ const GET_MOVIES = gql`
       startYear: $startYear
       endYear: $endYear
     ) {
-      id
-      title
-      releaseYear
-      duration
-      posterUrl
-      plot
-      imdbRating
+      movies {
+        id
+        title
+        releaseYear
+        duration
+        posterUrl
+        plot
+        imdbRating
+      }
+      totalMovies
     }
   }
 `;
@@ -45,7 +48,10 @@ interface UseMoviesOptions {
 }
 
 interface GetMoviesData {
-  movies: Movie[];
+  movies: {
+    movies: Movie[];
+    totalMovies: number;
+  };
 }
 
 export const useMovies = (options?: UseMoviesOptions) => {
@@ -66,7 +72,8 @@ export const useMovies = (options?: UseMoviesOptions) => {
   );
 
   return {
-    movies: data?.movies || [],
+    movies: data?.movies.movies || [], // The list of movies
+    totalMovies: data?.movies.totalMovies || 0, // The total count of movies
     loading,
     error,
   };
