@@ -19,6 +19,7 @@ export default function SearchOptions() {
       setStartYear,
       setEndYear,
     },
+    setDiscoverPagination: { resetPage },
   } = useIMDBStore();
 
   const currentYear = new Date().getFullYear();
@@ -34,20 +35,22 @@ export default function SearchOptions() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setTitle(debouncedTitle);
+      resetPage();
     }, 100);
 
     return () => clearTimeout(timer);
-  }, [debouncedTitle, setTitle]);
+  }, [debouncedTitle, setTitle, resetPage]);
 
   // Effect to debounce year range slider
   useEffect(() => {
     const timer = setTimeout(() => {
       setStartYear(debouncedYearRange[0]);
       setEndYear(debouncedYearRange[1]);
+      resetPage();
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [debouncedYearRange, setStartYear, setEndYear]);
+  }, [debouncedYearRange, setStartYear, setEndYear, resetPage]);
 
   // Reset all filters to default values
   const handleReset = () => {
@@ -58,6 +61,7 @@ export default function SearchOptions() {
     setEndYear(currentYear);
     setGenre("");
     setSortBy("");
+    resetPage();
   };
 
   const inputdivclass = "m-2";
@@ -110,7 +114,10 @@ export default function SearchOptions() {
             Genre
           </label>
           <select
-            onChange={(e) => setGenre(e.currentTarget.value)}
+            onChange={(e) => {
+              setGenre(e.currentTarget.value);
+              resetPage();
+            }}
             className={inputclass}
             value={genre}
           >
@@ -132,7 +139,10 @@ export default function SearchOptions() {
             Sort by
           </label>
           <select
-            onChange={(e) => setSortBy(e.currentTarget.value)}
+            onChange={(e) => {
+              setSortBy(e.currentTarget.value);
+              resetPage();
+            }}
             className={inputclass}
             value={sortby}
           >
@@ -149,7 +159,7 @@ export default function SearchOptions() {
           onClick={handleReset}
         >
           Reset
-          <RotateCcw size={20} className="" />
+          <RotateCcw size={20} />
         </button>
       </div>
     </section>
