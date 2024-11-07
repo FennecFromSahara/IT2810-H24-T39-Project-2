@@ -10,7 +10,7 @@ export default function ActorCard({ actor }: ActorCardProps) {
       {actor.photoUrl ? (
         <img
           src={actor.photoUrl}
-          alt={actor.fullname}
+          alt={actor.name}
           className="w-full h-48 object-cover rounded-t-lg"
         />
       ) : (
@@ -19,7 +19,7 @@ export default function ActorCard({ actor }: ActorCardProps) {
         </div>
       )}
       <div className="mt-4">
-        <h2 className="text-xl font-semibold">{actor.fullname}</h2>
+        <h2 className="text-xl font-semibold">{actor.name}</h2>
         {actor.bio && <p className="text-gray-600 mt-2">{actor.bio}</p>}
         <div className="mt-2">
           <h3 className="font-semibold">Movies:</h3>
