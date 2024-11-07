@@ -20,7 +20,7 @@ async function main() {
       const genres = await createGenres(prismaTx, 15);
 
       // Create Actors
-      const actors = await createActors(prismaTx, 50);
+      const actors = await createActors(prismaTx, 50, countries);
 
       // Create Movies
       const movies = await createMovies(prismaTx, 100, countries);
@@ -104,12 +104,30 @@ async function createGenres(prisma: Prisma.TransactionClient, count: number) {
   return genres;
 }
 
-async function createActors(prisma: Prisma.TransactionClient, count: number) {
+async function createActors(prisma: Prisma.TransactionClient, count: number, countries: any[]) {
   console.log(`🎬 Creating ${count} actors...`);
+
+  const posterUrls = [
+    'https://images.photowall.com/products/51078/movie-poster-jaws.jpg?h=699&q=85',
+    'https://images.photowall.com/products/69763/movie-poster-the-godfather.jpg?h=699&q=85',
+    'https://images.photowall.com/products/69759/movie-poster-pulp-fiction.jpg?h=699&q=85',
+    'https://images.photowall.com/products/69761/movie-poster-inception.jpg?h=699&q=85',
+    'https://images.photowall.com/products/69762/movie-poster-the-dark-knight.jpg?h=699&q=85',
+    'https://images.photowall.com/products/69764/movie-poster-fight-club.jpg?h=699&q=85',
+    'https://images.photowall.com/products/69765/movie-poster-forrest-gump.jpg?h=699&q=85',
+    'https://images.photowall.com/products/69766/movie-poster-the-lord-of-the-rings.jpg?h=699&q=85',
+    'https://images.photowall.com/products/69767/movie-poster-the-matrix.jpg?h=699&q=85',
+    'https://images.photowall.com/products/69768/movie-poster-star-wars.jpg?h=699&q=85',
+  ];
+
 
   // Generate actor data with full names
   const actorsData = Array.from({ length: count }, () => ({
     fullname: faker.name.fullName(),
+    birthDate: faker.date.past({ years: 70 }),
+    countryId: faker.helpers.arrayElement(countries).id,
+    desription: faker.lorem.sentence(),
+    imageUrl: faker.helpers.arrayElement(posterUrls),
   }));
 
   // Insert actors into the database, skipping duplicates
