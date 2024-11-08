@@ -2,7 +2,7 @@ import { sign, verify } from 'jsonwebtoken';
 
 export const createAccessToken = (userid: string) => {
   return sign({ userid }, process.env.JWT_SECRET!, {
-    expiresIn: '30m',
+    expiresIn: '45m',
   });
 };
 

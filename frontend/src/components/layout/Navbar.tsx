@@ -12,7 +12,14 @@ export default function Navbar() {
     }
   };
 
-  const {userInfo: { username}, setUserInfo: { setToken, setUsername }} = useIMDBStore();
+  const {userInfo: { username, token }, setUserInfo: { setToken, setUsername }} = useIMDBStore();
+
+  const isTokenExpired = () => {
+    if (!token) return true;
+    const arrayToken = token.split('.');
+    const tokenPayload = JSON.parse(atob(arrayToken[1]));
+    return Math.floor(new Date().getTime() / 1000) >= tokenPayload?.exp;
+  }
 
   const handleResize = () => {
     if (window.innerWidth >= 768) {
@@ -27,6 +34,10 @@ export default function Navbar() {
 
 
   useEffect(() => {
+    if (isTokenExpired()) {
+      logOut();
+    }
+
     handleResize();
     window.addEventListener("resize", handleResize);
 
