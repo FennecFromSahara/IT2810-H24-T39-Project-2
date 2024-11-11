@@ -16,6 +16,7 @@ interface IMDBStore {
   setDiscoverPagination: {
     nextPage: () => void;
     prevPage: () => void;
+    resetPage: () => void;
   };
   actorDiscoverPagination: {
     currentPage: number;
@@ -38,8 +39,8 @@ interface SearchParameterState {
 const useIMDBStore = create<IMDBStore>()((set) => ({
   searchParameters: {
     title: "",
-    startYear: 0,
-    endYear: 0,
+    startYear: 1900,
+    endYear: new Date().getFullYear(),
     genre: "",
     sortby: "",
     name: "",
@@ -65,12 +66,12 @@ const useIMDBStore = create<IMDBStore>()((set) => ({
       set((state) => ({
         searchParameters: { ...state.searchParameters, sortby },
       })),
-      setName: (name: string) => 
+    setName: (name: string) =>
       set((state) => ({
         searchParameters: { ...state.searchParameters, name },
       })),
   },
-  
+
   discoverPagination: {
     currentPage: 1,
   },
@@ -89,6 +90,10 @@ const useIMDBStore = create<IMDBStore>()((set) => ({
               ? state.discoverPagination.currentPage - 1
               : 1,
         },
+      })),
+    resetPage: () =>
+      set(() => ({
+        discoverPagination: { currentPage: 1 },
       })),
   },
   actorDiscoverPagination: {

@@ -60,6 +60,11 @@ export const typeDefs = gql`
     movie: Movie!
   }
 
+  type MovieResponse {
+    movies: [Movie!]!
+    totalMovies: Int!
+  }
+
   type Query {
     # Existing queries
     movies(
@@ -71,7 +76,8 @@ export const typeDefs = gql`
       genre: String
       startYear: Int
       endYear: Int
-    ): [Movie!]!
+    ): MovieResponse!
+
     movie(id: Int!): Movie
 
     # Add these queries

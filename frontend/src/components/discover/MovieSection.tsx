@@ -13,20 +13,23 @@ export default function MovieSection() {
   const sortOrder = sortby.startsWith("-") ? "desc" : "asc"; // determine sort order
   const sortbyString = sortby.replace(/^[-+]/, ""); // remove leading '+' or '-'
 
-  const { movies, loading, error } = useMovies({
+  const { movies, totalMovies, loading, error } = useMovies({
     search: title,
     sortBy: sortbyString,
     sortOrder: sortOrder,
     genre: genre,
     page: currentPage,
-    limit: 10,
+    limit: 12,
     startYear: startYear,
     endYear: endYear,
   });
 
+  // Disable next button when no more movies to load
+  const isNextDisabled = totalMovies <= currentPage * 12;
+
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen">
+      <div className="flex flex-1 items-center justify-center">
         <p>Loading movies...</p>
       </div>
     );
@@ -34,24 +37,31 @@ export default function MovieSection() {
 
   if (error) {
     return (
-      <div className="flex items-center justify-center h-screen">
+      <div className="flex flex-1 items-center justify-center">
         <p>Error loading movies: {error.message}</p>
+      </div>
+    );
+  }
+
+  if (movies.length === 0) {
+    return (
+      <div className="flex flex-1 items-center justify-center">
+        <p>
+          No movies found with the current filters. Please try different
+          options.
+        </p>
       </div>
     );
   }
 
   return (
     <div className="flex-1">
-      <section
-        className={
-          "grid sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 max-w-[1111px]"
-        }
-      >
+      <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4">
         {movies.map((movie: Movie) => (
           <MovieCard key={movie.id} movie={movie} />
         ))}
       </section>
-      <Pagination />
+      <Pagination isNextDisabled={isNextDisabled} />
     </div>
   );
 }
