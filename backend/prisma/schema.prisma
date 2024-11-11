@@ -10,19 +10,26 @@ datasource db {
 model Actor {
   id          Int          @id @default(autoincrement())
   fullname    String
-  birthDate   DateTime 
+  birthdate   DateTime?    @db.Date
   description String?
-  imageUrl    String?
-  countryId   Int?
-  country     Country?     @relation(fields: [countryId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  imageurl    String?
+  countryid   Int?
+  Country     Country?     @relation(fields: [countryid], references: [id], onDelete: NoAction, onUpdate: NoAction)
   movieActors MovieActor[]
+}
+
+model User {
+  id       Int      @id @default(autoincrement())
+  username String   @unique(map: "unique_username")
+  password String?
+  reviews  Review[]
 }
 
 model Country {
   id     Int     @id @default(autoincrement())
   name   String
+  Actor  Actor[]
   movies Movie[]
-  actors Actor[]
 }
 
 model Genre {
@@ -69,8 +76,9 @@ model Review {
   movieId    Int
   rating     Int
   review     String?
-  username   String
+  username   String?
   reviewDate DateTime @db.Date
+  userId     Int
   movie      Movie    @relation(fields: [movieId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user       User     @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_user")
 }
-

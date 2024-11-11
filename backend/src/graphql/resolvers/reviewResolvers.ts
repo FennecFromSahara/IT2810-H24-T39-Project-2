@@ -2,6 +2,9 @@ import { PrismaClient } from '@prisma/client';
 
 interface Context {
   prisma: PrismaClient;
+  username: {
+    userid: string;
+  } | null;
 }
 
 export const reviewResolvers = {
@@ -12,17 +15,27 @@ export const reviewResolvers = {
         data: {
           rating: number;
           review: string;
-          username: string;
+          userId: number;
           movieId: number;
         };
       },
       context: Context
     ) => {
-      console.log('addReview called');
-      console.log(args);
+      const { prisma, username } = context;
 
-      const { prisma } = context;
+      if (!username) {
+        throw new Error('User not authenticated');
+      }
+
       try {
+        const user = await prisma.user.findUnique({
+          where: { username: username.userid },
+        });
+
+        if (!user) {
+          throw new Error('User not found');
+        }
+
         const review = await prisma.review.create({
           data: {
             movie: {
@@ -30,7 +43,9 @@ export const reviewResolvers = {
             },
             rating: args.data.rating,
             review: args.data.review,
-            username: args.data.username,
+            user: {
+              connect: { id: user.id },
+            },
             reviewDate: new Date(),
           },
         });
@@ -49,7 +64,10 @@ export const reviewResolvers = {
       context: Context
     ) => {
       const { prisma } = context;
-      return prisma.review.findMany({ where: { movieId: args.movieid } });
+      return prisma.review.findMany({
+        where: { movieId: args.movieid },
+        include: { user: { select: { username: true } } },
+      });
     },
   },
 };

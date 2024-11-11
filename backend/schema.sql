@@ -4,6 +4,13 @@ CREATE TABLE Country
     name TEXT NOT NULL
 );
 
+CREATE TABLE "User" 
+(
+    id SERIAL PRIMARY KEY,
+    username TEXT NOT NULL UNIQUE,
+    password TEXT NOT NULL
+);
+
 CREATE TABLE Genre
 (
     id SERIAL PRIMARY KEY ,
@@ -55,6 +62,6 @@ CREATE TABLE Review
     movie_id INTEGER NOT NULL REFERENCES Movie(id),
     rating INTEGER NOT NULL,
     review TEXT,
-    username TEXT NOT NULL,
+    user_id TEXT NOT NULL,
     review_date DATE NOT NULL
 )

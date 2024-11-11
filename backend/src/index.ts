@@ -3,6 +3,7 @@ import { ApolloServer } from 'apollo-server-express';
 import { typeDefs } from './graphql/schema';
 import { resolvers } from './graphql/resolvers/index';
 import { prisma } from './prisma/client';
+import { validateAccessToken } from './authentication/jwtutils';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -14,7 +15,21 @@ app.use(express.json());
 const server = new ApolloServer({
   typeDefs,
   resolvers,
-  context: () => ({ prisma }),
+  context: ({ req }) => {
+
+    // Get token from headers and add the user data to context
+    const token = req.headers.authorization || '';
+
+    let username = null;
+    if (token) {
+      try {
+        username = validateAccessToken(token.split(' ')[1]);
+      } catch {
+        username = null;
+      }
+    }
+    return { prisma, username };
+  },
 });
 
 // Start Apollo Server

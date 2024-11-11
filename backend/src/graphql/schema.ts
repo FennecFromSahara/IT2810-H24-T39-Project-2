@@ -9,6 +9,13 @@ export const typeDefs = gql`
     movieActors: [MovieActor!]!
   }
 
+  type User {
+    id: Int!
+    username: String!
+    password: String!
+    reviews: [Review!]!
+  }
+
   type Country {
     id: Int!
     name: String!
@@ -55,7 +62,8 @@ export const typeDefs = gql`
     movieId: Int!
     rating: Int!
     review: String
-    username: String!
+    userId: Int!
+    user: User!
     reviewDate: DateTime!
     movie: Movie!
   }
@@ -85,6 +93,8 @@ export const typeDefs = gql`
     actor(id: Int!): Actor
 
     reviews(movieId: Int!): [Review!]!
+
+    validateUser(username: String!, password: String): User
   }
 
   input MovieCreateInput {
@@ -104,12 +114,17 @@ export const typeDefs = gql`
   input ReviewCreateInput {
     rating: Int!
     review: String
-    username: String!
     movieId: Int!
+  }
+
+  input UserInput {
+    username: String!
+    password: String
   }
 
   type Mutation {
     addMovie(data: MovieCreateInput!): Movie!
     addReview(data: ReviewCreateInput!): Review!
+    createUser(data: UserInput!): User!
   }
 `;

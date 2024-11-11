@@ -164,7 +164,15 @@ export const movieResolvers = {
                 genre: true,
               },
             },
-            reviews: true,
+            reviews: {
+              include: {
+                user: {
+                  select: {
+                    username: true,
+                  },
+                },
+              },
+            },
           },
         });
         return movie;

@@ -1,24 +1,22 @@
 import { gql, useMutation } from "@apollo/client";
+import useIMDBStore from "../lib/store/IMDBStore";
 
 const POST_REVIEW = gql`
   mutation AddReview(
     $rating: Int!
     $review: String!
-    $username: String!
     $movieId: Int!
   ) {
     addReview(
       data: {
         rating: $rating
         review: $review
-        username: $username
         movieId: $movieId
       }
     ) {
       id
       review
       rating
-      username
     }
   }
 `;
@@ -27,21 +25,27 @@ export interface PostReviewData {
   movieId: number;
   review: string;
   rating: number;
-  username: string;
 }
 
 interface ReviewResponseData {
   id: number;
   review: string;
   rating: number;
-  username: string;
 }
 
 export const useReview = () => {
+  const { userInfo } = useIMDBStore();
+
   const [addReview, { data, loading, error }] = useMutation<
     { addReview: ReviewResponseData },
     PostReviewData
-  >(POST_REVIEW);
+  >(POST_REVIEW, {
+    context: {
+      headers: {
+        Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "", 
+      },
+    },
+  });
 
   return {
     addReview,
