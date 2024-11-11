@@ -1,17 +1,43 @@
 import useIMDBStore from "../../lib/store/IMDBStore";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-export default function Pagination() {
+interface PaginationProps {
+  isNextDisabled: boolean;
+}
+
+export default function Pagination({ isNextDisabled }: PaginationProps) {
   const {
     discoverPagination: { currentPage },
     setDiscoverPagination: { nextPage, prevPage },
   } = useIMDBStore();
 
+  // Function to scroll to the top of the page
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handlePrevPage = () => {
+    prevPage();
+    scrollToTop();
+  };
+
+  const handleNextPage = () => {
+    nextPage();
+    scrollToTop();
+  };
+
   return (
     <section className="flex justify-center mb-5 items-center gap-5">
-      <ArrowLeft onClick={prevPage} className="cursor-pointer" />
+      <button>
+        <ArrowLeft onClick={handlePrevPage} className="cursor-pointer" />
+      </button>
       <span className="text-lg">Page {currentPage}</span>
-      <ArrowRight onClick={nextPage} className="cursor-pointer" />
+      <button disabled={isNextDisabled}>
+        <ArrowRight
+          onClick={handleNextPage}
+          className={`cursor-pointer ${isNextDisabled ? "text-gray-400" : ""}`}
+        />
+      </button>
     </section>
   );
 }

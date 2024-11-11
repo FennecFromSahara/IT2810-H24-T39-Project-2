@@ -1,16 +1,17 @@
+import { useEffect, useState } from "react";
 import useIMDBStore from "../../lib/store/IMDBStore";
 import {
-  Search,
   Type,
   Columns3,
   ArrowDownNarrowWide,
   Calendar,
+  RotateCcw,
 } from "lucide-react";
-import { useState } from "react";
 import { Slider } from "@/components/ui/slider";
 
 export default function SearchOptions() {
   const {
+    searchParameters: { title, genre, sortby, startYear, endYear },
     setSearchParameters: {
       setGenre,
       setSortBy,
@@ -18,23 +19,49 @@ export default function SearchOptions() {
       setStartYear,
       setEndYear,
     },
+    setDiscoverPagination: { resetPage },
   } = useIMDBStore();
 
   const currentYear = new Date().getFullYear();
 
-  // Local state to hold input values
-  const [title, setLocalTitle] = useState("");
-  const [yearRange, setYearRange] = useState<number[]>([1900, currentYear]); // Range slider for years
-  const [genre, setLocalGenre] = useState("");
-  const [sortBy, setLocalSortBy] = useState("");
+  // Local states for debouncing
+  const [debouncedTitle, setDebouncedTitle] = useState(title);
+  const [debouncedYearRange, setDebouncedYearRange] = useState([
+    startYear,
+    endYear,
+  ]);
 
-  const handleSearch = () => {
-    // Update the store only when the search button is pressed
-    setTitle(title);
-    setStartYear(yearRange[0]);
-    setEndYear(yearRange[1]);
-    setGenre(genre);
-    setSortBy(sortBy);
+  // Effect to debounce title search
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setTitle(debouncedTitle);
+      resetPage();
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, [debouncedTitle, setTitle, resetPage]);
+
+  // Effect to debounce year range slider
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setStartYear(debouncedYearRange[0]);
+      setEndYear(debouncedYearRange[1]);
+      resetPage();
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [debouncedYearRange, setStartYear, setEndYear, resetPage]);
+
+  // Reset all filters to default values
+  const handleReset = () => {
+    setDebouncedTitle("");
+    setDebouncedYearRange([1900, currentYear]);
+    setTitle("");
+    setStartYear(1900);
+    setEndYear(currentYear);
+    setGenre("");
+    setSortBy("");
+    resetPage();
   };
 
   const inputdivclass = "m-2";
@@ -54,7 +81,8 @@ export default function SearchOptions() {
             type="search"
             placeholder="Search movies, TV shows"
             className={inputclass}
-            onChange={(e) => setLocalTitle(e.currentTarget.value)}
+            onChange={(e) => setDebouncedTitle(e.currentTarget.value)}
+            value={debouncedTitle}
           />
         </div>
 
@@ -70,12 +98,13 @@ export default function SearchOptions() {
             max={currentYear}
             step={1}
             minStepsBetweenThumbs={10}
-            onValueChange={(values) => setYearRange(values)}
+            onValueChange={(values) => setDebouncedYearRange(values)}
+            value={debouncedYearRange}
             className="mt-4"
           />
           <div className="flex justify-between text-gray-700 mt-2">
-            <span>{yearRange[0]}</span>
-            <span>{yearRange[1]}</span>
+            <span>{debouncedYearRange[0]}</span>
+            <span>{debouncedYearRange[1]}</span>
           </div>
         </div>
 
@@ -85,8 +114,12 @@ export default function SearchOptions() {
             Genre
           </label>
           <select
-            onChange={(e) => setLocalGenre(e.currentTarget.value)}
+            onChange={(e) => {
+              setGenre(e.currentTarget.value);
+              resetPage();
+            }}
             className={inputclass}
+            value={genre}
           >
             <option value="">None</option>
             <option value="Action">Action</option>
@@ -106,8 +139,12 @@ export default function SearchOptions() {
             Sort by
           </label>
           <select
-            onChange={(e) => setLocalSortBy(e.currentTarget.value)}
+            onChange={(e) => {
+              setSortBy(e.currentTarget.value);
+              resetPage();
+            }}
             className={inputclass}
+            value={sortby}
           >
             <option value="">None</option>
             <option value="+imdbRating">Rating ASC</option>
@@ -119,10 +156,10 @@ export default function SearchOptions() {
 
         <button
           className="m-5 p-2 flex rounded-lg bg-blue-400 text-white justify-center gap-3 align-middle hover:bg-blue-500 items-center w-[100px] mx-auto"
-          onClick={handleSearch}
+          onClick={handleReset}
         >
-          Search
-          <Search size={20} className="" />
+          Reset
+          <RotateCcw size={20} />
         </button>
       </div>
     </section>

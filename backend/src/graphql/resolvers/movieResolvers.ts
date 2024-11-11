@@ -43,6 +43,51 @@ export const movieResolvers = {
         : undefined;
 
       try {
+        // Fetch the total count of movies matching the filters
+        const totalMovies = await prisma.movie.count({
+          where: {
+            AND: [
+              search
+                ? {
+                    title: {
+                      contains: search,
+                      mode: 'insensitive',
+                    },
+                  }
+                : {},
+              genre
+                ? {
+                    movieGenres: {
+                      some: {
+                        genre: {
+                          name: {
+                            equals: genre,
+                            mode: 'insensitive',
+                          },
+                        },
+                      },
+                    },
+                  }
+                : {},
+              startDate
+                ? {
+                    releaseYear: {
+                      gte: startDate,
+                    },
+                  }
+                : {},
+              endDate
+                ? {
+                    releaseYear: {
+                      lte: endDate,
+                    },
+                  }
+                : {},
+            ],
+          },
+        });
+
+        // Fetch the movies with pagination and sorting
         const movies = await prisma.movie.findMany({
           where: {
             AND: [
@@ -90,7 +135,12 @@ export const movieResolvers = {
           skip,
           take: limit,
         });
-        return movies;
+
+        // Return both the movies and the total count
+        return {
+          movies,
+          totalMovies,
+        };
       } catch (err) {
         console.error(err);
         throw new Error('Failed to fetch movies from database');
