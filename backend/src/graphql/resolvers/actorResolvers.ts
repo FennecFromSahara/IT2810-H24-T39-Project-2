@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient, Prisma } from '@prisma/client';
 
 interface Context {
   prisma: PrismaClient;
@@ -6,9 +6,27 @@ interface Context {
 
 export const actorResolvers = {
   Query: {
-    actors: async (_: unknown, __: unknown, context: Context) => {
+    actors: async (
+      _: unknown,
+      args: { search?: string; limit?: number },
+      context: Context
+    ) => {
       const { prisma } = context;
-      return prisma.actor.findMany();
+      const { search, limit } = args;
+
+      const where: Prisma.ActorWhereInput = search
+        ? {
+            fullname: {
+              contains: search,
+              mode: 'insensitive',
+            },
+          }
+        : {};
+
+      return prisma.actor.findMany({
+        where,
+        take: limit,
+      });
     },
     actor: async (_: unknown, args: { id: number }, context: Context) => {
       const { prisma } = context;
@@ -18,12 +36,23 @@ export const actorResolvers = {
   Actor: {
     movieActors: async (
       parent: { id: number },
-      __: unknown,
+      _: unknown,
       context: Context
     ) => {
       const { prisma } = context;
       return prisma.movieActor.findMany({
         where: { actorId: parent.id },
+      });
+    },
+    Country: async (
+      parent: { countryid?: number },
+      _: unknown,
+      context: Context
+    ) => {
+      const { prisma } = context;
+      if (!parent.countryid) return null;
+      return prisma.country.findUnique({
+        where: { id: parent.countryid },
       });
     },
   },

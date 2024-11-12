@@ -2,36 +2,37 @@ import { useQuery, gql } from "@apollo/client";
 import { Actor } from "@/lib/types";
 
 const GET_ACTORS = gql`
-  query GetActors {
-    actors {
+  query GetActors($search: String, $limit: Int) {
+    actors(search: $search, limit: $limit) {
       id
       fullname
-      movieActors {
-        movieId
-        movie {
-          id
-          title
-          posterUrl
-          imdbRating
-          plot
-          releaseYear
-          duration
-        }
-        actor {
-          id
-          fullname
-        }
-      }
+      imageurl
+      birthdate
+      description
     }
   }
 `;
+
+interface UseActorsOptions {
+  search?: string;
+  limit?: number;
+}
 
 interface GetActorsData {
   actors: Actor[];
 }
 
-export const useActors = () => {
-  const { data, loading, error } = useQuery<GetActorsData>(GET_ACTORS);
+export const useActors = (options?: UseActorsOptions) => {
+  const { data, loading, error } = useQuery<GetActorsData, UseActorsOptions>(
+    GET_ACTORS,
+    {
+      variables: {
+        search: options?.search || "",
+        limit: options?.limit || 10,
+      },
+      skip: !options?.search && !options?.limit,
+    },
+  );
 
   return {
     actors: data?.actors || [],
