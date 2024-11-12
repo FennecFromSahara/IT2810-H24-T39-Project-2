@@ -72,9 +72,7 @@ export default function ActorDetails() {
 
             <div className="flex items-center mb-4">
               <Calendar className="w-5 h-5 text-gray-500 mr-2" />
-              <span className="text-gray-800">
-                Birth Date: {formattedDate}
-              </span>
+              <span className="text-gray-800">Birth Date: {formattedDate}</span>
             </div>
           </div>
         </div>

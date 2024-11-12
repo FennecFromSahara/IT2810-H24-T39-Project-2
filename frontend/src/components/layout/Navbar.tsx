@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { LogOut, Menu, User } from "lucide-react";
 import { Link } from "react-router-dom";
 import useIMDBStore from "@/lib/store/IMDBStore";
-import SearchBar from "@/components/search/SeaarchBar";
+import SearchBar from "@/components/search/SearchBar";
 
 export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState(false);
