@@ -1,3 +1,5 @@
+// LoginPage.tsx
+import { useState, useEffect } from "react";
 import {
   CardContent,
   CardHeader,
@@ -9,9 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useLocation } from "react-router-dom";
-import { useState, useEffect } from "react";
 import useIMDBStore from "../lib/store/IMDBStore";
-
 import {
   Form,
   FormControl,
@@ -20,38 +20,46 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-
 import { useUser } from "@/hooks/useUser";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { GoogleLogin, CredentialResponse } from "@react-oauth/google";
+import { jwtDecode } from "jwt-decode";
+
+// Define the schema for form validation using Zod
+const formSchema = z.object({
+  username: z
+    .string()
+    .min(1, {
+      message: "Username must be at least 1 character.",
+    })
+    .max(20, {
+      message: "Username must be at most 20 characters.",
+    })
+    .regex(/^\S*$/, {
+      message: "Username cannot contain spaces.",
+    }),
+  password: z
+    .string()
+    .min(3, {
+      message: "Password must be at least 3 characters.",
+    })
+    .max(20, {
+      message: "Password must be at most 20 characters.",
+    })
+    // Optional password
+    .optional()
+    .or(z.literal("")),
+});
+
+// Define a type for the decoded Google token payload
+interface GoogleTokenPayload {
+  email_verified: boolean;
+  name: string;
+}
 
 export default function LoginPage() {
-  const formSchema = z.object({
-    username: z
-      .string()
-      .min(1, {
-        message: "Username must be at least 1 character.",
-      })
-      .max(20, {
-        message: "Username must be at most 20 characters.",
-      })
-      .regex(/^\S*$/, {
-        message: "Username cannot contain spaces.",
-      }),
-    password: z
-      .string()
-      .min(3, {
-        message: "Password must be at least 3 characters.",
-      })
-      .max(20, {
-        message: "Password must be at most 20 characters.",
-      })
-      // Optional password
-      .optional()
-      .or(z.literal("")),
-  });
-
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -61,7 +69,6 @@ export default function LoginPage() {
   });
 
   const [error, setError] = useState("");
-
   const [isLogin, setIsLogin] = useState(true);
   const location = useLocation();
 
@@ -69,14 +76,14 @@ export default function LoginPage() {
     setUserInfo: { setToken, setUsername: setStoreUsername },
   } = useIMDBStore();
 
+  const { createUser, validateUser, googleLogin } = useUser();
+
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     setIsLogin(params.get("t") !== "signup");
     form.reset();
     setError("");
   }, [location, form]);
-
-  const { createUser, validateUser } = useUser();
 
   const handleSignup = async (data: z.infer<typeof formSchema>) => {
     try {
@@ -115,6 +122,51 @@ export default function LoginPage() {
     }
   };
 
+  // Handle successful Google login
+  const handleGoogleSuccess = async (
+    credentialResponse: CredentialResponse,
+  ) => {
+    if (credentialResponse.credential) {
+      try {
+        const decoded: GoogleTokenPayload = jwtDecode(
+          credentialResponse.credential,
+        );
+
+        if (!decoded.email_verified) {
+          setError("Google account email not verified.");
+          return;
+        }
+
+        // Send the credential to your backend via the googleLogin mutation
+        const res = await googleLogin({
+          variables: {
+            token: credentialResponse.credential,
+          },
+        });
+
+        if (res.data?.googleLogin) {
+          setToken(res.data.googleLogin.token);
+          setStoreUsername(res.data.googleLogin.user.username);
+          window.location.href = "/";
+        } else {
+          setError("Google authentication failed.");
+        }
+      } catch (error: unknown) {
+        setError("Google authentication failed.");
+        console.error("Google Login Error:", error);
+      }
+    } else {
+      setError(
+        "Google authentication was unsuccessful. No credential returned.",
+      );
+    }
+  };
+
+  // Handle failed Google login
+  const handleGoogleFailure = () => {
+    setError("Google authentication was unsuccessful. Please try again.");
+  };
+
   return (
     <div className="flex items-center justify-center mt-20">
       <Card className="w-full max-w-md mx-auto">
@@ -122,8 +174,8 @@ export default function LoginPage() {
           <CardTitle>{isLogin ? "Sign in" : "Create account"}</CardTitle>
           <CardDescription>
             {isLogin
-              ? "Sign with username and password."
-              : "Create account with a username and optionally a password."}
+              ? "Sign in with your username and password."
+              : "Create an account with a username and optionally a password."}
           </CardDescription>
         </CardHeader>
         {error ? (
@@ -194,10 +246,27 @@ export default function LoginPage() {
                 />
               </div>
             </CardContent>
-            <CardFooter>
+            {/* Adjusted CardFooter */}
+            <CardFooter className="flex flex-col items-center space-y-4 w-full">
+              {/* Submit Button */}
               <Button type="submit" className="w-full bg-gray-900">
                 {isLogin ? "Sign in" : "Create account"}
               </Button>
+
+              {/* Divider */}
+              <div className="flex items-center w-full">
+                <hr className="flex-grow border-gray-300" />
+                <span className="px-2 text-gray-500">OR</span>
+                <hr className="flex-grow border-gray-300" />
+              </div>
+
+              {/* Google Login Button */}
+              <div className="w-full flex justify-center">
+                <GoogleLogin
+                  onSuccess={handleGoogleSuccess}
+                  onError={handleGoogleFailure}
+                />
+              </div>
             </CardFooter>
           </form>
         </Form>

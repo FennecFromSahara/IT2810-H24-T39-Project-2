@@ -1,10 +1,14 @@
 import { PrismaClient } from '@prisma/client';
 import { hash, compare, genSalt } from 'bcrypt';
 import { createAccessToken } from '../../authentication/jwtutils';
+import { OAuth2Client } from 'google-auth-library';
 
 interface Context {
   prisma: PrismaClient;
 }
+
+// Google OAuth2 client
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 export const userResolvers = {
   Mutation: {
@@ -20,11 +24,11 @@ export const userResolvers = {
     ) => {
       const { prisma } = context;
 
-      const userinDB = await prisma.user.findUnique({
+      const userInDB = await prisma.user.findUnique({
         where: { username: args.data.username },
       });
 
-      if (userinDB) {
+      if (userInDB) {
         throw new Error('User already exists');
       }
 
@@ -53,6 +57,61 @@ export const userResolvers = {
 
         user.password = createAccessToken(user.username.toString());
         return user;
+      }
+    },
+
+    // Google Login Mutation Resolver
+    googleLogin: async (
+      _: unknown,
+      args: { token: string },
+      context: Context
+    ): Promise<{ token: string; user: any }> => {
+      const { prisma } = context;
+      const { token } = args;
+
+      try {
+        // Verify the Google token
+        const ticket = await client.verifyIdToken({
+          idToken: token,
+          audience: process.env.GOOGLE_CLIENT_ID,
+        });
+        const payload = ticket.getPayload();
+
+        if (!payload) {
+          throw new Error('Invalid Google token payload');
+        }
+
+        const { name } = payload;
+
+        if (!name) {
+          throw new Error('name not available in Google token');
+        }
+
+        // Check if user exists based on name
+        let user = await prisma.user.findUnique({
+          where: { username: name },
+        });
+
+        if (!user) {
+          // If user doesn't exist, create a new user
+          user = await prisma.user.create({
+            data: {
+              username: name,
+              password: null,
+            },
+          });
+        }
+
+        // Generate your application's token
+        const appToken = createAccessToken(user.username.toString());
+
+        return {
+          token: appToken,
+          user,
+        };
+      } catch (error) {
+        console.error('Google Login Error:', error);
+        throw new Error('Google authentication failed');
       }
     },
   },

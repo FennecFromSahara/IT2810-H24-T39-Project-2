@@ -79,6 +79,11 @@ export const typeDefs = gql`
     totalMovies: Int!
   }
 
+  type AuthPayload {
+    token: String!
+    user: User!
+  }
+
   type Query {
     # Movie queries
     movies(
@@ -133,5 +138,8 @@ export const typeDefs = gql`
     addMovie(data: MovieCreateInput!): Movie!
     addReview(data: ReviewCreateInput!): Review!
     createUser(data: UserInput!): User!
+
+    # Google Login Mutation
+    googleLogin(token: String!): AuthPayload!
   }
 `;

@@ -20,6 +20,18 @@ const VALIDATE_USER = gql`
   }
 `;
 
+// Mutation for Google login
+const GOOGLE_LOGIN = gql`
+  mutation googleLogin($token: String!) {
+    googleLogin(token: $token) {
+      token
+      user {
+        username
+      }
+    }
+  }
+`;
+
 export interface PostUserData {
   username: string;
   password: string;
@@ -37,8 +49,17 @@ export const useUser = () => {
     PostUserData
   >(VALIDATE_USER);
 
+  // Mutation hook for Google login
+  const [googleLogin] = useMutation<
+    {
+      googleLogin: { token: string; user: { username: string; email: string } };
+    },
+    { token: string }
+  >(GOOGLE_LOGIN);
+
   return {
     createUser,
     validateUser,
+    googleLogin,
   };
 };
