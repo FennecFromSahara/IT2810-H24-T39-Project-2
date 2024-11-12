@@ -46,7 +46,7 @@ export default function Navbar() {
     return () => {
       window.removeEventListener("resize", handleResize);
     };
-  }, []);
+  }, [isTokenExpired]);
 
   return (
     <header className="bg-gray-900 text-white">

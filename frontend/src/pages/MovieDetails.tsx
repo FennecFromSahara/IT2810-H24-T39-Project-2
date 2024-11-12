@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import Hero from "@/components/layout/Hero";
 import { Star, Calendar, Clock, Send } from "lucide-react";
 import { CardContent, CardHeader, Card, CardTitle } from "@/components/ui/card";
-import { useMovie } from "@/hooks/getMovie";
+import { useMovie } from "@/hooks/useMovie";
 import * as React from "react";
 import useIMDBStore from "@/lib/store/IMDBStore";
 import { useReview, PostReviewData } from "@/hooks/useReview";
