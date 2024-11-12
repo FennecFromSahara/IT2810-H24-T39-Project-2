@@ -6,10 +6,8 @@ import DiscoverActorPage from "./pages/DiscoverActorPage";
 import ActorDetails from "./pages/ActorDetails";
 import LoginPage from "./pages/LoginPage";
 
-
 function App() {
   return (
-
     <Routes>
       <Route path="/" element={<Homepage />} />
       <Route path="/movies/:id" element={<MovieDetails />} />
@@ -18,7 +16,6 @@ function App() {
       <Route path="/actors/:id" element={<ActorDetails />} />
       <Route path="/login" element={<LoginPage />} />
     </Routes>
-
   );
 }
 

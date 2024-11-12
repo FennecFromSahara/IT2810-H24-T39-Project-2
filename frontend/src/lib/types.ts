@@ -18,7 +18,7 @@ export type MovieActor = {
 export type Actor = {
   id: number;
   name: string;
-  photoUrl : string;
+  photoUrl: string;
   rating: number;
   bio: string;
   birthDate: string;

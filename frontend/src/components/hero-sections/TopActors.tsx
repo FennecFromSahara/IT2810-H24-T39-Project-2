@@ -1,5 +1,4 @@
 import Hero from "../layout/Hero";
-import ActorCard from "../cards/ActorCard";
 import { Actor } from "../../../../backend/src/data/actors";
 import { Link } from "react-router-dom"; // Import Link for navigation
 
@@ -7,7 +6,7 @@ const topActors = Actor.slice(0, 4);
 
 const TopActors = () => {
   return (
-    <Hero className="bg-gray-100">
+    <Hero className="bg-gray-100 pt-2">
       <h1 className="text-2xl md:text-4xl font-bold text-black my-4">
         Top Actors
       </h1>

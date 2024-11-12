@@ -13,7 +13,7 @@ const CREATE_USER = gql`
 // Query for validating user
 const VALIDATE_USER = gql`
   query validateUser($username: String!, $password: String) {
-    validateUser(username: $username, password: $password ) {
+    validateUser(username: $username, password: $password) {
       username
       password
     }
@@ -27,10 +27,15 @@ export interface PostUserData {
 
 export const useUser = () => {
   // Mutation hook for creating user
-  const [ createUser ] = useMutation<{ createUser: PostUserData }, PostUserData>(CREATE_USER);
+  const [createUser] = useMutation<{ createUser: PostUserData }, PostUserData>(
+    CREATE_USER,
+  );
 
   // Lazy query hook for validating user
-  const [ validateUser ] = useLazyQuery<{ validateUser: PostUserData }, PostUserData>(VALIDATE_USER);
+  const [validateUser] = useLazyQuery<
+    { validateUser: PostUserData },
+    PostUserData
+  >(VALIDATE_USER);
 
   return {
     createUser,

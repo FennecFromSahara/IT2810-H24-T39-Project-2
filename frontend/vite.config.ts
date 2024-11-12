@@ -6,7 +6,7 @@ export default defineConfig({
   base: "/project2/",
   plugins: [react()],
   server: {
-    open: true
+    open: true,
   },
   resolve: {
     alias: {

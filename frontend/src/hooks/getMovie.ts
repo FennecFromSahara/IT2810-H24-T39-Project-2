@@ -71,7 +71,7 @@ interface GetMovieData {
           id: number;
           rating: number;
           review: string | null;
-          user: { username: string};
+          user: { username: string };
           reviewDate: string;
         }[];
       })

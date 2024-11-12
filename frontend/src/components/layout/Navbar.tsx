@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { LogOut, Menu, Search, User} from "lucide-react";
+import { LogOut, Menu, Search, User } from "lucide-react";
 import { Link } from "react-router-dom";
 import useIMDBStore from "../../lib/store/IMDBStore";
 
@@ -12,14 +12,17 @@ export default function Navbar() {
     }
   };
 
-  const {userInfo: { username, token }, setUserInfo: { setToken, setUsername }} = useIMDBStore();
+  const {
+    userInfo: { username, token },
+    setUserInfo: { setToken, setUsername },
+  } = useIMDBStore();
 
   const isTokenExpired = () => {
     if (!token) return true;
-    const arrayToken = token.split('.');
+    const arrayToken = token.split(".");
     const tokenPayload = JSON.parse(atob(arrayToken[1]));
     return Math.floor(new Date().getTime() / 1000) >= tokenPayload?.exp;
-  }
+  };
 
   const handleResize = () => {
     if (window.innerWidth >= 768) {
@@ -30,8 +33,7 @@ export default function Navbar() {
   const logOut = () => {
     setToken("");
     setUsername("");
-  }
-
+  };
 
   useEffect(() => {
     if (isTokenExpired()) {
@@ -54,10 +56,7 @@ export default function Navbar() {
         </Link>
         {/* Desktop Navigation */}
         <nav className="hidden md:flex space-x-6 mr-6">
-          <Link
-            to={`discover`}
-            className="hover:text-gray-300"
-          >
+          <Link to={`discover`} className="hover:text-gray-300">
             Discover
           </Link>
           <Link to="discoverActors" className="hover:text-gray-300">
@@ -82,29 +81,33 @@ export default function Navbar() {
         </div>
         {/* Desktop Sign In */}
         <div className="hidden md:flex items-center ml-6 space-x-4">
-          { username ? (
+          {username ? (
             <>
-          <span className="text-gray-300 flex gap-3"><User/>{username}</span>
-          <button className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-full flex gap-3 items-center" onClick={logOut}>
-            <LogOut />
-            Sign Out
-          </button>
-          </>
+              <span className="text-gray-300 flex gap-3">
+                <User />
+                {username}
+              </span>
+              <button
+                className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-full flex gap-3 items-center"
+                onClick={logOut}
+              >
+                <LogOut />
+                Sign Out
+              </button>
+            </>
           ) : (
-          <>
-          <Link to="login?t=login" className="hover:text-gray-300">
-            Sign In
-          </Link>
-          <Link
-            to="login?t=signup"
-            className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-full"
-          >
-            Create Account
-          </Link>
-          </>
-          
-        )}
-          
+            <>
+              <Link to="login?t=login" className="hover:text-gray-300">
+                Sign In
+              </Link>
+              <Link
+                to="login?t=signup"
+                className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-full"
+              >
+                Create Account
+              </Link>
+            </>
+          )}
         </div>
         {/* Mobile Menu Icon */}
         <div className="md:hidden ml-auto">
@@ -134,37 +137,37 @@ export default function Navbar() {
             />
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
           </div>
-          <Link
-            to={`discover`}
-            className="hover:text-gray-300"
-          >
+          <Link to={`discover`} className="hover:text-gray-300">
             Discover
           </Link>
           <Link to="discoverActors" className="hover:text-gray-300">
-
             Actors
           </Link>
           <hr className="border-gray-600" />
-          { username ? (
+          {username ? (
             <>
-            <p className="flex gap-3">
-              <User />
-              {username}</p>
-              <button className="hover:underline py-2 rounded-full flex gap-3 items-center" onClick={logOut}>
+              <p className="flex gap-3">
+                <User />
+                {username}
+              </p>
+              <button
+                className="hover:underline py-2 rounded-full flex gap-3 items-center"
+                onClick={logOut}
+              >
                 <LogOut />
                 Sign out
-                </button>
-             </>
-          ) :  (
+              </button>
+            </>
+          ) : (
             <>
-          <Link to="login?t=login" className="hover:text-gray-300">
-            Sign In
-          </Link>
-          <Link to="login?t=signup" className="hover:text-gray-300">
-            Create Account
-          </Link>
-          </>) 
-       }
+              <Link to="login?t=login" className="hover:text-gray-300">
+                Sign In
+              </Link>
+              <Link to="login?t=signup" className="hover:text-gray-300">
+                Create Account
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </header>
