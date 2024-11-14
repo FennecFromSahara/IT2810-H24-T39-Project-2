@@ -87,8 +87,8 @@ model Review {
 
 model WatchlistEntry {
   id      Int   @id @default(autoincrement())
-  movieid Int
-  userid  Int
-  Movie   Movie @relation(fields: [movieid], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  User    User  @relation(fields: [userid], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  movieId Int
+  userId  Int
+  Movie   Movie @relation(fields: [movieId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "WatchlistEntry_movieid_fkey")
+  User    User  @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "WatchlistEntry_userid_fkey")
 }

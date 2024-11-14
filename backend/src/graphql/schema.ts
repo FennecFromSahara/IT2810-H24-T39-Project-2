@@ -74,6 +74,14 @@ export const typeDefs = gql`
     movie: Movie!
   }
 
+  type WatchlistEntry {
+    id: Int!
+    movieId: Int!
+    userId: Int!
+    movie: Movie!
+    user: User!
+  }
+
   type MovieResponse {
     movies: [Movie!]!
     totalMovies: Int!
