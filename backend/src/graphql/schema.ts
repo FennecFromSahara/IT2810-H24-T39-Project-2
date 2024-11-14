@@ -107,6 +107,9 @@ export const typeDefs = gql`
 
     # User queries
     validateUser(username: String!, password: String): User
+
+    # Genre queries
+    genres: [Genre!]!
   }
 
   input MovieCreateInput {

@@ -8,6 +8,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
+import { useGenres } from "@/hooks/useGenres";
 
 export default function SearchOptions() {
   const {
@@ -31,6 +32,12 @@ export default function SearchOptions() {
     startYear,
     endYear,
   ]);
+
+  const {
+    genres: fetchedGenres,
+    loading: genresLoading,
+    error: genresError,
+  } = useGenres();
 
   // Effect to debounce title search
   useEffect(() => {
@@ -64,17 +71,6 @@ export default function SearchOptions() {
     setSortBy("");
     resetPage();
   };
-
-  const checkableGenres = [
-    "Action",
-    "Adventure",
-    "Comedy",
-    "Drama",
-    "Fantasy",
-    "Horror",
-    "Mystery",
-    "Thriller",
-  ];
 
   const inputdivclass = "m-2";
   const inputclass =
@@ -125,20 +121,26 @@ export default function SearchOptions() {
             <Columns3 size={20} className="inline" />
             Genre
           </label>
-          <div className="flex flex-col gap-2 mt-2">
-            {checkableGenres.map((g) => (
-              <label key={g} className="flex items-center gap-1">
-                <input
-                  type="checkbox"
-                  checked={genres.includes(g)}
-                  onChange={() => {
-                    toggleGenre(g);
-                    resetPage();
-                  }}
-                />
-                {g}
-              </label>
-            ))}
+          <div className="grid grid-cols-2 gap-2 mt-2">
+            {genresLoading ? (
+              <p>Loading genres...</p>
+            ) : genresError ? (
+              <p>Error loading genres</p>
+            ) : (
+              fetchedGenres.map((g) => (
+                <label key={g.id} className="flex items-center gap-1">
+                  <input
+                    type="checkbox"
+                    checked={genres.includes(g.name)}
+                    onChange={() => {
+                      toggleGenre(g.name);
+                      resetPage();
+                    }}
+                  />
+                  {g.name}
+                </label>
+              ))
+            )}
           </div>
         </div>
 
