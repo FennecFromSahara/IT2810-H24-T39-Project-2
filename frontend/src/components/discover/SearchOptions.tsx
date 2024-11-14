@@ -11,9 +11,10 @@ import { Slider } from "@/components/ui/slider";
 
 export default function SearchOptions() {
   const {
-    searchParameters: { title, genre, sortby, startYear, endYear },
+    searchParameters: { title, genres, sortby, startYear, endYear },
     setSearchParameters: {
-      setGenre,
+      setGenres,
+      toggleGenre,
       setSortBy,
       setTitle,
       setStartYear,
@@ -59,10 +60,21 @@ export default function SearchOptions() {
     setTitle("");
     setStartYear(1900);
     setEndYear(currentYear);
-    setGenre("");
+    setGenres([]);
     setSortBy("");
     resetPage();
   };
+
+  const checkableGenres = [
+    "Action",
+    "Adventure",
+    "Comedy",
+    "Drama",
+    "Fantasy",
+    "Horror",
+    "Mystery",
+    "Thriller",
+  ];
 
   const inputdivclass = "m-2";
   const inputclass =
@@ -108,29 +120,26 @@ export default function SearchOptions() {
           </div>
         </div>
 
-        <div className={inputdivclass}>
+        <div className="m-2">
           <label htmlFor="genre" className="flex gap-2 items-center">
             <Columns3 size={20} className="inline" />
             Genre
           </label>
-          <select
-            onChange={(e) => {
-              setGenre(e.currentTarget.value);
-              resetPage();
-            }}
-            className={inputclass}
-            value={genre}
-          >
-            <option value="">None</option>
-            <option value="Action">Action</option>
-            <option value="Adventure">Adventure</option>
-            <option value="Comedy">Comedy</option>
-            <option value="Drama">Drama</option>
-            <option value="Fantasy">Fantasy</option>
-            <option value="Horror">Horror</option>
-            <option value="Mystery">Mystery</option>
-            <option value="Thriller">Thriller</option>
-          </select>
+          <div className="flex flex-col gap-2 mt-2">
+            {checkableGenres.map((g) => (
+              <label key={g} className="flex items-center gap-1">
+                <input
+                  type="checkbox"
+                  checked={genres.includes(g)}
+                  onChange={() => {
+                    toggleGenre(g);
+                    resetPage();
+                  }}
+                />
+                {g}
+              </label>
+            ))}
+          </div>
         </div>
 
         <div className={inputdivclass}>

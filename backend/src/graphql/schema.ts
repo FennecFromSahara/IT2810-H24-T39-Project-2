@@ -92,7 +92,7 @@ export const typeDefs = gql`
       sortOrder: String
       page: Int
       limit: Int
-      genre: String
+      genres: [String]
       startYear: Int
       endYear: Int
     ): MovieResponse!

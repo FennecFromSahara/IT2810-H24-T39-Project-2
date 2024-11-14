@@ -14,7 +14,7 @@ export const movieResolvers = {
         sortOrder?: Prisma.SortOrder;
         page?: number;
         limit?: number;
-        genre?: string;
+        genres?: string[];
         startYear?: number;
         endYear?: number;
       },
@@ -27,7 +27,7 @@ export const movieResolvers = {
         sortOrder = 'asc',
         page = 1,
         limit = 10,
-        genre,
+        genres,
         startYear,
         endYear,
       } = args;
@@ -55,18 +55,20 @@ export const movieResolvers = {
                     },
                   }
                 : {},
-              genre
+              genres && genres.length > 0
                 ? {
-                    movieGenres: {
-                      some: {
-                        genre: {
-                          name: {
-                            equals: genre,
-                            mode: 'insensitive',
+                    AND: genres.map((genre) => ({
+                      movieGenres: {
+                        some: {
+                          genre: {
+                            name: {
+                              equals: genre,
+                              mode: 'insensitive',
+                            },
                           },
                         },
                       },
-                    },
+                    })),
                   }
                 : {},
               startDate
@@ -99,18 +101,20 @@ export const movieResolvers = {
                     },
                   }
                 : {},
-              genre
+              genres && genres.length > 0
                 ? {
-                    movieGenres: {
-                      some: {
-                        genre: {
-                          name: {
-                            equals: genre,
-                            mode: 'insensitive',
+                    AND: genres.map((genre) => ({
+                      movieGenres: {
+                        some: {
+                          genre: {
+                            name: {
+                              equals: genre,
+                              mode: 'insensitive',
+                            },
                           },
                         },
                       },
-                    },
+                    })),
                   }
                 : {},
               startDate

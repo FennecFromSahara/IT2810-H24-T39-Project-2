@@ -6,7 +6,7 @@ import { Movie } from "@/lib/types";
 
 export default function MovieSection() {
   const {
-    searchParameters: { title, genre, sortby, startYear, endYear },
+    searchParameters: { title, genres, sortby, startYear, endYear },
     discoverPagination: { currentPage },
   } = useIMDBStore();
 
@@ -17,7 +17,7 @@ export default function MovieSection() {
     search: title,
     sortBy: sortbyString,
     sortOrder: sortOrder,
-    genre: genre,
+    genres: genres,
     page: currentPage,
     limit: 12,
     startYear: startYear,
