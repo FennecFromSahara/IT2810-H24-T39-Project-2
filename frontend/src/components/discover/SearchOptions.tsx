@@ -16,6 +16,17 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Checkbox } from "../ui/checkbox";
+import { Label } from "../ui/label";
+import { Input } from "../ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Button } from "../ui/button";
 
 export default function SearchOptions() {
   const {
@@ -79,35 +90,37 @@ export default function SearchOptions() {
     resetPage();
   };
 
-  const inputdivclass = "m-2";
-  const inputclass =
-    "w-full py-2 pl-10 pr-4 text-gray-900 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 mt-2";
-
   return (
-    <section className="bg-blue-50 p-5 flex-col items-start justify-center m-4 shadow-md rounded-lg border h-fit md:w-2/5 md:max-w-[350px]">
+    <section className="p-5 flex-col items-start justify-center m-4 shadow-md rounded-lg border h-fit md:w-2/5 md:max-w-[350px]">
       <h2 className="text-xl text-center mb-3 font-semibold">Filter results</h2>
       <div className="flex flex-col align-middle ">
-        <div className={inputdivclass}>
-          <label htmlFor="title" className="flex gap-2 items-center">
+        {/* Title search input */}
+        <div className="m-2">
+          <Label htmlFor="title" className="flex gap-2 items-center text-base">
             <Type size={20} className="inline" />
             Title
-          </label>
-          <input
+          </Label>
+          <Input
+            id="title"
             type="search"
             placeholder="Search movies, TV shows"
-            className={inputclass}
+            className="w-full mt-2"
             onChange={(e) => setDebouncedTitle(e.currentTarget.value)}
             value={debouncedTitle}
           />
         </div>
 
         {/* Year Range Slider */}
-        <div className={inputdivclass}>
-          <label htmlFor="yearRange" className="flex gap-2 items-center">
+        <div className="m-2">
+          <Label
+            htmlFor="yearRange"
+            className="flex gap-2 items-center text-base"
+          >
             <Calendar size={20} className="inline" />
             Year Range
-          </label>
+          </Label>
           <Slider
+            id="yearRange"
             defaultValue={[1900, currentYear]}
             min={1900}
             max={currentYear}
@@ -123,16 +136,14 @@ export default function SearchOptions() {
           </div>
         </div>
 
+        {/* Genre Accordion */}
         <Accordion type="single" collapsible className="m-2">
           <AccordionItem value="item-1">
             <AccordionTrigger>
-              <label
-                htmlFor="genre"
-                className="flex gap-2 items-center text-base font-normal"
-              >
+              <div className="flex gap-2 items-center text-base">
                 <Columns3 size={20} className="inline" />
                 Genres
-              </label>
+              </div>
             </AccordionTrigger>
             <AccordionContent>
               <div className="grid grid-cols-2 gap-2 mt-2">
@@ -142,16 +153,17 @@ export default function SearchOptions() {
                   <p>Error loading genres</p>
                 ) : (
                   fetchedGenres.map((g) => (
-                    <label key={g.id} className="flex items-center gap-1">
+                    <div className="flex items-center gap-1" key={g.id}>
                       <Checkbox
+                        id={g.id}
                         checked={genres.includes(g.name)}
                         onCheckedChange={() => {
                           toggleGenre(g.name);
                           resetPage();
                         }}
                       />
-                      {g.name}
-                    </label>
+                      <Label htmlFor={g.id}>{g.name}</Label>
+                    </div>
                   ))
                 )}
               </div>
@@ -159,34 +171,39 @@ export default function SearchOptions() {
           </AccordionItem>
         </Accordion>
 
-        <div className={inputdivclass}>
-          <label htmlFor="sortBy" className="flex gap-2 items-center">
+        {/* Sort by dropdown */}
+        <div className="m-2">
+          <Label htmlFor="sortBy" className="flex gap-2 items-center text-base">
             <ArrowDownNarrowWide size={20} className="inline" />
             Sort by
-          </label>
-          <select
-            onChange={(e) => {
-              setSortBy(e.currentTarget.value);
+          </Label>
+          <Select
+            value={sortby}
+            onValueChange={(value) => {
+              setSortBy(value === "none" ? "" : value);
               resetPage();
             }}
-            className={inputclass}
-            value={sortby}
           >
-            <option value="">None</option>
-            <option value="+imdbRating">Rating ASC</option>
-            <option value="-imdbRating">Rating DESC</option>
-            <option value="+releaseYear">Year ASC</option>
-            <option value="-releaseYear">Year DESC</option>
-          </select>
+            <SelectTrigger className="w-full mt-2">
+              <SelectValue placeholder="None" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="none">None</SelectItem>
+                <SelectItem value="+imdbRating">Worst rating</SelectItem>
+                <SelectItem value="-imdbRating">Best rating</SelectItem>
+                <SelectItem value="+releaseYear">Oldest</SelectItem>
+                <SelectItem value="-releaseYear">Newest</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
         </div>
 
-        <button
-          className="m-5 p-2 flex rounded-lg bg-blue-400 text-white justify-center gap-3 align-middle hover:bg-blue-500 items-center w-[100px] mx-auto"
-          onClick={handleReset}
-        >
+        {/* Reset button */}
+        <Button className="m-5 gap-3 w-[100px] mx-auto" onClick={handleReset}>
           Reset
           <RotateCcw size={20} />
-        </button>
+        </Button>
       </div>
     </section>
   );
