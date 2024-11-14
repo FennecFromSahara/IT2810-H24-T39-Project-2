@@ -1,4 +1,5 @@
 import express from 'express';
+import process from 'node:process';
 import { ApolloServer } from 'apollo-server-express';
 import { typeDefs } from './graphql/schema';
 import { resolvers } from './graphql/resolvers/index';
