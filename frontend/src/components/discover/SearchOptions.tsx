@@ -15,6 +15,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Checkbox } from "../ui/checkbox";
 
 export default function SearchOptions() {
   const {
@@ -142,10 +143,9 @@ export default function SearchOptions() {
                 ) : (
                   fetchedGenres.map((g) => (
                     <label key={g.id} className="flex items-center gap-1">
-                      <input
-                        type="checkbox"
+                      <Checkbox
                         checked={genres.includes(g.name)}
-                        onChange={() => {
+                        onCheckedChange={() => {
                           toggleGenre(g.name);
                           resetPage();
                         }}
