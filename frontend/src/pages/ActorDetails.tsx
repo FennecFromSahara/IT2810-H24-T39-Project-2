@@ -7,6 +7,8 @@ export default function ActorDetails() {
   const { id } = useParams<{ id: string }>();
   const numericId = parseInt(id || "", 10);
 
+  const { actor, loading, error } = useActor(numericId);
+
   if (isNaN(numericId)) {
     return (
       <div className="flex items-center justify-center h-screen">
@@ -16,8 +18,6 @@ export default function ActorDetails() {
       </div>
     );
   }
-
-  const { actor, loading, error } = useActor(numericId);
 
   if (loading) {
     return <div>Loading actor details...</div>;
