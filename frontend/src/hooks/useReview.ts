@@ -2,18 +2,8 @@ import { gql, useMutation } from "@apollo/client";
 import useIMDBStore from "../lib/store/IMDBStore";
 
 const POST_REVIEW = gql`
-  mutation AddReview(
-    $rating: Int!
-    $review: String!
-    $movieId: Int!
-  ) {
-    addReview(
-      data: {
-        rating: $rating
-        review: $review
-        movieId: $movieId
-      }
-    ) {
+  mutation AddReview($rating: Int!, $review: String!, $movieId: Int!) {
+    addReview(data: { rating: $rating, review: $review, movieId: $movieId }) {
       id
       review
       rating
@@ -42,7 +32,7 @@ export const useReview = () => {
   >(POST_REVIEW, {
     context: {
       headers: {
-        Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "", 
+        Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "",
       },
     },
   });

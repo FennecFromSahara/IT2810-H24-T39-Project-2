@@ -16,7 +16,6 @@ const server = new ApolloServer({
   typeDefs,
   resolvers,
   context: ({ req }) => {
-
     // Get token from headers and add the user data to context
     const token = req.headers.authorization || '';
 

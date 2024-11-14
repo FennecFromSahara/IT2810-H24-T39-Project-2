@@ -19,10 +19,11 @@ model Actor {
 }
 
 model User {
-  id       Int      @id @default(autoincrement())
-  username String   @unique(map: "unique_username")
-  password String?
-  reviews  Review[]
+  id             Int              @id @default(autoincrement())
+  username       String           @unique(map: "unique_username")
+  password       String?
+  reviews        Review[]
+  WatchlistEntry WatchlistEntry[]
 }
 
 model Country {
@@ -39,18 +40,19 @@ model Genre {
 }
 
 model Movie {
-  id          Int          @id @default(autoincrement())
-  title       String
-  releaseYear DateTime     @db.Date
-  duration    Int?
-  posterUrl   String?
-  plot        String?
-  imdbRating  String?
-  countryId   Int?
-  country     Country?     @relation(fields: [countryId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  movieActors MovieActor[]
-  movieGenres MovieGenre[]
-  reviews     Review[]
+  id             Int              @id @default(autoincrement())
+  title          String
+  releaseYear    DateTime         @db.Date
+  duration       Int?
+  posterUrl      String?
+  plot           String?
+  imdbRating     String?
+  countryId      Int?
+  country        Country?         @relation(fields: [countryId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  movieActors    MovieActor[]
+  movieGenres    MovieGenre[]
+  reviews        Review[]
+  WatchlistEntry WatchlistEntry[]
 }
 
 model MovieActor {
@@ -81,4 +83,12 @@ model Review {
   userId     Int
   movie      Movie    @relation(fields: [movieId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   user       User     @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "fk_user")
+}
+
+model WatchlistEntry {
+  id      Int   @id @default(autoincrement())
+  movieid Int
+  userid  Int
+  Movie   Movie @relation(fields: [movieid], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  User    User  @relation(fields: [userid], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }

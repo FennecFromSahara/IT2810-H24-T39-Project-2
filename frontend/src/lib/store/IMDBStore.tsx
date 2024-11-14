@@ -47,13 +47,12 @@ interface UserInfoState {
   token: string;
 }
 
-
 const useIMDBStore = create<IMDBStore>()(
   persist(
     (set) => ({
       userInfo: {
         username: "",
-        token: ""
+        token: "",
       },
 
       setUserInfo: {
@@ -64,8 +63,7 @@ const useIMDBStore = create<IMDBStore>()(
         setToken: (token: string) =>
           set((state) => ({
             userInfo: { ...state.userInfo, token },
-          }),
-          ),
+          })),
       },
       searchParameters: {
         title: "",
@@ -149,13 +147,15 @@ const useIMDBStore = create<IMDBStore>()(
             },
           })),
       },
-    }), {
-    name: "imdb-store",
-    partialize: (state) => ({
-      userInfo: state.userInfo,
     }),
-    }),
-  );
+    {
+      name: "imdb-store",
+      partialize: (state) => ({
+        userInfo: state.userInfo,
+      }),
+    },
+  ),
+);
 
 /**
  * maybe change to persist later?

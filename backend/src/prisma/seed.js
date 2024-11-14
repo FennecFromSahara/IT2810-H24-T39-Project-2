@@ -9,7 +9,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 const client_1 = require("@prisma/client");
 const faker_1 = require("@faker-js/faker");
 const prisma = new client_1.PrismaClient();

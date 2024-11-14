@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 import Hero from "@/components/layout/Hero";
 import { Star, Calendar, Clock, Send } from "lucide-react";
 import { CardContent, CardHeader, Card, CardTitle } from "@/components/ui/card";
-import { useMovie } from "@/hooks/getMovie";
+import { useMovie } from "@/hooks/useMovie";
 import * as React from "react";
 import useIMDBStore from "@/lib/store/IMDBStore";
 import { useReview, PostReviewData } from "@/hooks/useReview";
@@ -11,8 +11,9 @@ import { Link } from "react-router-dom";
 export default function MovieDetails() {
   const { id } = useParams<{ id: string }>();
   const movieId = parseInt(id || "", 10);
-  const { userInfo: { username } } = useIMDBStore();
-
+  const {
+    userInfo: { username },
+  } = useIMDBStore();
 
   const {
     movie,
@@ -24,8 +25,6 @@ export default function MovieDetails() {
   const [reviewText, setReviewText] = React.useState("");
 
   const { addReview } = useReview();
-
-
 
   const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -160,9 +159,17 @@ export default function MovieDetails() {
             </CardContent>
           </Card>
         ) : (
-          <p className="mb-4">Please <Link className="text-blue-500 font-bold hover:text-blue-600" to="/login?t=login">sign in</Link> to write a review</p>
-        )
-        }
+          <p className="mb-4">
+            Please{" "}
+            <Link
+              className="text-blue-500 font-bold hover:text-blue-600"
+              to="/login?t=login"
+            >
+              sign in
+            </Link>{" "}
+            to write a review
+          </p>
+        )}
         <div className="space-y-6">
           {movie.reviews.map((review) => (
             <Card key={review.id}>

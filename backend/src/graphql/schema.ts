@@ -6,6 +6,11 @@ export const typeDefs = gql`
   type Actor {
     id: Int!
     fullname: String!
+    birthdate: DateTime
+    description: String
+    imageurl: String
+    countryid: Int
+    Country: Country
     movieActors: [MovieActor!]!
   }
 
@@ -19,6 +24,7 @@ export const typeDefs = gql`
   type Country {
     id: Int!
     name: String!
+    actors: [Actor!]!
     movies: [Movie!]!
   }
 
@@ -73,8 +79,13 @@ export const typeDefs = gql`
     totalMovies: Int!
   }
 
+  type AuthPayload {
+    token: String!
+    user: User!
+  }
+
   type Query {
-    # Existing queries
+    # Movie queries
     movies(
       search: String
       sortBy: String
@@ -85,15 +96,16 @@ export const typeDefs = gql`
       startYear: Int
       endYear: Int
     ): MovieResponse!
-
     movie(id: Int!): Movie
 
-    # Add these queries
-    actors: [Actor!]!
+    # Actor queries
+    actors(search: String, limit: Int): [Actor!]!
     actor(id: Int!): Actor
 
+    # Review queries
     reviews(movieId: Int!): [Review!]!
 
+    # User queries
     validateUser(username: String!, password: String): User
   }
 
@@ -126,5 +138,8 @@ export const typeDefs = gql`
     addMovie(data: MovieCreateInput!): Movie!
     addReview(data: ReviewCreateInput!): Review!
     createUser(data: UserInput!): User!
+
+    # Google Login Mutation
+    googleLogin(token: String!): AuthPayload!
   }
 `;
