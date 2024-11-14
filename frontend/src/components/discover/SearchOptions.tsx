@@ -9,6 +9,12 @@ import {
 } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
 import { useGenres } from "@/hooks/useGenres";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 export default function SearchOptions() {
   const {
@@ -116,33 +122,42 @@ export default function SearchOptions() {
           </div>
         </div>
 
-        <div className="m-2">
-          <label htmlFor="genre" className="flex gap-2 items-center">
-            <Columns3 size={20} className="inline" />
-            Genre
-          </label>
-          <div className="grid grid-cols-2 gap-2 mt-2">
-            {genresLoading ? (
-              <p>Loading genres...</p>
-            ) : genresError ? (
-              <p>Error loading genres</p>
-            ) : (
-              fetchedGenres.map((g) => (
-                <label key={g.id} className="flex items-center gap-1">
-                  <input
-                    type="checkbox"
-                    checked={genres.includes(g.name)}
-                    onChange={() => {
-                      toggleGenre(g.name);
-                      resetPage();
-                    }}
-                  />
-                  {g.name}
-                </label>
-              ))
-            )}
-          </div>
-        </div>
+        <Accordion type="single" collapsible className="m-2">
+          <AccordionItem value="item-1">
+            <AccordionTrigger>
+              <label
+                htmlFor="genre"
+                className="flex gap-2 items-center text-base font-normal"
+              >
+                <Columns3 size={20} className="inline" />
+                Genres
+              </label>
+            </AccordionTrigger>
+            <AccordionContent>
+              <div className="grid grid-cols-2 gap-2 mt-2">
+                {genresLoading ? (
+                  <p>Loading genres...</p>
+                ) : genresError ? (
+                  <p>Error loading genres</p>
+                ) : (
+                  fetchedGenres.map((g) => (
+                    <label key={g.id} className="flex items-center gap-1">
+                      <input
+                        type="checkbox"
+                        checked={genres.includes(g.name)}
+                        onChange={() => {
+                          toggleGenre(g.name);
+                          resetPage();
+                        }}
+                      />
+                      {g.name}
+                    </label>
+                  ))
+                )}
+              </div>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
 
         <div className={inputdivclass}>
           <label htmlFor="sortBy" className="flex gap-2 items-center">
