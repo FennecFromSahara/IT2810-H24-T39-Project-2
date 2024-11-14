@@ -5,6 +5,7 @@ import DiscoverPage from "./pages/DiscoverPage";
 import DiscoverActorPage from "./pages/DiscoverActorPage";
 import ActorDetails from "./pages/ActorDetails";
 import LoginPage from "./pages/LoginPage";
+import WatchlistPage from "./pages/WatchlistPage";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
       <Route path="/discoverActors" element={<DiscoverActorPage />} />
       <Route path="/actors/:id" element={<ActorDetails />} />
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/watchlist" element={<WatchlistPage />} />
     </Routes>
   );
 }

@@ -58,11 +58,16 @@ export default function Navbar() {
           <Link to="discoverActors" className="hover:text-gray-300">
             Actors
           </Link>
+
+          <Link to="watchlist" className="hover:text-gray-300">
+            Watchlist
+          </Link>
         </nav>
         {/* Search Bar */}
         <div className="flex-grow max-w-md mx-auto hidden md:block">
           <SearchBar />
         </div>
+
         {/* Desktop Sign In */}
         <div className="hidden md:flex items-center ml-6 space-x-4">
           {username ? (
@@ -119,6 +124,9 @@ export default function Navbar() {
           </Link>
           <Link to="discoverActors" className="hover:text-gray-300">
             Actors
+          </Link>
+          <Link to="watchlist" className="hover:text-gray-300">
+            Watchlist
           </Link>
           <hr className="border-gray-600" />
           {username ? (

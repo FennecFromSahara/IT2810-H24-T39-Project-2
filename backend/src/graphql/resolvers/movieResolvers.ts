@@ -2,6 +2,9 @@ import { PrismaClient, Prisma } from '@prisma/client';
 
 interface Context {
   prisma: PrismaClient;
+  username: {
+    userid: string;
+  } | null;
 }
 
 export const movieResolvers = {
@@ -148,8 +151,16 @@ export const movieResolvers = {
     },
 
     movie: async (_: unknown, args: { id: number }, context: Context) => {
-      const { prisma } = context;
+      const { prisma, username } = context;
       try {
+
+        const user = username
+        
+          ? await prisma.user.findUnique({
+              where: { username: username.userid },
+            })
+          : null;
+
         const movie = await prisma.movie.findUnique({
           where: { id: args.id },
           include: {
@@ -173,8 +184,19 @@ export const movieResolvers = {
                 },
               },
             },
+          
+            WatchlistEntry: {
+              
+              where: {
+                userId: user?.id,
+              },
+            },
           },
         });
+    
+        if (movie && user == null) {
+          movie.WatchlistEntry = []
+        }
         return movie;
       } catch (err) {
         console.error(err);

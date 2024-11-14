@@ -34,61 +34,118 @@ export const watchlistResolvers = {
         }
 
         const watchlistEntry = prisma.watchlistEntry.create({
-            data: {
-                Movie: {
-                  connect: { id: args.data.movieId },
-                },
-                User: {
-                  connect: { id: user.id },
-                },
-              },
-        })
-        
-        return watchlistEntry
+          data: {
+            Movie: {
+              connect: { id: args.data.movieId },
+            },
+            User: {
+              connect: { id: user.id },
+            },
+          },
+        });
+
+        return watchlistEntry;
+      } catch (err) {
+        console.error(err);
+        throw new Error('Failed to add movie to watchlist');
+      }
+    },
+    removeMovieFromWatchlist: async (
+      _: unknown,
+      args: {
+        data: {
+          movieId: number;
+        };
+      },
+      context: Context
+    ) => {
+      const { prisma, username } = context;
+
+      if (!username) {
+        throw new Error('User not authenticated');
+      }
+
+      try {
+        const user = await prisma.user.findUnique({
+          where: { username: username.userid },
+        });
+
+        if (!user) {
+          throw new Error('User not found');
+        }
+
+        const watchlistEntry = await prisma.watchlistEntry.deleteMany({
+          where: {
+            userId: user.id,
+            movieId: args.data.movieId,
+          },
+        });
+
+        return watchlistEntry;
       } catch (err) {
         console.error(err);
         throw new Error('Failed to add review');
       }
     },
-    removeMovieFromWatchlist: async (
-    _: unknown,
-    args: {
-      data: {
-        movieId: number;
-      };
-    },
-    context: Context
-  ) => {
-    const { prisma, username } = context;
+  },
+  Query: {
+    getWatchlistMovies: async (
+      _: unknown,
+      args: {
+        page?: number;
+        limit?: number;
+      },
+      context: Context
+    ) => {
+      const { prisma, username } = context;
+      const { page = 1, limit = 10 } = args;
 
-    if (!username) {
-      throw new Error('User not authenticated');
-    }
-
-    try {
-      const user = await prisma.user.findUnique({
-        where: { username: username.userid },
-      });
-
-      if (!user) {
-        throw new Error('User not found');
+      // Fetch the movies with pagination and sorting
+      if (!username) {
+        throw new Error('User not authenticated');
       }
 
-      const watchlistEntry = await prisma.watchlistEntry.deleteMany({
-        where: {
-          userid: user.id,   
-          movieid: args.data.movieId,
-        },
-      });
-    
-      
-      return watchlistEntry
-    } catch (err) {
-      console.error(err);
-      throw new Error('Failed to add review');
-    }
+      try {
+        const user = await prisma.user.findUnique({
+          where: { username: username.userid },
+        });
+
+        if (!user) {
+          throw new Error('User not found');
+        }
+
+        const skip = (page - 1) * limit;
+
+        // Get movies in watchlist
+        const movies = await prisma.watchlistEntry
+          .findMany({
+            where: {
+              userId: user.id,
+            },
+            include: {
+              Movie: true,
+            },
+            skip: skip,
+            take: limit,
+          })
+          .then((m) => m.map((x) => x.Movie));
+
+        // Get number of movies in watchlist
+        const totalMovies = await prisma.watchlistEntry.count({
+          where: {
+            userId: user.id,
+          },
+        });
+
+        // Return both the movies and the total count
+        return {
+          movies,
+          totalMovies,
+        };
+      } catch (err) {
+        console.error(err);
+        throw new Error('Failed to fetch movies from database');
+      }
+    },
   },
-}
-
-}
-
+};

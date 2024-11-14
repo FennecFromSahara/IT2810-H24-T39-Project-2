@@ -4,6 +4,7 @@ import { actorResolvers } from './actorResolvers';
 import { movieActorResolvers } from './movieActorResolvers';
 import { reviewResolvers } from './reviewResolvers';
 import { userResolvers } from './userResolvers';
+import { watchlistResolvers } from './watchlistResolvers';
 
 export const resolvers = {
   DateTime: DateTimeResolver,
@@ -12,11 +13,13 @@ export const resolvers = {
     ...actorResolvers.Query,
     ...reviewResolvers.Query,
     ...userResolvers.Query,
+    ...watchlistResolvers.Query,
   },
   Mutation: {
     ...movieResolvers.Mutation,
     ...reviewResolvers.Mutation,
     ...userResolvers.Mutation,
+    ...watchlistResolvers.Mutation,
   },
   Actor: {
     ...actorResolvers.Actor,
