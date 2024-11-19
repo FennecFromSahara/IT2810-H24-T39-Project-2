@@ -1,7 +1,7 @@
 import { useActors } from "@/hooks/useActors";
 import useIMDBStore from "../../lib/store/IMDBStore";
-import Pagination from "../discover/Pagination";
 import ActorCard from "../cards/ActorCard";
+import DiscoverPagination from "../discover/DiscoverPagination";
 
 export default function ActorSection() {
   // Get the search term from Zustand
@@ -26,9 +26,6 @@ export default function ActorSection() {
     sortOrder,
     page: currentPage,
   });
-
-  // Disable next button when no more movies to load
-  const isNextDisabled = total <= currentPage * 12;
 
   if (loading) {
     return (
@@ -65,11 +62,10 @@ export default function ActorSection() {
           <ActorCard key={actor.id} actor={actor} />
         ))}
       </section>
-
-      <Pagination
-        isNextDisabled={isNextDisabled}
+      <DiscoverPagination
         setPagination={setActorDiscoverPagination}
         pageState={actorDiscoverPagination}
+        totalPages={Math.ceil(total / 12)}
       />
     </div>
   );

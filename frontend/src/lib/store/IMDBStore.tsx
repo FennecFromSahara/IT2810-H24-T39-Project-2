@@ -52,6 +52,7 @@ interface IMDBStore {
     nextPage: () => void;
     prevPage: () => void;
     resetPage: () => void;
+    setPage: (page: number) => void;
   };
 }
 
@@ -282,6 +283,10 @@ const useIMDBStore = create<IMDBStore>()(
         resetPage: () =>
           set(() => ({
             actorDiscoverPagination: { currentPage: 1 },
+          })),
+        setPage: (page: number) =>
+          set(() => ({
+            actorDiscoverPagination: { currentPage: page },
           })),
       },
     }),
