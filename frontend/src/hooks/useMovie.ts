@@ -88,7 +88,7 @@ interface UseMovieOptions {
 }
 
 export const useMovie = (options: UseMovieOptions) => {
-  const { userInfo } = useIMDBStore()
+  const { userInfo } = useIMDBStore();
   const { id } = options;
   const { data, loading, error } = useQuery<GetMovieData, UseMovieOptions>(
     GET_MOVIE,
@@ -100,7 +100,6 @@ export const useMovie = (options: UseMovieOptions) => {
         },
       },
     },
-    
   );
 
   return {

@@ -153,9 +153,7 @@ export const movieResolvers = {
     movie: async (_: unknown, args: { id: number }, context: Context) => {
       const { prisma, username } = context;
       try {
-
         const user = username
-        
           ? await prisma.user.findUnique({
               where: { username: username.userid },
             })
@@ -184,18 +182,17 @@ export const movieResolvers = {
                 },
               },
             },
-          
+
             WatchlistEntry: {
-              
               where: {
                 userId: user?.id,
               },
             },
           },
         });
-    
+
         if (movie && user == null) {
-          movie.WatchlistEntry = []
+          movie.WatchlistEntry = [];
         }
         return movie;
       } catch (err) {
