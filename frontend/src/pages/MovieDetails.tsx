@@ -1,12 +1,26 @@
 import { useParams } from "react-router-dom";
 import Hero from "@/components/layout/Hero";
-import { Star, Calendar, Clock, Send } from "lucide-react";
+import {
+  Star,
+  Calendar,
+  Clock,
+  Send,
+  Plus,
+  Minus,
+  LogsIcon,
+} from "lucide-react";
 import { CardContent, CardHeader, Card, CardTitle } from "@/components/ui/card";
 import { useMovie } from "@/hooks/useMovie";
 import * as React from "react";
 import useIMDBStore from "@/lib/store/IMDBStore";
 import { useReview, PostReviewData } from "@/hooks/useReview";
 import { Link } from "react-router-dom";
+import {
+  useAddToWatchlist,
+  useRemoveFromWatchlist,
+} from "@/hooks/useWatchlist";
+import { Button } from "@/components/ui/button";
+import { useState, useEffect } from "react";
 
 export default function MovieDetails() {
   const { id } = useParams<{ id: string }>();
@@ -21,8 +35,33 @@ export default function MovieDetails() {
     error: movieError,
   } = useMovie({ id: movieId });
 
+  const { addMovie } = useAddToWatchlist();
+  const { removeMovie } = useRemoveFromWatchlist();
+
+  const [inWatchlist, setInWatchlist] = useState(false);
+
+  useEffect(() => {
+    if (movie) {
+      setInWatchlist(movie?.WatchlistEntry.length > 0);
+    }
+  }, [movie]);
+
   const [rating, setRating] = React.useState<number>();
   const [reviewText, setReviewText] = React.useState("");
+
+  const handleAddToWatchlist = () => {
+    if (movie != null) {
+      addMovie(movie.id);
+      setInWatchlist(true);
+    }
+  };
+
+  const handleRemoveFromWatchlist = () => {
+    if (movie != null) {
+      removeMovie(movie.id);
+      setInWatchlist(false);
+    }
+  };
 
   const { addReview } = useReview();
 
@@ -147,6 +186,34 @@ export default function MovieDetails() {
                 {movie.duration ? `${movie.duration} mins` : "N/A"}
               </span>
             </div>
+
+            {username ? (
+              inWatchlist ? (
+                <Button
+                  onClick={handleRemoveFromWatchlist}
+                  className="w-full mt-3 md:w-auto"
+                >
+                  <Minus className="mr-2 h-4 w-4" /> Remove from Watchlist
+                </Button>
+              ) : (
+                <Button
+                  onClick={handleAddToWatchlist}
+                  className="w-full mt-3 md:w-auto"
+                >
+                  <Plus className="mr-2 h-4 w-4" /> Add to Watchlist
+                </Button>
+              )
+            ) : (
+              <div className="flex items-center my-4">
+                <LogsIcon className="w-5 h-5 text-gray-500 mr-2" />
+                <span className="text-gray-800">
+                  <Link className="text-blue-600" to="/login?t=login">
+                    Sign in
+                  </Link>{" "}
+                  to add to your watchlist
+                </span>
+              </div>
+            )}
           </div>
         </div>
       </Hero>

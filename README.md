@@ -2,7 +2,27 @@
 
 http://it2810-39.idi.ntnu.no/project2/
 
-IMDB++ is a website that lets users discover movies by using advanced search filters. Users can search for movies by genre, rating, release year, and more. The website also lets users explore information about actors, and see what movies they have been in. Users can also see information about movies, such as the plot, release year, and rating. The website also lets users see reviews of movies, and leave their own reviews. Users can also see what other users think about their favorite movies.
+## Features
+IMDB++ is a website designed for making it easier to find new movies and actors. It also meant to provide a platform for users to share their opinions on movies.
+
+### Home
+The home page allows user to discover the most popular movies right now. It features a list of the top rated and most recent movies.
+
+### Discover movies
+The discover page allows users to search for movies by using advanced search filters. Users can search for movies by genre, rating, release year, and more. Users are also able to view more information about the movies, such as the plot.
+
+### Discover actors
+The discover actors page allows users to search for actors by using advanced search filters. Users can search for actors by name, age, country and more.
+
+### Reviews 
+On each movie page, theres a dedicated section for reviews. Users can read reviews from other users, and leave their own reviews. 
+
+### Watchlist 
+Users can add and remove movies to their watchlist, and view them on the watchlist page.
+
+### User login
+Users can create an account and log in to the website. This allows them to leave reviews and add movies to their watchlist, without worrying about losing their data.
+
 
 
 # Set-up
@@ -15,9 +35,11 @@ Please follow the steps precisely, and in the given order.
 
 ## Backend
 1. From the root, navigate to the `backend`-folder
-2. Create a file named `.env` in the root of the `backend`-folder with the following content (replace `<username>`, `<password>` and `<host>` with your own values):
+2. Create a file named `.env` in the root of the `backend`-folder with the following content (replace `<username>`, `<password>`, `<host>` and `<database>` with your own values):
 ```
-DATABASE_URL="postgresql://<username>:<password>@<host>/imdb?schema=public"
+DATABASE_URL="postgresql://<username>:<password>@<host>/<database>?schema=public"
+JWT_SECRET="<your-own-jwt-secret>"
+GOOGLE_CLIENT_ID="<your-own-clientid>"
 ```
 3. Run `npm install`
 4. Run `npm run prisma:generate`
@@ -30,9 +52,14 @@ The server will be available at [localhost:3001](http://localhost:3001) (/graphq
 
 ## Frontend
 
-1. In a new terminal, navigate to the `frontend`-folder
-2. Run `npm install`
-3. Run `npm run dev` to start the frontend
+1. In a new terminal (keep the backend running), navigate to the `frontend`-folder
+2. Create a file named `.env` in the root of the `frontend`-folder with the following content:
+```
+VITE_GOOGLE_CLIENT_ID=<your-own-clientid>
+```
+
+3. Run `npm install`
+4. Run `npm run dev` to start the frontend
 
 The website will be available at [localhost:5173](http://localhost:5173)
 

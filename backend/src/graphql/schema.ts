@@ -47,6 +47,7 @@ export const typeDefs = gql`
     movieActors: [MovieActor!]!
     movieGenres: [MovieGenre!]!
     reviews: [Review!]!
+    WatchlistEntry: [WatchlistEntry]
   }
 
   type MovieActor {
@@ -74,6 +75,14 @@ export const typeDefs = gql`
     movie: Movie!
   }
 
+  type WatchlistEntry {
+    id: Int!
+    movieId: Int!
+    userId: Int!
+    movie: Movie!
+    user: User!
+  }
+
   type MovieResponse {
     movies: [Movie!]!
     totalMovies: Int!
@@ -92,7 +101,7 @@ export const typeDefs = gql`
       sortOrder: String
       page: Int
       limit: Int
-      genre: String
+      genres: [String]
       startYear: Int
       endYear: Int
     ): MovieResponse!
@@ -107,6 +116,12 @@ export const typeDefs = gql`
 
     # User queries
     validateUser(username: String!, password: String): User
+
+    # Genre queries
+    genres: [Genre!]!
+
+    # Watchlist movies
+    getWatchlistMovies(limit: Int, page: Int): MovieResponse!
   }
 
   input MovieCreateInput {
@@ -134,10 +149,23 @@ export const typeDefs = gql`
     password: String
   }
 
+  input UpdateWatchlistInput {
+    movieId: Int!
+  }
+
+  type RemovedFromWatchlistResponse {
+    count: Int!
+  }
+
   type Mutation {
     addMovie(data: MovieCreateInput!): Movie!
     addReview(data: ReviewCreateInput!): Review!
     createUser(data: UserInput!): User!
+
+    addMovieToWatchlist(data: UpdateWatchlistInput!): WatchlistEntry!
+    removeMovieFromWatchlist(
+      data: UpdateWatchlistInput!
+    ): RemovedFromWatchlistResponse!
 
     # Google Login Mutation
     googleLogin(token: String!): AuthPayload!
