@@ -1,5 +1,5 @@
 import MovieCard from "@/components/cards/MovieCard";
-import Pagination from "@/components/discover/DiscoverPagination";
+import DiscoverPagination from "@/components/discover/DiscoverPagination";
 import useIMDBStore from "../lib/store/IMDBStore";
 import { useWatchlist } from "@/hooks/useWatchlist";
 import { Movie } from "@/lib/types";
@@ -80,7 +80,7 @@ export default function WatchlistPage() {
               <MovieCard key={movie.id} movie={movie} />
             ))}
         </section>
-        <Pagination
+        <DiscoverPagination
           totalPages={Math.ceil(totalMovies / 12)}
           pageState={watchlistPagination}
           setPagination={setWatchlistPagination}
