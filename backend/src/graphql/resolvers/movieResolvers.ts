@@ -186,7 +186,6 @@ export const movieResolvers = {
                 },
               },
             },
-
             WatchlistEntry: {
               where: {
                 userId: user?.id,

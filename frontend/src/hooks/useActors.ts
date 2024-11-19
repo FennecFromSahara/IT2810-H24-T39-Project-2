@@ -2,13 +2,37 @@ import { useQuery, gql } from "@apollo/client";
 import { Actor } from "@/lib/types";
 
 const GET_ACTORS = gql`
-  query GetActors($search: String, $limit: Int) {
-    actors(search: $search, limit: $limit) {
-      id
-      fullname
-      imageurl
-      birthdate
-      description
+  query GetActors(
+    $search: String
+    $sortBy: String
+    $sortOrder: String
+    $page: Int
+    $limit: Int
+    $startYear: Int
+    $endYear: Int
+    $countryId: Int
+  ) {
+    actors(
+      search: $search
+      countryId: $countryId
+      sortBy: $sortBy
+      sortOrder: $sortOrder
+      page: $page
+      limit: $limit
+      startYear: $startYear
+      endYear: $endYear
+    ) {
+      actors {
+        id
+        fullname
+        imageurl
+        birthdate
+        description
+        Country {
+          name
+        }
+      }
+      totalActors
     }
   }
 `;
@@ -16,10 +40,19 @@ const GET_ACTORS = gql`
 interface UseActorsOptions {
   search?: string;
   limit?: number;
+  page?: number;
+  startYear?: number;
+  endYear?: number;
+  countryId?: number | null;
+  sortBy?: string;
+  sortOrder?: string;
 }
 
 interface GetActorsData {
-  actors: Actor[];
+  actors: {
+    totalActors: number;
+    actors: Actor[];
+  };
 }
 
 export const useActors = (options?: UseActorsOptions) => {
@@ -28,14 +61,21 @@ export const useActors = (options?: UseActorsOptions) => {
     {
       variables: {
         search: options?.search || "",
-        limit: options?.limit || 10,
+        limit: options?.limit || 12,
+        sortBy: options?.sortBy || "fullname",
+        sortOrder: options?.sortOrder,
+        page: options?.page || 1,
+        startYear: options?.startYear,
+        endYear: options?.endYear,
+        countryId: Number(options?.countryId) || null,
       },
       skip: !options?.search && !options?.limit,
     },
   );
 
   return {
-    actors: data?.actors || [],
+    actors: data?.actors.actors || [],
+    total: data?.actors.totalActors || 0,
     loading,
     error,
   };

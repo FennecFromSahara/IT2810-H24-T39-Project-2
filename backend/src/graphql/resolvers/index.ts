@@ -6,6 +6,7 @@ import { reviewResolvers } from './reviewResolvers';
 import { userResolvers } from './userResolvers';
 import { genreResolvers } from './genreResolvers';
 import { watchlistResolvers } from './watchlistResolvers';
+import { countryResolvers } from './countryResolvers';
 
 export const resolvers = {
   DateTime: DateTimeResolver,
@@ -16,6 +17,7 @@ export const resolvers = {
     ...userResolvers.Query,
     ...watchlistResolvers.Query,
     ...genreResolvers.Query,
+    ...countryResolvers.Query,
   },
   Mutation: {
     ...movieResolvers.Mutation,

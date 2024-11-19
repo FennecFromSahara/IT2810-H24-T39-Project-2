@@ -1,53 +1,72 @@
-import { Link } from "react-router-dom";
 import { useActors } from "@/hooks/useActors";
 import useIMDBStore from "../../lib/store/IMDBStore";
+import ActorCard from "../cards/ActorCard";
+import DiscoverPagination from "../discover/DiscoverPagination";
 
 export default function ActorSection() {
   // Get the search term from Zustand
   const {
-    searchParameters: { name },
+    actorSearchParameters: { name, countryId, startYear, endYear, sortby },
+    setActorDiscoverPagination,
+    actorDiscoverPagination,
+    actorDiscoverPagination: { currentPage },
   } = useIMDBStore();
 
+  const sortOrder = sortby.startsWith("-") ? "desc" : "asc"; // determine sort order
+  const sortbyString = sortby.replace(/^[-+]/, ""); // remove leading '+' or '-'
+
   // Use the useActors hook to fetch actors based on the search term
-  const { actors, loading, error } = useActors({
+  const { actors, total, loading, error } = useActors({
     search: name || "",
-    limit: 20,
+    limit: 12,
+    startYear,
+    endYear,
+    countryId: countryId == null ? null : Number(countryId),
+    sortBy: sortbyString,
+    sortOrder,
+    page: currentPage,
   });
 
   if (loading) {
-    return <div>Loading actors...</div>;
+    return (
+      <div className="flex flex-1 items-center justify-center">
+        <p>Loading actors...</p>
+      </div>
+    );
   }
 
-  if (error || !actors) {
-    return <div>Error loading actors.</div>;
+  if (error) {
+    return (
+      <div className="flex flex-1 items-center justify-center">
+        <p>Error loading actors: {error.message}</p>
+      </div>
+    );
   }
 
   if (actors.length === 0) {
-    return <div>No actors found.</div>;
+    return (
+      <div className="flex flex-1 items-center justify-center">
+        <p>
+          No actors found with the current filters. Please try different
+          options.
+        </p>
+      </div>
+    );
   }
 
   return (
-    <div className="actor-section p-4">
+    <div className="flex-1">
       {/* Grid Layout for Actor Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4">
         {actors.map((actor) => (
-          <Link
-            to={`/actors/${actor.id}`}
-            key={actor.id}
-            className="actor-card shadow-md border rounded-lg overflow-hidden bg-white hover:shadow-lg transition-shadow"
-          >
-            <img
-              src={actor.imageurl || "/path/to/default-image.jpg"}
-              alt={actor.fullname}
-              className="w-full h-48 object-cover"
-            />
-            <div className="p-3">
-              <h2 className="text-lg font-bold">{actor.fullname}</h2>
-              <p className="text-gray-700 text-sm">{actor.birthdate}</p>
-            </div>
-          </Link>
+          <ActorCard key={actor.id} actor={actor} />
         ))}
-      </div>
+      </section>
+      <DiscoverPagination
+        setPagination={setActorDiscoverPagination}
+        pageState={actorDiscoverPagination}
+        totalPages={Math.ceil(total / 12)}
+      />
     </div>
   );
 }

@@ -88,6 +88,11 @@ export const typeDefs = gql`
     totalMovies: Int!
   }
 
+  type ActorResponse {
+    actors: [Actor!]!
+    totalActors: Int!
+  }
+
   type AuthPayload {
     token: String!
     user: User!
@@ -105,10 +110,22 @@ export const typeDefs = gql`
       startYear: Int
       endYear: Int
     ): MovieResponse!
+
+    actors(
+      search: String
+      sortBy: String
+      sortOrder: String
+      page: Int
+      limit: Int
+      countryId: Int
+      startYear: Int
+      endYear: Int
+    ): ActorResponse!
+
     movie(id: Int!): Movie
 
     # Actor queries
-    actors(search: String, limit: Int): [Actor!]!
+
     actor(id: Int!): Actor
 
     # Review queries
@@ -119,6 +136,8 @@ export const typeDefs = gql`
 
     # Genre queries
     genres: [Genre!]!
+    # Country queries
+    countries: [Country!]!
 
     # Watchlist movies
     getWatchlistMovies(limit: Int, page: Int): MovieResponse!
