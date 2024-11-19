@@ -1,4 +1,5 @@
 import { sign, verify } from 'jsonwebtoken';
+import process from 'process';
 
 export const createAccessToken = (userid: string) => {
   return sign({ userid }, process.env.JWT_SECRET!, {

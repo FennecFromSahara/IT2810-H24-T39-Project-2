@@ -1,4 +1,5 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient, User } from '@prisma/client';
+import process from 'process';
 import { hash, compare, genSalt } from 'bcrypt';
 import { createAccessToken } from '../../authentication/jwtutils';
 import { OAuth2Client } from 'google-auth-library';
@@ -65,7 +66,7 @@ export const userResolvers = {
       _: unknown,
       args: { token: string },
       context: Context
-    ): Promise<{ token: string; user: any }> => {
+    ): Promise<{ token: string; user: User }> => {
       const { prisma } = context;
       const { token } = args;
 
