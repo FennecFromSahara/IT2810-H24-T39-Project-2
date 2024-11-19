@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useActors } from "@/hooks/useActors";
 
 const TopActors = () => {
-  const { actors, loading, error } = useActors({ limit: 4 });
+  const { actors, loading, error } = useActors({ limit: 4, sortBy: "moviecount", sortOrder: "desc" });
 
   if (loading) {
     return (
