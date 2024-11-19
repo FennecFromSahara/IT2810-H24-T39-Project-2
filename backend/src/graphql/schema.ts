@@ -159,7 +159,11 @@ export const typeDefs = gql`
 
   type Mutation {
     addMovie(data: MovieCreateInput!): Movie!
+
     addReview(data: ReviewCreateInput!): Review!
+    # Delete review
+    deleteReview(id: Int!): Boolean
+
     createUser(data: UserInput!): User!
 
     addMovieToWatchlist(data: UpdateWatchlistInput!): WatchlistEntry!
