@@ -1,15 +1,18 @@
-import useIMDBStore from "../../lib/store/IMDBStore";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 interface PaginationProps {
   isNextDisabled: boolean;
+  setPagination: { prevPage: () => void; nextPage: () => void };
+  pageState: { currentPage: number };
 }
 
-export default function Pagination({ isNextDisabled }: PaginationProps) {
-  const {
-    discoverPagination: { currentPage },
-    setDiscoverPagination: { nextPage, prevPage },
-  } = useIMDBStore();
+export default function Pagination({
+  isNextDisabled,
+  pageState,
+  setPagination,
+}: PaginationProps) {
+  const { prevPage, nextPage } = setPagination;
+  const { currentPage } = pageState;
 
   // Function to scroll to the top of the page
   const scrollToTop = () => {

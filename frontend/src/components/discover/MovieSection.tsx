@@ -7,7 +7,9 @@ import { Movie } from "@/lib/types";
 export default function MovieSection() {
   const {
     searchParameters: { title, genres, sortby, startYear, endYear },
+    discoverPagination,
     discoverPagination: { currentPage },
+    setDiscoverPagination,
   } = useIMDBStore();
 
   const sortOrder = sortby.startsWith("-") ? "desc" : "asc"; // determine sort order
@@ -61,7 +63,11 @@ export default function MovieSection() {
           <MovieCard key={movie.id} movie={movie} />
         ))}
       </section>
-      <Pagination isNextDisabled={isNextDisabled} />
+      <Pagination
+        isNextDisabled={isNextDisabled}
+        setPagination={setDiscoverPagination}
+        pageState={discoverPagination}
+      />
     </div>
   );
 }
