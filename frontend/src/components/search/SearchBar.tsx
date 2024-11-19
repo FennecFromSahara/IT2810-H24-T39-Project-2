@@ -33,13 +33,21 @@ const SearchBar: React.FC<SearchBarProps> = ({
   };
 
   // Fetch movies based on debounced search term
-  const { movies, loading: moviesLoading, error: moviesError } = useMovies({
+  const {
+    movies,
+    loading: moviesLoading,
+    error: moviesError,
+  } = useMovies({
     search: debouncedSearchTerm,
     limit: 5,
   });
 
   // Fetch actors based on debounced search term
-  const { actors, loading: actorsLoading, error: actorsError } = useActors({
+  const {
+    actors,
+    loading: actorsLoading,
+    error: actorsError,
+  } = useActors({
     search: debouncedSearchTerm,
     limit: 5,
   });
@@ -111,7 +119,9 @@ const SearchBar: React.FC<SearchBarProps> = ({
             !actorsError &&
             movies.length === 0 &&
             actors.length === 0 && (
-              <div className="p-4 text-center text-gray-500">No results found.</div>
+              <div className="p-4 text-center text-gray-500">
+                No results found.
+              </div>
             )}
 
           {/* Content Container */}
