@@ -47,7 +47,10 @@ export default function MovieDetails() {
 
   if (movieLoading) {
     return (
-      <div className="flex items-center justify-center h-screen">
+      <div
+        className="flex items-center justify-center h-screen"
+        data-testid="movie-details-loading"
+      >
         <p>Loading movie details...</p>
       </div>
     );
@@ -55,7 +58,10 @@ export default function MovieDetails() {
 
   if (movieError) {
     return (
-      <div className="flex items-center justify-center h-screen">
+      <div
+        className="flex items-center justify-center h-screen"
+        data-testid="movie-details-error"
+      >
         <p>Error loading movie: {movieError.message}</p>
       </div>
     );
@@ -64,48 +70,78 @@ export default function MovieDetails() {
   if (!movie) {
     return (
       <div className="flex items-center justify-center h-screen">
-        <h2 className="text-2xl font-bold">Movie not found.</h2>
+        <h2 className="text-2xl font-bold" data-testid="movie-details-title">
+          Movie not found.
+        </h2>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen">
+      {/* Hero Section with Movie Title */}
       <Hero
         backgroundImage={movie.posterUrl}
         className="h-[50vh] flex items-end bg-gray-100 md:pb-24"
       >
         <div className="container mx-auto px-4">
-          <h1 className="text-4xl md:text-6xl font-bold text-black mb-4">
+          <h1
+            className="text-4xl md:text-6xl font-bold text-black mb-4"
+            data-testid="movie-details-title"
+          >
             {movie.title}
           </h1>
         </div>
       </Hero>
 
+      {/* Movie Details Section */}
       <Hero className="container mx-auto px-4 py-8">
         <div className="flex flex-col md:flex-row md:space-x-8">
+          {/* Movie Poster */}
           <img
             src={movie.posterUrl}
             alt={`${movie.title} Poster`}
             className="w-full md:w-1/3 rounded-lg shadow-md object-cover"
+            data-testid="movie-details-poster"
           />
           <div className="mt-6 md:mt-0 md:w-2/3">
-            <h2 className="text-2xl font-semibold mb-4">Description</h2>
-            <p className="text-gray-700 mb-6">{movie.plot}</p>
+            {/* Description Heading */}
+            <h2
+              className="text-2xl font-semibold mb-4"
+              data-testid="movie-details-description-heading"
+            >
+              Description
+            </h2>
+            {/* Plot */}
+            <p className="text-gray-700 mb-6" data-testid="movie-details-plot">
+              {movie.plot}
+            </p>
 
-            <div className="flex items-center mb-4">
+            {/* IMDb Rating */}
+            <div
+              className="flex items-center mb-4"
+              data-testid="movie-details-rating"
+            >
               <Star className="w-5 h-5 text-yellow-500 mr-2" />
               <span className="text-gray-800">{movie.imdbRating}/10</span>
             </div>
 
-            <div className="flex items-center mb-4">
+            {/* Release Date */}
+            <div
+              className="flex items-center mb-4"
+              data-testid="movie-details-release-date"
+            >
               <Calendar className="w-5 h-5 text-gray-500 mr-2" />
               <span className="text-gray-800">
                 Release Date: {new Date(movie.releaseYear).toLocaleDateString()}
               </span>
             </div>
 
-            <div className="flex items-center">
+            {/* Duration */}
+            <div
+              className="flex items-center"
+              data-testid="movie-details-duration"
+            >
               <Clock className="w-5 h-5 text-gray-500 mr-2" />
               <span className="text-gray-800">
                 {movie.duration ? `${movie.duration} mins` : "N/A"}
@@ -114,20 +150,28 @@ export default function MovieDetails() {
           </div>
         </div>
       </Hero>
+
+      {/* Reviews Section */}
       <div className="mt-12 p-3 max-w-[1100px] mx-auto">
-        <h2 className="text-2xl font-semibold mb-6">
+        <h2
+          className="text-2xl font-semibold mb-6"
+          data-testid="movie-details-reviews-heading"
+        >
           Reviews ({movie.reviews.length})
         </h2>
+
+        {/* Review Form for Logged-In Users */}
         {username ? (
-          <Card className="mb-8">
+          <Card className="mb-8" data-testid="movie-details-review-form">
             <CardHeader>
-              <CardTitle className="text-xl">Write review</CardTitle>
+              <CardTitle className="text-xl">Write Review</CardTitle>
             </CardHeader>
             <CardContent>
               <form
                 onSubmit={handleSubmitReview}
                 className="space-y-4 flex flex-col"
               >
+                {/* Rating Input */}
                 <label htmlFor="rating">Rating</label>
                 <input
                   name="rating"
@@ -139,7 +183,10 @@ export default function MovieDetails() {
                   value={rating || ""}
                   onChange={(e) => setRating(parseInt(e.target.value, 10))}
                   required
+                  data-testid="movie-details-rating-input"
                 />
+
+                {/* Comment Textarea */}
                 <label htmlFor="comment">Comment</label>
                 <textarea
                   name="comment"
@@ -147,10 +194,14 @@ export default function MovieDetails() {
                   placeholder="Write your review here..."
                   value={reviewText}
                   onChange={(e) => setReviewText(e.target.value)}
+                  data-testid="movie-details-review-textarea"
                 />
+
+                {/* Submit Review Button */}
                 <button
                   type="submit"
                   className="border rounded-lg w-fit flex p-4 items-center hover:bg-gray-50"
+                  data-testid="movie-details-submit-review"
                 >
                   <Send className="w-4 h-4 mr-2" />
                   Submit Review
@@ -159,7 +210,8 @@ export default function MovieDetails() {
             </CardContent>
           </Card>
         ) : (
-          <p className="mb-4">
+          /* Login Prompt for Guests */
+          <p className="mb-4" data-testid="movie-details-login-prompt">
             Please{" "}
             <Link
               className="text-blue-500 font-bold hover:text-blue-600"
@@ -170,21 +222,36 @@ export default function MovieDetails() {
             to write a review
           </p>
         )}
-        <div className="space-y-6">
+
+        {/* List of Reviews */}
+        <div className="space-y-6" data-testid="movie-details-reviews-list">
           {movie.reviews.map((review) => (
-            <Card key={review.id}>
+            <Card key={review.id} data-testid="movie-details-review-card">
               <CardHeader>
                 <CardTitle className="flex justify-between items-center">
-                  <span>{review.user.username}</span>
-                  <span className="text-yellow-500 flex items-center">
+                  {/* Reviewer's Username */}
+                  <span data-testid="movie-details-review-username">
+                    {review.user.username}
+                  </span>
+
+                  {/* Review Rating */}
+                  <span
+                    className="text-yellow-500 flex items-center"
+                    data-testid="movie-details-review-rating"
+                  >
                     <Star className="w-4 h-4 mr-1" />
                     {review.rating}/10
                   </span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p>{review.review}</p>
-                <p className="text-sm text-muted-foreground mt-2">
+                {/* Review Text */}
+                <p data-testid="movie-details-review-text">{review.review}</p>
+                {/* Review Date */}
+                <p
+                  className="text-sm text-muted-foreground mt-2"
+                  data-testid="movie-details-review-date"
+                >
                   {new Date(review.reviewDate).toLocaleDateString()}
                 </p>
               </CardContent>
