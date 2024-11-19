@@ -11,6 +11,12 @@ const POST_REVIEW = gql`
   }
 `;
 
+const DELETE_REVIEW = gql`
+  mutation DeleteReview($id: Int!) {
+    deleteReview(id: $id)
+  }
+`;
+
 export interface PostReviewData {
   movieId: number;
   review: string;
@@ -21,6 +27,10 @@ interface ReviewResponseData {
   id: number;
   review: string;
   rating: number;
+}
+
+interface PostDeleteReviewData {
+  id: number;
 }
 
 export const useReview = () => {
@@ -37,10 +47,22 @@ export const useReview = () => {
     },
   });
 
+  const [deleteReviewMutation] = useMutation<
+    { deleteReview: boolean },
+    PostDeleteReviewData
+  >(DELETE_REVIEW, {
+    context: {
+      headers: {
+        Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "",
+      },
+    },
+  });
+
   return {
     addReview,
     review: data?.addReview || null,
     loading,
     error,
+    deleteReview: deleteReviewMutation,
   };
 };
