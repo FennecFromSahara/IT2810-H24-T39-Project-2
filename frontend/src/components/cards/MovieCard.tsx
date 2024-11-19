@@ -8,7 +8,7 @@ export default function MovieCard({ movie }: { movie: Movie }) {
     <Link to={`/movies/${movie.id}`} className="block">
       <Card className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 h-full flex flex-col">
         {/* Poster Image */}
-        <div className="w-full h-64">
+        <div className="w-full aspect-[2/3]">
           <img
             src={movie.posterUrl}
             alt={`${movie.title} Poster`}
