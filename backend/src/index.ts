@@ -1,4 +1,5 @@
 import express from 'express';
+import process from 'node:process';
 import { ApolloServer } from 'apollo-server-express';
 import { typeDefs } from './graphql/schema';
 import { resolvers } from './graphql/resolvers/index';
@@ -17,7 +18,7 @@ const server = new ApolloServer({
   resolvers,
   context: ({ req }) => {
     // Get token from headers and add the user data to context
-    const token = req.headers.authorization || '';
+    const token = req.headers.authorization || null;
 
     let username = null;
     if (token) {

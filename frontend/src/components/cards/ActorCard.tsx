@@ -1,35 +1,31 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Link } from "react-router-dom";
 import { Actor } from "@/lib/types";
 
-interface ActorCardProps {
-  actor: Actor;
-}
+export default function ActorCard({ actor }: { actor: Actor }) {
+  const formatBirthdate = (date: string) => {
+    const d = new Date(date);
+    return `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`;
+  };
 
-export default function ActorCard({ actor }: ActorCardProps) {
   return (
-    <div className="bg-white rounded-lg shadow-md p-4">
-      {actor.imageurl ? (
+    <Link to={`/actors/${actor.id}`} className="block">
+      <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
         <img
           src={actor.imageurl}
           alt={actor.fullname}
-          className="w-full h-48 object-cover rounded-t-lg"
+          className="w-full h-48 object-cover"
         />
-      ) : (
-        <div className="w-full h-48 bg-gray-200 flex items-center justify-center rounded-t-lg">
-          <span>No Image</span>
-        </div>
-      )}
-      <div className="mt-4">
-        <h2 className="text-xl font-semibold">{actor.fullname}</h2>
-        {actor.description && <p className="text-gray-600 mt-2">{actor.description}</p>}
-        <div className="mt-2">
-          <h3 className="font-semibold">Movies:</h3>
-          <ul className="list-disc list-inside">
-            {actor.movieActors.map((ma) => (
-              <li key={ma.movieId}>{ma.movie.title}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
+        <CardHeader className="pb-2">
+          <CardTitle>{actor.fullname}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-muted-foreground">{actor.Country.name}</p>
+          <p className="text-sm text-muted-foreground">
+            Born: {formatBirthdate(actor.birthdate)}
+          </p>
+        </CardContent>
+      </Card>
+    </Link>
   );
 }

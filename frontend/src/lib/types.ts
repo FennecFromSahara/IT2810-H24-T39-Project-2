@@ -23,4 +23,7 @@ export type Actor = {
   birthdate: string;
   nationality: string;
   movieActors: MovieActor[];
+  Country: {
+    name: string;
+  };
 };

@@ -9,12 +9,29 @@ const GET_ACTOR = gql`
       imageurl
       birthdate
       description
+      movieActors {
+        movie {
+          id
+          title
+          imdbRating
+          releaseYear
+        }
+      }
     }
   }
 `;
 
 interface GetActorData {
-  actor: Actor;
+  actor: Actor & {
+    movieActors: {
+      movie: {
+        id: number;
+        title: string;
+        imdbRating: string;
+        releaseYear: string;
+      };
+    }[];
+  };
 }
 
 interface GetActorVars {

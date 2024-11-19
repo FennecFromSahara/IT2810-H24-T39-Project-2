@@ -47,6 +47,7 @@ export const typeDefs = gql`
     movieActors: [MovieActor!]!
     movieGenres: [MovieGenre!]!
     reviews: [Review!]!
+    WatchlistEntry: [WatchlistEntry]
   }
 
   type MovieActor {
@@ -74,9 +75,22 @@ export const typeDefs = gql`
     movie: Movie!
   }
 
+  type WatchlistEntry {
+    id: Int!
+    movieId: Int!
+    userId: Int!
+    movie: Movie!
+    user: User!
+  }
+
   type MovieResponse {
     movies: [Movie!]!
     totalMovies: Int!
+  }
+
+  type ActorResponse {
+    actors: [Actor!]!
+    totalActors: Int!
   }
 
   type AuthPayload {
@@ -92,14 +106,26 @@ export const typeDefs = gql`
       sortOrder: String
       page: Int
       limit: Int
-      genre: String
+      genres: [String]
       startYear: Int
       endYear: Int
     ): MovieResponse!
+
+    actors(
+      search: String
+      sortBy: String
+      sortOrder: String
+      page: Int
+      limit: Int
+      countryId: Int
+      startYear: Int
+      endYear: Int
+    ): ActorResponse!
+
     movie(id: Int!): Movie
 
     # Actor queries
-    actors(search: String, limit: Int): [Actor!]!
+
     actor(id: Int!): Actor
 
     # Review queries
@@ -107,6 +133,14 @@ export const typeDefs = gql`
 
     # User queries
     validateUser(username: String!, password: String): User
+
+    # Genre queries
+    genres: [Genre!]!
+    # Country queries
+    countries: [Country!]!
+
+    # Watchlist movies
+    getWatchlistMovies(limit: Int, page: Int): MovieResponse!
   }
 
   input MovieCreateInput {
@@ -134,10 +168,23 @@ export const typeDefs = gql`
     password: String
   }
 
+  input UpdateWatchlistInput {
+    movieId: Int!
+  }
+
+  type RemovedFromWatchlistResponse {
+    count: Int!
+  }
+
   type Mutation {
     addMovie(data: MovieCreateInput!): Movie!
     addReview(data: ReviewCreateInput!): Review!
     createUser(data: UserInput!): User!
+
+    addMovieToWatchlist(data: UpdateWatchlistInput!): WatchlistEntry!
+    removeMovieFromWatchlist(
+      data: UpdateWatchlistInput!
+    ): RemovedFromWatchlistResponse!
 
     # Google Login Mutation
     googleLogin(token: String!): AuthPayload!

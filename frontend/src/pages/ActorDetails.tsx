@@ -1,11 +1,30 @@
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import Hero from "@/components/layout/Hero";
-import { Calendar } from "lucide-react";
+import { Calendar, Star } from "lucide-react";
 import { useActor } from "@/hooks/useActor";
 
 export default function ActorDetails() {
   const { id } = useParams<{ id: string }>();
   const numericId = parseInt(id || "", 10);
+
+  const { actor, loading, error } = useActor(numericId);
+
+  // Calculate average rating of movies
+  const getAvgRating = () => {
+    const filteredMovies = actor?.movieActors.filter(
+      (movie) => movie.movie.imdbRating !== undefined,
+    );
+    if (!filteredMovies || filteredMovies.length === 0) {
+      return "No ratings available";
+    }
+    const ratings = filteredMovies.map((movie) =>
+      parseFloat(movie.movie.imdbRating || "0"),
+    );
+    const avgRating =
+      ratings.reduce((acc, rating) => acc + rating, 0) / ratings.length;
+
+    return avgRating.toFixed(1);
+  };
 
   if (isNaN(numericId)) {
     return (
@@ -16,8 +35,6 @@ export default function ActorDetails() {
       </div>
     );
   }
-
-  const { actor, loading, error } = useActor(numericId);
 
   if (loading) {
     return <div>Loading actor details...</div>;
@@ -73,6 +90,28 @@ export default function ActorDetails() {
             <div className="flex items-center mb-4">
               <Calendar className="w-5 h-5 text-gray-500 mr-2" />
               <span className="text-gray-800">Birth Date: {formattedDate}</span>
+            </div>
+            <div className="flex items-center mb-4">
+              <Star className="w-5 h-5 text-yellow-500 mr-2" />
+              <span className="text-gray-800">
+                Average movie rating: {getAvgRating()}
+              </span>
+            </div>
+            <div>
+              <h2 className="text-xl font-semibold mb-4">Movies</h2>
+              <ul className="list-disc list-inside">
+                {actor.movieActors.map((movieActor) => (
+                  <li key={movieActor.movie.id}>
+                    <Link
+                      className="hover:underline"
+                      to={`/movies/${movieActor.movie.id}`}
+                    >
+                      {movieActor.movie.title} (
+                      {new Date(movieActor.movie.releaseYear).getFullYear()})
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

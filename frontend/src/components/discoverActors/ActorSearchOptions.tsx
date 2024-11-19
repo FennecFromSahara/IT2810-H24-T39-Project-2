@@ -1,106 +1,212 @@
-import { useState } from "react";
-import { Search, Type, Calendar, Globe } from "lucide-react";
+import { useEffect, useState } from "react";
 import useIMDBStore from "../../lib/store/IMDBStore";
+import {
+  ArrowDownNarrowWide,
+  Calendar,
+  RotateCcw,
+  Search,
+  Globe,
+} from "lucide-react";
+import { Slider } from "@/components/ui/slider";
+import { useCountries } from "@/hooks/useCountries";
+
+import { Label } from "../ui/label";
+import { Input } from "../ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Button } from "../ui/button";
 
 export default function ActorSearchOptions() {
   const {
-    setSearchParameters: { setName, setBirthdate, setNationality },
+    actorSearchParameters: { name, countryId, sortby, startYear, endYear },
+    setActorSearchParameters: {
+      setCountryId,
+      setSortBy,
+      setName,
+      setStartYear,
+      setEndYear,
+    },
+    setActorDiscoverPagination: { resetPage },
   } = useIMDBStore();
 
-  const [searchTerm, setSearchTerm] = useState<string>("");
-  const [birthdateRange, setBirthdateRange] = useState<string>("any");
-  const [nationality, setNationalityFilter] = useState<string>("any");
+  const currentYear = new Date().getFullYear();
 
-  const handleSearch = () => {
-    setName(searchTerm);
-    setBirthdate(birthdateRange);
-    setNationality(nationality);
-  };
+  // Local states for debouncing
+  const [debouncedName, setDebouncedName] = useState(name);
+  const [debouncedYearRange, setDebouncedYearRange] = useState([
+    startYear,
+    endYear,
+  ]);
 
+  const {
+    countries: fetchedCountries,
+    loading: countriesLoading,
+    error: countriesError,
+  } = useCountries();
+
+  // Effect to debounce title search
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setName(debouncedName);
+      resetPage();
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, [debouncedName, setName, resetPage]);
+
+  // Effect to debounce year range slider
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setStartYear(debouncedYearRange[0]);
+      setEndYear(debouncedYearRange[1]);
+      resetPage();
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [debouncedYearRange, setStartYear, setEndYear, resetPage]);
+
+  // Reset all filters to default values
   const handleReset = () => {
-    setSearchTerm("");
-    setBirthdateRange("any");
-    setNationalityFilter("any");
+    setDebouncedName("");
+    setDebouncedYearRange([1900, currentYear]);
     setName("");
-    setBirthdate("");
-    setNationality("");
+    setStartYear(1900);
+    setEndYear(currentYear);
+    setCountryId(null);
+    setSortBy("");
+    resetPage();
   };
 
   return (
-    <section className="p-6 rounded-lg bg-gray-50 shadow-md">
-      <h2 className="text-lg font-semibold mb-4">Filter Results</h2>
+    <section className="p-5 flex-col items-start justify-center m-4 shadow-md rounded-lg border h-fit md:w-2/5 md:max-w-[350px]">
+      <h2 className="text-xl text-center mb-3 font-semibold">Filter results</h2>
+      <div className="flex flex-col align-middle ">
+        {/* Title search input */}
+        <div className="m-2">
+          <Label htmlFor="title" className="flex gap-2 items-center text-base">
+            <Search size={20} className="inline" />
+            Name
+          </Label>
+          <Input
+            id="name"
+            type="search"
+            placeholder="Search by name"
+            className="w-full mt-2"
+            onChange={(e) => setDebouncedName(e.currentTarget.value)}
+            value={debouncedName}
+          />
+        </div>
 
-      {/* Name Filter */}
-      <div className="flex flex-col mb-4">
-        <label htmlFor="name" className="text-sm font-medium text-gray-700">
-          <Type size={16} className="inline mr-2" />
-          Name
-        </label>
-        <input
-          id="name"
-          type="text"
-          placeholder="Search actors..."
-          className="w-full py-2 px-3 text-gray-900 rounded-md border focus:outline-none focus:ring-2 focus:ring-blue-500"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.currentTarget.value)}
-        />
-      </div>
+        {/* Year Range Slider */}
+        <div className="m-2">
+          <Label
+            htmlFor="yearRange"
+            className="flex gap-2 items-center text-base"
+          >
+            <Calendar size={20} className="inline" />
+            Year Range
+          </Label>
+          <Slider
+            id="yearRange"
+            defaultValue={[1900, currentYear]}
+            min={1900}
+            max={currentYear}
+            step={1}
+            minStepsBetweenThumbs={10}
+            onValueChange={(values) => setDebouncedYearRange(values)}
+            value={debouncedYearRange}
+            className="mt-4"
+          />
+          <div className="flex justify-between text-gray-700 mt-2">
+            <span>{debouncedYearRange[0]}</span>
+            <span>{debouncedYearRange[1]}</span>
+          </div>
+        </div>
 
-      {/* Birthdate Range Dropdown */}
-      <div className="flex flex-col mb-4">
-        <label htmlFor="birthdate" className="text-sm font-medium text-gray-700">
-          <Calendar size={16} className="inline mr-2" />
-          Birthdate Range
-        </label>
-        <select
-          id="birthdate"
-          className="w-full py-2 px-3 text-gray-900 rounded-md border focus:outline-none focus:ring-2 focus:ring-blue-500"
-          value={birthdateRange}
-          onChange={(e) => setBirthdateRange(e.currentTarget.value)}
-        >
-          <option value="any">Any</option>
-          <option value="1900-1950">1900-1950</option>
-          <option value="1951-2000">1951-2000</option>
-          <option value="2001-2023">2001-2023</option>
-        </select>
-      </div>
+        {/* Country select */}
+        <div className="m-2">
+          <Label htmlFor="sortBy" className="flex gap-2 items-center text-base">
+            <Globe size={20} className="inline" />
+            Nationality
+          </Label>
+          <div className="grid grid-cols-2 gap-2 mt-2">
+            {countriesLoading ? (
+              <p>Loading countries...</p>
+            ) : countriesError ? (
+              <p>Error loading countries</p>
+            ) : (
+              <Select
+                value={countryId == null ? "0" : countryId}
+                onValueChange={(value) => {
+                  if (value === "0") {
+                    setCountryId(null);
+                  } else {
+                    setCountryId(value);
+                  }
+                  resetPage();
+                }}
+              >
+                <SelectTrigger className="w-full mt-2">
+                  <SelectValue placeholder="Any" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectItem value="0">Any</SelectItem>
+                    {fetchedCountries.map((c) => (
+                      <SelectItem key={c.id} value={c.id}>
+                        {c.name}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            )}
+          </div>
+        </div>
 
-      {/* Nationality Dropdown */}
-      <div className="flex flex-col mb-4">
-        <label htmlFor="nationality" className="text-sm font-medium text-gray-700">
-          <Globe size={16} className="inline mr-2" />
-          Nationality
-        </label>
-        <select
-          id="nationality"
-          className="w-full py-2 px-3 text-gray-900 rounded-md border focus:outline-none focus:ring-2 focus:ring-blue-500"
-          value={nationality}
-          onChange={(e) => setNationalityFilter(e.currentTarget.value)}
-        >
-          <option value="any">Any</option>
-          <option value="american">American</option>
-          <option value="british">British</option>
-          <option value="french">French</option>
-          <option value="indian">Indian</option>
-          <option value="japanese">Japanese</option>
-        </select>
-      </div>
-
-      {/* Buttons */}
-      <div className="flex justify-between mt-4">
-        <button
-          onClick={handleSearch}
-          className="w-1/2 bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition"
-        >
-          Search
-          <Search size={16} className="inline ml-1" />
-        </button>
-        <button
-          onClick={handleReset}
-          className="w-1/2 ml-2 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition"
-        >
+        {/* Sort by dropdown */}
+        <div className="m-2">
+          <Label htmlFor="sortBy" className="flex gap-2 items-center text-base">
+            <ArrowDownNarrowWide size={20} className="inline" />
+            Sort by
+          </Label>
+          <Select
+            value={sortby}
+            onValueChange={(value) => {
+              setSortBy(value === "none" ? "" : value);
+              resetPage();
+            }}
+          >
+            <SelectTrigger className="w-full mt-2">
+              <SelectValue placeholder="None" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="+fullname">Name ascending</SelectItem>
+                <SelectItem value="-fullname">Name descending</SelectItem>
+                <SelectItem value="+birthdate">Oldest</SelectItem>
+                <SelectItem value="-birthdate">Youngest</SelectItem>
+                <SelectItem value="+moviecount">
+                  Least number of movies
+                </SelectItem>
+                <SelectItem value="-moviecount">
+                  Most number of movies
+                </SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        </div>
+        {/* Reset button */}
+        <Button className="m-5 gap-3 w-[100px] mx-auto" onClick={handleReset}>
           Reset
-        </button>
+          <RotateCcw size={20} />
+        </Button>
       </div>
     </section>
   );
