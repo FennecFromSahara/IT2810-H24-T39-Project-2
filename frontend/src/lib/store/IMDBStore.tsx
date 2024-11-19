@@ -26,6 +26,7 @@ interface IMDBStore {
     nextPage: () => void;
     prevPage: () => void;
     resetPage: () => void;
+    setPage: (page: number) => void;
   };
   watchlistPagination: {
     currentPage: number;
@@ -34,6 +35,7 @@ interface IMDBStore {
     nextPage: () => void;
     prevPage: () => void;
     resetPage: () => void;
+    setPage: (page: number) => void;
   };
   actorSearchParameters: ActorSearchParameterState;
   setActorSearchParameters: {
@@ -184,6 +186,10 @@ const useIMDBStore = create<IMDBStore>()(
           set(() => ({
             discoverPagination: { currentPage: 1 },
           })),
+        setPage: (page: number) =>
+          set(() => ({
+            discoverPagination: { currentPage: page },
+          })),
       },
       actorSearchParameters: {
         name: "",
@@ -248,6 +254,10 @@ const useIMDBStore = create<IMDBStore>()(
         resetPage: () =>
           set(() => ({
             watchlistPagination: { currentPage: 1 },
+          })),
+        setPage: (page: number) =>
+          set(() => ({
+            watchlistPagination: { currentPage: page },
           })),
       },
       actorDiscoverPagination: {
