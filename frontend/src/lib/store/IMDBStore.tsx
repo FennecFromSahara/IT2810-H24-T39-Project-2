@@ -15,6 +15,8 @@ interface IMDBStore {
     setGenre: (genre: string) => void;
     setSortBy: (sortby: string) => void;
     setName: (name: string) => void;
+    setBirthdate: (birthdate: string) => void;
+    setNationality: (nationality: string) => void;
   };
   discoverPagination: {
     currentPage: number;
@@ -40,6 +42,8 @@ interface SearchParameterState {
   genre: string;
   sortby: string;
   name: string;
+  birthdateRange: string;
+  nationality: string;
 }
 
 interface UserInfoState {
@@ -72,6 +76,8 @@ const useIMDBStore = create<IMDBStore>()(
         genre: "",
         sortby: "",
         name: "",
+        birthdateRange: "any",
+        nationality: "any",
       },
       setSearchParameters: {
         setTitle: (title: string) =>
@@ -98,6 +104,20 @@ const useIMDBStore = create<IMDBStore>()(
           set((state) => ({
             searchParameters: { ...state.searchParameters, name },
           })),
+          setBirthdate: (birthdateRange: string) =>
+            set((state) => ({
+              searchParameters: {
+                ...state.searchParameters,
+                birthdateRange,
+              },
+            })),
+          setNationality: (nationality: string) =>
+            set((state) => ({
+              searchParameters: {
+                ...state.searchParameters,
+                nationality,
+              },
+            })),
       },
 
       discoverPagination: {

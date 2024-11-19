@@ -7,10 +7,10 @@ interface ActorCardProps {
 export default function ActorCard({ actor }: ActorCardProps) {
   return (
     <div className="bg-white rounded-lg shadow-md p-4">
-      {actor.photoUrl ? (
+      {actor.imageurl ? (
         <img
-          src={actor.photoUrl}
-          alt={actor.name}
+          src={actor.imageurl}
+          alt={actor.fullname}
           className="w-full h-48 object-cover rounded-t-lg"
         />
       ) : (
@@ -19,8 +19,8 @@ export default function ActorCard({ actor }: ActorCardProps) {
         </div>
       )}
       <div className="mt-4">
-        <h2 className="text-xl font-semibold">{actor.name}</h2>
-        {actor.bio && <p className="text-gray-600 mt-2">{actor.bio}</p>}
+        <h2 className="text-xl font-semibold">{actor.fullname}</h2>
+        {actor.description && <p className="text-gray-600 mt-2">{actor.description}</p>}
         <div className="mt-2">
           <h3 className="font-semibold">Movies:</h3>
           <ul className="list-disc list-inside">

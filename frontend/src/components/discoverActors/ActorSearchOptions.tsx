@@ -1,41 +1,105 @@
 import { useState } from "react";
-import { Search, Type } from "lucide-react";
+import { Search, Type, Calendar, Globe } from "lucide-react";
 import useIMDBStore from "../../lib/store/IMDBStore";
 
 export default function ActorSearchOptions() {
   const {
-    setSearchParameters: { setName },
+    setSearchParameters: { setName, setBirthdate, setNationality },
   } = useIMDBStore();
-  const [searchTerm, setSearchTerm] = useState("");
+
+  const [searchTerm, setSearchTerm] = useState<string>("");
+  const [birthdateRange, setBirthdateRange] = useState<string>("any");
+  const [nationality, setNationalityFilter] = useState<string>("any");
 
   const handleSearch = () => {
-    setName(searchTerm); // Update Zustand store with the search term
+    setName(searchTerm);
+    setBirthdate(birthdateRange);
+    setNationality(nationality);
+  };
+
+  const handleReset = () => {
+    setSearchTerm("");
+    setBirthdateRange("any");
+    setNationalityFilter("any");
+    setName("");
+    setBirthdate("");
+    setNationality("");
   };
 
   return (
-    <section className="bg-blue-50 p-5 flex-col items-start justify-center m-4 shadow-md rounded-lg border h-fit md:w-full lg:w-full">
-      <h2 className="text-xl text-center mb-3 font-semibold">Search Actors</h2>
-      <div className="flex flex-col">
-        <div className="m-2">
-          <label htmlFor="name" className="flex gap-2 items-center">
-            <Type size={20} className="inline" />
-            Name
-          </label>
-          <input
-            type="search"
-            placeholder="Search actors..."
-            className="w-full py-2 pl-10 pr-4 text-gray-900 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 mt-2"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.currentTarget.value)} // Update searchTerm in local state
-          />
-        </div>
+    <section className="p-6 rounded-lg bg-gray-50 shadow-md">
+      <h2 className="text-lg font-semibold mb-4">Filter Results</h2>
 
+      {/* Name Filter */}
+      <div className="flex flex-col mb-4">
+        <label htmlFor="name" className="text-sm font-medium text-gray-700">
+          <Type size={16} className="inline mr-2" />
+          Name
+        </label>
+        <input
+          id="name"
+          type="text"
+          placeholder="Search actors..."
+          className="w-full py-2 px-3 text-gray-900 rounded-md border focus:outline-none focus:ring-2 focus:ring-blue-500"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.currentTarget.value)}
+        />
+      </div>
+
+      {/* Birthdate Range Dropdown */}
+      <div className="flex flex-col mb-4">
+        <label htmlFor="birthdate" className="text-sm font-medium text-gray-700">
+          <Calendar size={16} className="inline mr-2" />
+          Birthdate Range
+        </label>
+        <select
+          id="birthdate"
+          className="w-full py-2 px-3 text-gray-900 rounded-md border focus:outline-none focus:ring-2 focus:ring-blue-500"
+          value={birthdateRange}
+          onChange={(e) => setBirthdateRange(e.currentTarget.value)}
+        >
+          <option value="any">Any</option>
+          <option value="1900-1950">1900-1950</option>
+          <option value="1951-2000">1951-2000</option>
+          <option value="2001-2023">2001-2023</option>
+        </select>
+      </div>
+
+      {/* Nationality Dropdown */}
+      <div className="flex flex-col mb-4">
+        <label htmlFor="nationality" className="text-sm font-medium text-gray-700">
+          <Globe size={16} className="inline mr-2" />
+          Nationality
+        </label>
+        <select
+          id="nationality"
+          className="w-full py-2 px-3 text-gray-900 rounded-md border focus:outline-none focus:ring-2 focus:ring-blue-500"
+          value={nationality}
+          onChange={(e) => setNationalityFilter(e.currentTarget.value)}
+        >
+          <option value="any">Any</option>
+          <option value="american">American</option>
+          <option value="british">British</option>
+          <option value="french">French</option>
+          <option value="indian">Indian</option>
+          <option value="japanese">Japanese</option>
+        </select>
+      </div>
+
+      {/* Buttons */}
+      <div className="flex justify-between mt-4">
         <button
-          className="m-5 p-2 flex rounded-lg bg-blue-400 text-white justify-center gap-3 hover:bg-blue-500 items-center w-[120px] mx-auto"
-          onClick={handleSearch} // Call handleSearch on click
+          onClick={handleSearch}
+          className="w-1/2 bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition"
         >
           Search
-          <Search size={20} className="" />
+          <Search size={16} className="inline ml-1" />
+        </button>
+        <button
+          onClick={handleReset}
+          className="w-1/2 ml-2 bg-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-400 transition"
+        >
+          Reset
         </button>
       </div>
     </section>
