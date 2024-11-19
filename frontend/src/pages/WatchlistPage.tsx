@@ -1,5 +1,5 @@
 import MovieCard from "@/components/cards/MovieCard";
-import Pagination from "@/components/discover/Pagination";
+import Pagination from "@/components/discover/DiscoverPagination";
 import useIMDBStore from "../lib/store/IMDBStore";
 import { useWatchlist } from "@/hooks/useWatchlist";
 import { Movie } from "@/lib/types";
@@ -66,8 +66,6 @@ export default function WatchlistPage() {
     );
   }
 
-  const isNextDisabled = totalMovies <= currentPage * 12;
-
   return (
     <div className="flex flex-col items-center justify-center mt-20">
       <h1 className="text-4xl text-center m-10 mx-auto">
@@ -83,7 +81,7 @@ export default function WatchlistPage() {
             ))}
         </section>
         <Pagination
-          isNextDisabled={isNextDisabled}
+          totalPages={Math.ceil(totalMovies / 12)}
           pageState={watchlistPagination}
           setPagination={setWatchlistPagination}
         />
