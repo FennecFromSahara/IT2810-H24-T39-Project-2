@@ -4,6 +4,7 @@ import { actorResolvers } from './actorResolvers';
 import { movieActorResolvers } from './movieActorResolvers';
 import { reviewResolvers } from './reviewResolvers';
 import { userResolvers } from './userResolvers';
+import { genreResolvers } from './genreResolvers';
 import { watchlistResolvers } from './watchlistResolvers';
 
 export const resolvers = {
@@ -14,6 +15,7 @@ export const resolvers = {
     ...reviewResolvers.Query,
     ...userResolvers.Query,
     ...watchlistResolvers.Query,
+    ...genreResolvers.Query,
   },
   Mutation: {
     ...movieResolvers.Mutation,
@@ -21,6 +23,7 @@ export const resolvers = {
     ...userResolvers.Mutation,
     ...watchlistResolvers.Mutation,
   },
+
   Actor: {
     ...actorResolvers.Actor,
   },
