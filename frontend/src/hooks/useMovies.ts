@@ -8,7 +8,7 @@ const GET_MOVIES = gql`
     $sortOrder: String
     $page: Int
     $limit: Int
-    $genre: String
+    $genres: [String]
     $startYear: Int
     $endYear: Int
   ) {
@@ -18,7 +18,7 @@ const GET_MOVIES = gql`
       sortOrder: $sortOrder
       page: $page
       limit: $limit
-      genre: $genre
+      genres: $genres
       startYear: $startYear
       endYear: $endYear
     ) {
@@ -42,7 +42,7 @@ interface UseMoviesOptions {
   sortOrder?: string;
   page?: number;
   limit?: number;
-  genre?: string;
+  genres?: string[];
   startYear?: number;
   endYear?: number;
 }
@@ -64,7 +64,7 @@ export const useMovies = (options?: UseMoviesOptions) => {
         sortOrder: options?.sortOrder || "asc",
         page: options?.page || 1,
         limit: options?.limit || 10,
-        genre: options?.genre || "",
+        genres: options?.genres || [],
         startYear: options?.startYear || 0,
         endYear: options?.endYear || 0,
       },
