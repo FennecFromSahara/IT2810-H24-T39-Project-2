@@ -7,6 +7,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
+import React from "react";
 
 interface DiscoverPaginationProps {
   setPagination: {
@@ -77,13 +78,13 @@ export default function DiscoverPagination({
 
           {/* Dynamic Page Links */}
           {visiblePages.map((page, index, array) => (
-            <>
+            <React.Fragment key={page}>
               {index > 0 && page > array[index - 1] + 1 && (
                 <PaginationItem>
                   <PaginationEllipsis />
                 </PaginationItem>
               )}
-              <PaginationItem key={page}>
+              <PaginationItem>
                 <PaginationLink
                   className="cursor-pointer"
                   onClick={() => {
@@ -97,7 +98,7 @@ export default function DiscoverPagination({
                   {page}
                 </PaginationLink>
               </PaginationItem>
-            </>
+            </React.Fragment>
           ))}
 
           {/* Next button */}
