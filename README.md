@@ -55,7 +55,7 @@ The server will be available at [localhost:3001](http://localhost:3001) (/graphq
 1. In a new terminal (keep the backend running), navigate to the `frontend`-folder
 2. Create a file named `.env` in the root of the `frontend`-folder with the following content:
 ```
-GOOGLE_CLIENT_ID=<your-own-clientid>
+VITE_GOOGLE_CLIENT_ID=<your-own-clientid>
 ```
 
 3. Run `npm install`
