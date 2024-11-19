@@ -7,40 +7,47 @@ const TopActors = () => {
 
   if (loading) {
     return (
-      <Hero className="bg-gray-100 pt-2">
+      <Hero data-testid="top-actors" className="bg-gray-100 pt-2">
         <h1 className="text-2xl md:text-4xl font-bold text-black my-4">
           Top Actors
         </h1>
-        <div>Loading...</div>
+        <div data-testid="top-actors-loading">Loading...</div>
       </Hero>
     );
   }
 
   if (error || !actors) {
     return (
-      <Hero className="bg-gray-100 pt-2">
+      <Hero data-testid="top-actors" className="bg-gray-100 pt-2">
         <h1 className="text-2xl md:text-4xl font-bold text-black my-4">
           Top Actors
         </h1>
-        <div>Error loading actors.</div>
+        <div data-testid="top-actors-error">Error loading actors.</div>
       </Hero>
     );
   }
 
   return (
-    <Hero className="bg-gray-100 pt-2">
+    <Hero data-testid="top-actors" className="bg-gray-100 pt-2">
       <h1 className="text-2xl md:text-4xl font-bold text-black my-4">
         Top Actors
       </h1>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-4">
+      <div
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-4"
+        data-testid="top-actors-list"
+      >
         {actors.map((actor) => {
-          // Format birth date
           const birthDate = new Date(actor.birthdate || "");
           const formattedDate = isNaN(birthDate.getTime())
             ? "Unknown"
             : birthDate.toLocaleDateString();
           return (
-            <Link key={actor.id} to={`/actors/${actor.id}`} className="block">
+            <Link
+              key={actor.id}
+              to={`/actors/${actor.id}`} // Corrected syntax
+              className="block"
+              data-testid="top-actor-card"
+            >
               <div className="flex flex-col justify-between h-full shadow-md border rounded-lg overflow-hidden bg-white hover:shadow-lg transition-shadow">
                 <img
                   src={actor.imageurl || "/path/to/default-image.jpg"}
@@ -55,7 +62,7 @@ const TopActors = () => {
                     </p>
                   </div>
                   <Link
-                    to={`/actors/${actor.id}`}
+                    to={`/actors/${actor.id}`} // Corrected syntax
                     className="text-blue-500 hover:underline mt-2"
                   >
                     View Biography
