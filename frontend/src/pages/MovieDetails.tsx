@@ -21,7 +21,7 @@ import { useMovie } from "@/hooks/useMovie";
 import * as React from "react";
 import useIMDBStore from "@/lib/store/IMDBStore";
 import { useReview, PostReviewData } from "@/hooks/useReview";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   useAddToWatchlist,
   useRemoveFromWatchlist,
@@ -35,6 +35,9 @@ export default function MovieDetails() {
   const {
     userInfo: { username },
   } = useIMDBStore();
+
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const {
     movie,
@@ -85,7 +88,9 @@ export default function MovieDetails() {
       console.log("Review posted successfully:", res.data?.addReview);
       setRating(0);
       setReviewText("");
-      window.location.reload();
+      
+      navigate(location.pathname, { replace: true });
+ 
     } catch (error) {
       console.error("Failed to post review:", error);
     }
