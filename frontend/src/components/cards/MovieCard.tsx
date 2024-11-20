@@ -3,9 +3,14 @@ import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { Movie } from "@/lib/types";
 
-export default function MovieCard({ movie }: { movie: Movie }) {
+interface MovieCardProps extends React.HTMLAttributes<HTMLAnchorElement> {
+  movie: Movie;
+  "data-testid"?: string;
+}
+
+export default function MovieCard({ movie, ...rest }: MovieCardProps) {
   return (
-    <Link to={`/movies/${movie.id}`} className="block">
+    <Link to={`/movies/${movie.id}`} className="block" {...rest}>
       <Card className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 h-full flex flex-col">
         {/* Poster Image */}
         <div className="w-full h-64">
