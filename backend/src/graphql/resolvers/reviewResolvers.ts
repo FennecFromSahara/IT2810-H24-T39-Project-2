@@ -56,6 +56,44 @@ export const reviewResolvers = {
         throw new Error('Failed to add review');
       }
     },
+    deleteReview: async (
+      _: unknown,
+      args: { id: number },
+      context: Context
+    ) => {
+      const { prisma, username } = context;
+
+      if (!username) {
+        throw new Error('User not authenticated');
+      }
+
+      try {
+        const user = await prisma.user.findUnique({
+          where: { username: username.userid },
+        });
+
+        if (!user) {
+          throw new Error('User not found');
+        }
+
+        const review = await prisma.review.findFirst({
+          where: {
+            id: args.id,
+            userId: user.id,
+          },
+        });
+
+        if (!review) {
+          throw new Error('Review not found');
+        }
+
+        await prisma.review.delete({ where: { id: args.id } });
+        return true;
+      } catch (err) {
+        console.error(err);
+        throw new Error('Failed to delete review');
+      }
+    },
   },
   Query: {
     reviews: async (

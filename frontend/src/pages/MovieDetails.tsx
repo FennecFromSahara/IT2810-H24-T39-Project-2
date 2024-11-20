@@ -8,8 +8,15 @@ import {
   Plus,
   Minus,
   LogsIcon,
+  Trash2,
 } from "lucide-react";
-import { CardContent, CardHeader, Card, CardTitle } from "@/components/ui/card";
+import {
+  CardContent,
+  CardHeader,
+  Card,
+  CardTitle,
+  CardFooter,
+} from "@/components/ui/card";
 import { useMovie } from "@/hooks/useMovie";
 import * as React from "react";
 import useIMDBStore from "@/lib/store/IMDBStore";
@@ -63,7 +70,7 @@ export default function MovieDetails() {
     }
   };
 
-  const { addReview } = useReview();
+  const { addReview, deleteReview } = useReview();
 
   const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,6 +88,16 @@ export default function MovieDetails() {
       window.location.reload();
     } catch (error) {
       console.error("Failed to post review:", error);
+    }
+  };
+
+  const handleDeleteReview = async (reviewId: number) => {
+    try {
+      await deleteReview({ variables: { id: reviewId } });
+      console.log("Review deleted successfully");
+      window.location.reload();
+    } catch (error) {
+      console.error("Failed to delete review:", error);
     }
   };
 
@@ -293,7 +310,11 @@ export default function MovieDetails() {
         {/* List of Reviews */}
         <div className="space-y-6" data-testid="movie-details-reviews-list">
           {movie.reviews.map((review) => (
-            <Card key={review.id} data-testid="movie-details-review-card">
+            <Card
+              key={review.id}
+              data-testid="movie-details-review-card"
+              className="relative"
+            >
               <CardHeader>
                 <CardTitle className="flex justify-between items-center">
                   {/* Reviewer's Username */}
@@ -315,13 +336,25 @@ export default function MovieDetails() {
                 {/* Review Text */}
                 <p data-testid="movie-details-review-text">{review.review}</p>
                 {/* Review Date */}
+              </CardContent>
+              <CardFooter>
                 <p
                   className="text-sm text-muted-foreground mt-2"
                   data-testid="movie-details-review-date"
                 >
                   {new Date(review.reviewDate).toLocaleDateString()}
                 </p>
-              </CardContent>
+                {review.user.username === username && (
+                  <Button
+                    onClick={() => handleDeleteReview(review.id)}
+                    size="icon"
+                    className="h-8 w-8"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    <span className="sr-only">Delete review</span>
+                  </Button>
+                )}
+              </CardFooter>
             </Card>
           ))}
         </div>

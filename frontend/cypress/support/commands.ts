@@ -1,6 +1,8 @@
 /// <reference types="cypress" />
 
+//eslint-disable-next-line
 declare namespace Cypress {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   interface Chainable<Subject = any> {
     /**
      * Custom command to set the Zustand store in localStorage.

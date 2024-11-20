@@ -1,7 +1,7 @@
 import { useMovies } from "@/hooks/useMovies";
 import useIMDBStore from "../../lib/store/IMDBStore";
 import MovieCard from "../cards/MovieCard";
-import Pagination from "./Pagination";
+import DiscoverPagination from "./DiscoverPagination";
 import { Movie } from "@/lib/types";
 
 export default function MovieSection() {
@@ -25,9 +25,6 @@ export default function MovieSection() {
     startYear: startYear,
     endYear: endYear,
   });
-
-  // Disable next button when no more movies to load
-  const isNextDisabled = totalMovies <= currentPage * 12;
 
   if (loading) {
     return (
@@ -63,10 +60,10 @@ export default function MovieSection() {
           <MovieCard key={movie.id} movie={movie} />
         ))}
       </section>
-      <Pagination
-        isNextDisabled={isNextDisabled}
+      <DiscoverPagination
         setPagination={setDiscoverPagination}
         pageState={discoverPagination}
+        totalPages={Math.ceil(totalMovies / 12)}
       />
     </div>
   );

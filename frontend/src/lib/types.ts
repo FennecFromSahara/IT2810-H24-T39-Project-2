@@ -21,5 +21,9 @@ export type Actor = {
   imageurl: string;
   description: string;
   birthdate: string;
+  nationality: string;
   movieActors: MovieActor[];
+  Country: {
+    name: string;
+  };
 };
