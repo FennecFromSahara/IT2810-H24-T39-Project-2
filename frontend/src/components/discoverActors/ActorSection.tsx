@@ -18,7 +18,7 @@ export default function ActorSection() {
   // Use the useActors hook to fetch actors based on the search term
   const { actors, total, loading, error } = useActors({
     search: name || "",
-    limit: 12,
+    limit: 24,
     startYear,
     endYear,
     countryId: countryId == null ? null : Number(countryId),
@@ -57,7 +57,7 @@ export default function ActorSection() {
   return (
     <div className="flex-1">
       {/* Grid Layout for Actor Cards */}
-      <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4">
+      <section className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 justify-center gap-4 p-4">
         {actors.map((actor) => (
           <ActorCard key={actor.id} actor={actor} />
         ))}
