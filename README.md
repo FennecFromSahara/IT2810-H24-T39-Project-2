@@ -77,3 +77,5 @@ The backend is made in node with typescript. Prisma is used to handle the databa
 ## Database
 ### PostgreSQL
 IMDB++ uses a PostgreSQL database to store information about movies, actors and reviews.
+## Upcoming improvements
+For the final deliverable, we will implement large-scale end-to-end testing, along with a more sustainable design that includes dark mode functionality. Additionally, we will enhance the pages with design and interaction improvements to provide a smoother user experience. Since each user can log in and write reviews for movies, we aim to allow users to view their reviews displayed on a profile page.
