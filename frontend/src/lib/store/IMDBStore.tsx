@@ -16,6 +16,8 @@ interface IMDBStore {
     toggleGenre: (genre: string) => void;
     setSortBy: (sortby: string) => void;
     setName: (name: string) => void;
+    setBirthdate: (birthdate: string) => void;
+    setNationality: (nationality: string) => void;
   };
   discoverPagination: {
     currentPage: number;
@@ -24,6 +26,7 @@ interface IMDBStore {
     nextPage: () => void;
     prevPage: () => void;
     resetPage: () => void;
+    setPage: (page: number) => void;
   };
   watchlistPagination: {
     currentPage: number;
@@ -32,6 +35,15 @@ interface IMDBStore {
     nextPage: () => void;
     prevPage: () => void;
     resetPage: () => void;
+    setPage: (page: number) => void;
+  };
+  actorSearchParameters: ActorSearchParameterState;
+  setActorSearchParameters: {
+    setName: (name: string) => void;
+    setStartYear: (startYear: number) => void;
+    setEndYear: (endYear: number) => void;
+    setSortBy: (sortby: string) => void;
+    setCountryId: (countryId: string | null) => void;
   };
   actorDiscoverPagination: {
     currentPage: number;
@@ -39,6 +51,8 @@ interface IMDBStore {
   setActorDiscoverPagination: {
     nextPage: () => void;
     prevPage: () => void;
+    resetPage: () => void;
+    setPage: (page: number) => void;
   };
 }
 
@@ -49,6 +63,16 @@ interface SearchParameterState {
   genres: string[];
   sortby: string;
   name: string;
+  birthdateRange: string;
+  nationality: string;
+}
+
+interface ActorSearchParameterState {
+  name: string;
+  startYear: number;
+  endYear: number;
+  sortby: string;
+  countryId: string | null;
 }
 
 interface UserInfoState {
@@ -81,6 +105,8 @@ const useIMDBStore = create<IMDBStore>()(
         genres: [],
         sortby: "",
         name: "",
+        birthdateRange: "any",
+        nationality: "any",
       },
       setSearchParameters: {
         setTitle: (title: string) =>
@@ -122,6 +148,20 @@ const useIMDBStore = create<IMDBStore>()(
           set((state) => ({
             searchParameters: { ...state.searchParameters, name },
           })),
+        setBirthdate: (birthdateRange: string) =>
+          set((state) => ({
+            searchParameters: {
+              ...state.searchParameters,
+              birthdateRange,
+            },
+          })),
+        setNationality: (nationality: string) =>
+          set((state) => ({
+            searchParameters: {
+              ...state.searchParameters,
+              nationality,
+            },
+          })),
       },
 
       discoverPagination: {
@@ -147,6 +187,51 @@ const useIMDBStore = create<IMDBStore>()(
           set(() => ({
             discoverPagination: { currentPage: 1 },
           })),
+        setPage: (page: number) =>
+          set(() => ({
+            discoverPagination: { currentPage: page },
+          })),
+      },
+      actorSearchParameters: {
+        name: "",
+        startYear: 1900,
+        endYear: new Date().getFullYear(),
+        sortby: "",
+        countryId: null,
+      },
+      setActorSearchParameters: {
+        setName: (name: string) =>
+          set((state) => ({
+            actorSearchParameters: { ...state.actorSearchParameters, name },
+          })),
+        setStartYear: (startYear: number) =>
+          set((state) => ({
+            actorSearchParameters: {
+              ...state.actorSearchParameters,
+              startYear,
+            },
+          })),
+        setEndYear: (endYear: number) =>
+          set((state) => ({
+            actorSearchParameters: {
+              ...state.actorSearchParameters,
+              endYear,
+            },
+          })),
+        setSortBy: (sortby: string) =>
+          set((state) => ({
+            actorSearchParameters: {
+              ...state.actorSearchParameters,
+              sortby,
+            },
+          })),
+        setCountryId: (countryId: string | null) =>
+          set((state) => ({
+            actorSearchParameters: {
+              ...state.actorSearchParameters,
+              countryId,
+            },
+          })),
       },
       watchlistPagination: {
         currentPage: 1,
@@ -171,6 +256,10 @@ const useIMDBStore = create<IMDBStore>()(
           set(() => ({
             watchlistPagination: { currentPage: 1 },
           })),
+        setPage: (page: number) =>
+          set(() => ({
+            watchlistPagination: { currentPage: page },
+          })),
       },
       actorDiscoverPagination: {
         currentPage: 1,
@@ -179,20 +268,25 @@ const useIMDBStore = create<IMDBStore>()(
         nextPage: () =>
           set((state) => ({
             actorDiscoverPagination: {
-              currentPage:
-                state.actorDiscoverPagination.currentPage === 2
-                  ? 2
-                  : state.actorDiscoverPagination.currentPage + 1,
+              currentPage: state.actorDiscoverPagination.currentPage + 1,
             },
           })),
         prevPage: () =>
           set((state) => ({
             actorDiscoverPagination: {
               currentPage:
-                state.actorDiscoverPagination.currentPage === 1
-                  ? 1
-                  : state.actorDiscoverPagination.currentPage - 1,
+                state.actorDiscoverPagination.currentPage > 1
+                  ? state.actorDiscoverPagination.currentPage - 1
+                  : 1,
             },
+          })),
+        resetPage: () =>
+          set(() => ({
+            actorDiscoverPagination: { currentPage: 1 },
+          })),
+        setPage: (page: number) =>
+          set(() => ({
+            actorDiscoverPagination: { currentPage: page },
           })),
       },
     }),
@@ -204,43 +298,5 @@ const useIMDBStore = create<IMDBStore>()(
     },
   ),
 );
-
-/**
- * maybe change to persist later?
- const useIMDBStore = create<IMDBStore>()(
-  persist(
-    (set) => ({
-      searchParameters: {
-        title: "",
-        year: "",
-        genre: "",
-        sortby: "",
-      },
-      setSearchParameters: {
-        setTitle: (title: string) =>
-          set((state) => ({
-            searchParameters: { ...state.searchParameters, title },
-          })),
-        setYear: (year: string) =>
-          set((state) => ({
-            searchParameters: { ...state.searchParameters, year },
-          })),
-        setGenre: (genre: string) =>
-          set((state) => ({
-            searchParameters: { ...state.searchParameters, genre },
-          })),
-        setSortBy: (sortby: string) =>
-          set((state) => ({
-            searchParameters: { ...state.searchParameters, sortby },
-          })),
-      },
-    }),
-
-    {
-      name: "imdb-store",
-    },
-  ),
-);
- */
 
 export default useIMDBStore;
