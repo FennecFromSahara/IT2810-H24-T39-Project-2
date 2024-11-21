@@ -1,7 +1,7 @@
-import { ReactNode } from "react";
+import { ReactNode, HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
-interface HeroProps {
+interface HeroProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
   className?: string;
   backgroundImage?: string;
@@ -11,9 +11,11 @@ export default function Hero({
   children,
   className,
   backgroundImage,
+  ...rest
 }: HeroProps) {
   return (
     <div
+      {...rest}
       style={
         backgroundImage
           ? {

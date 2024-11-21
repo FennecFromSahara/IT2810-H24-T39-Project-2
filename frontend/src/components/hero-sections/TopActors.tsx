@@ -12,32 +12,35 @@ const TopActors = () => {
 
   if (loading) {
     return (
-      <Hero className="bg-gray-100 pt-2">
+      <Hero data-testid="top-actors" className="bg-gray-100 pt-2">
         <h1 className="text-2xl md:text-4xl font-bold text-black my-4">
           Top Actors
         </h1>
-        <div>Loading...</div>
+        <div data-testid="top-actors-loading">Loading...</div>
       </Hero>
     );
   }
 
   if (error || !actors) {
     return (
-      <Hero className="bg-gray-100 pt-2">
+      <Hero data-testid="top-actors" className="bg-gray-100 pt-2">
         <h1 className="text-2xl md:text-4xl font-bold text-black my-4">
           Top Actors
         </h1>
-        <div>Error loading actors.</div>
+        <div data-testid="top-actors-error">Error loading actors.</div>
       </Hero>
     );
   }
 
   return (
-    <Hero className="bg-gray-100 pt-2">
+    <Hero data-testid="top-actors" className="bg-gray-100 pt-2">
       <h1 className="text-2xl md:text-4xl font-bold text-black my-4">
         Top Actors
       </h1>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-4">
+      <div
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-4"
+        data-testid="top-actors-list"
+      >
         {actors.map((actor) => {
           return (
             <Link key={actor.id} to={`/actors/${actor.id}`} className="block">
