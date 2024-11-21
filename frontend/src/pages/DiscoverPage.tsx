@@ -13,6 +13,7 @@ import { SlidersHorizontal } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import useIMDBStore from "@/lib/store/IMDBStore";
 import { useEffect, useState } from "react";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function DiscoverPage() {
   const {
@@ -44,13 +45,16 @@ export default function DiscoverPage() {
             </Button>
           </SheetTrigger>
           <SheetContent side={"left"}>
-            <SheetHeader>
-              <SheetTitle>Filters</SheetTitle>
-              <SheetDescription>
-                Filter and sort movies by genre, year, and more.
-              </SheetDescription>
-            </SheetHeader>
-            <SearchOptions />
+            {/* Scroll area for smaller screens */}
+            <ScrollArea className="h-full">
+              <SheetHeader>
+                <SheetTitle>Filters</SheetTitle>
+                <SheetDescription>
+                  Filter and sort movies by genre, year, and more.
+                </SheetDescription>
+              </SheetHeader>
+              <SearchOptions />
+            </ScrollArea>
           </SheetContent>
         </Sheet>
         <Input
