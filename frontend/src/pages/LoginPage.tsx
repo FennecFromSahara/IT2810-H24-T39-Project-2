@@ -95,7 +95,7 @@ export default function LoginPage() {
       if (res.data?.createUser) {
         setToken(res.data.createUser.password);
         setStoreUsername(res.data.createUser.username);
-        
+
         navigate("/");
       }
     } catch (error: unknown) {
@@ -117,7 +117,7 @@ export default function LoginPage() {
         setToken(res.data.validateUser.password);
         setStoreUsername(res.data.validateUser.username);
 
-        window.location.href = "/";
+        navigate("/");
       }
     } catch (error: unknown) {
       setError((error as Error).message);

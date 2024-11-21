@@ -21,7 +21,7 @@ import { useMovie } from "@/hooks/useMovie";
 import * as React from "react";
 import useIMDBStore from "@/lib/store/IMDBStore";
 import { useReview, PostReviewData } from "@/hooks/useReview";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   useAddToWatchlist,
   useRemoveFromWatchlist,
@@ -35,9 +35,6 @@ export default function MovieDetails() {
   const {
     userInfo: { username },
   } = useIMDBStore();
-
-  const location = useLocation();
-  const navigate = useNavigate();
 
   const {
     movie,
@@ -54,7 +51,12 @@ export default function MovieDetails() {
     if (movie) {
       setInWatchlist(movie?.WatchlistEntry.length > 0);
     }
+    if (movie?.reviews) {
+      setReviews(movie.reviews);
+    }
   }, [movie]);
+
+  const [reviews, setReviews] = useState(movie?.reviews || []);
 
   const [rating, setRating] = React.useState<number>();
   const [reviewText, setReviewText] = React.useState("");
@@ -85,12 +87,22 @@ export default function MovieDetails() {
 
     try {
       const res = await addReview({ variables: data });
+
       console.log("Review posted successfully:", res.data?.addReview);
       setRating(0);
       setReviewText("");
-      
-      navigate(location.pathname, { replace: true });
- 
+      setReviews((prev) => [
+        ...prev,
+        {
+          ...(res.data?.addReview ?? {
+            id: 0,
+            review: "",
+            rating: 0,
+            reviewDate: "",
+          }),
+          user: { username },
+        },
+      ]);
     } catch (error) {
       console.error("Failed to post review:", error);
     }
@@ -100,7 +112,7 @@ export default function MovieDetails() {
     try {
       await deleteReview({ variables: { id: reviewId } });
       console.log("Review deleted successfully");
-      window.location.reload();
+      setReviews((prev) => prev.filter((review) => review.id !== reviewId));
     } catch (error) {
       console.error("Failed to delete review:", error);
     }
@@ -314,7 +326,7 @@ export default function MovieDetails() {
 
         {/* List of Reviews */}
         <div className="space-y-6" data-testid="movie-details-reviews-list">
-          {movie.reviews.map((review) => (
+          {reviews.map((review) => (
             <Card
               key={review.id}
               data-testid="movie-details-review-card"
@@ -353,7 +365,7 @@ export default function MovieDetails() {
                   <Button
                     onClick={() => handleDeleteReview(review.id)}
                     size="icon"
-                    className="h-8 w-8"
+                    className="h-8 w-8 ml-3"
                   >
                     <Trash2 className="h-4 w-4" />
                     <span className="sr-only">Delete review</span>

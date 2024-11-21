@@ -7,6 +7,7 @@ const POST_REVIEW = gql`
       id
       review
       rating
+      reviewDate
     }
   }
 `;
@@ -27,6 +28,7 @@ interface ReviewResponseData {
   id: number;
   review: string;
   rating: number;
+  reviewDate: string;
 }
 
 interface PostDeleteReviewData {

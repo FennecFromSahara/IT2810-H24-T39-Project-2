@@ -1,5 +1,8 @@
 # IMDB++
 
+**Note**
+VM is not currently working. Will be fixed as soon as possible.
+
 http://it2810-39.idi.ntnu.no/project2/
 
 ## Features
