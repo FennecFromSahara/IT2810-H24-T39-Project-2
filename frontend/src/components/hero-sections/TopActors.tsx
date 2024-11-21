@@ -1,5 +1,4 @@
 import Hero from "../layout/Hero";
-import { Link } from "react-router-dom";
 import { useActors } from "@/hooks/useActors";
 import ActorCard from "../cards/ActorCard";
 
@@ -42,11 +41,7 @@ const TopActors = () => {
         data-testid="top-actors-list"
       >
         {actors.map((actor) => {
-          return (
-            <Link key={actor.id} to={`/actors/${actor.id}`} className="block">
-              <ActorCard actor={actor} />
-            </Link>
-          );
+          return <ActorCard key={actor.id} actor={actor} />;
         })}
       </div>
     </Hero>
