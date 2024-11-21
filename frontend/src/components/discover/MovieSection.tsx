@@ -54,17 +54,24 @@ export default function MovieSection() {
   }
 
   return (
-    <div className="flex-1">
-      <section className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 justify-center gap-4 p-4">
-        {movies.map((movie: Movie) => (
-          <MovieCard key={movie.id} movie={movie} />
-        ))}
+    <>
+      <section>
+        <ul className="flex flex-wrap gap-4 py-4 px-2 justify-center">
+          {movies.map((movie: Movie) => (
+            <li
+              key={movie.id}
+              className="w-[45%] sm:w-[45%] md:w-[30%] lg:w-[23%] xl:w-[18%] 2xl:w-[15%]"
+            >
+              <MovieCard movie={movie} />
+            </li>
+          ))}
+        </ul>
       </section>
       <DiscoverPagination
         setPagination={setDiscoverPagination}
         pageState={discoverPagination}
         totalPages={Math.ceil(totalMovies / 12)}
       />
-    </div>
+    </>
   );
 }

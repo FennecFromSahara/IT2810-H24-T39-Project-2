@@ -67,25 +67,27 @@ export default function WatchlistPage() {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center mt-20">
+    <>
       <h1 className="text-4xl text-center m-10 mx-auto">
         Watchlist ({totalMovies})
       </h1>
-      <div className="flex-1">
-        <section
-          className={`grid sm:grid-cols-${movies.length < 2 ? movies.length : 2} lg:grid-cols-${movies.length < 4 ? movies.length : 4} gap-4 p-4`}
-        >
-          {movies &&
-            movies.map((movie: Movie) => (
-              <MovieCard key={movie.id} movie={movie} />
-            ))}
-        </section>
-        <DiscoverPagination
-          totalPages={Math.ceil(totalMovies / 12)}
-          pageState={watchlistPagination}
-          setPagination={setWatchlistPagination}
-        />
-      </div>
-    </div>
+
+      <ul className="flex flex-wrap gap-4 py-4 px-2 justify-center">
+        {movies &&
+          movies.map((movie: Movie) => (
+            <li
+              key={movie.id}
+              className="w-[45%] sm:w-[45%] md:w-[30%] lg:w-[23%] xl:w-[18%] 2xl:w-[15%]"
+            >
+              <MovieCard movie={movie} />
+            </li>
+          ))}
+      </ul>
+      <DiscoverPagination
+        totalPages={Math.ceil(totalMovies / 12)}
+        pageState={watchlistPagination}
+        setPagination={setWatchlistPagination}
+      />
+    </>
   );
 }
