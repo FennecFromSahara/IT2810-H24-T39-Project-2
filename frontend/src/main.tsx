@@ -13,6 +13,8 @@ import Footer from "./components/layout/Footer.tsx";
 import { ApolloProvider } from "@apollo/client";
 import client from "./lib/apollo/apolloClient.ts";
 
+import { ThemeProvider } from "@/components/theme-provider";
+
 // Google provider
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
@@ -30,15 +32,17 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ApolloProvider client={client}>
       <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID!}>
-        <Router basename="/project2">
-          <div className="flex flex-col min-h-screen">
-            <Navbar />
-            <main className="flex-grow">
-              <App />
-            </main>
-            <Footer />
-          </div>
-        </Router>
+        <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+          <Router basename="/project2">
+            <div className="flex flex-col min-h-screen">
+              <Navbar />
+              <main className="flex-grow">
+                <App />
+              </main>
+              <Footer />
+            </div>
+          </Router>
+        </ThemeProvider>
       </GoogleOAuthProvider>
     </ApolloProvider>
   </StrictMode>,
