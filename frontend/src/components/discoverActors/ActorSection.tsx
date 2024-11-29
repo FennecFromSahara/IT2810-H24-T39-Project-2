@@ -12,13 +12,15 @@ export default function ActorSection() {
     actorDiscoverPagination: { currentPage },
   } = useIMDBStore();
 
+  const limit = 24;
+
   const sortOrder = sortby.startsWith("-") ? "desc" : "asc"; // determine sort order
   const sortbyString = sortby.replace(/^[-+]/, ""); // remove leading '+' or '-'
 
   // Use the useActors hook to fetch actors based on the search term
   const { actors, total, loading, error } = useActors({
     search: name || "",
-    limit: 12,
+    limit: limit,
     startYear,
     endYear,
     countryId: countryId == null ? null : Number(countryId),
@@ -55,18 +57,24 @@ export default function ActorSection() {
   }
 
   return (
-    <div className="flex-1">
-      {/* Grid Layout for Actor Cards */}
-      <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4">
-        {actors.map((actor) => (
-          <ActorCard key={actor.id} actor={actor} />
-        ))}
+    <>
+      <section>
+        <ul className="flex flex-wrap gap-4 py-4 px-2 justify-center">
+          {actors.map((actor) => (
+            <li
+              key={actor.id}
+              className="w-[45%] sm:w-[45%] md:w-[30%] lg:w-[23%] xl:w-[18%] 2xl:w-[15%]"
+            >
+              <ActorCard actor={actor} />
+            </li>
+          ))}
+        </ul>
       </section>
       <DiscoverPagination
         setPagination={setActorDiscoverPagination}
         pageState={actorDiscoverPagination}
-        totalPages={Math.ceil(total / 12)}
+        totalPages={Math.ceil(total / limit)}
       />
-    </div>
+    </>
   );
 }

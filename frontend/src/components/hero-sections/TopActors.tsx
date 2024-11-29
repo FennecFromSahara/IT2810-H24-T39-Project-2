@@ -1,6 +1,6 @@
 import Hero from "../layout/Hero";
-import { Link } from "react-router-dom";
 import { useActors } from "@/hooks/useActors";
+import ActorCard from "../cards/ActorCard";
 
 const TopActors = () => {
   const { actors, loading, error } = useActors({
@@ -41,40 +41,7 @@ const TopActors = () => {
         data-testid="top-actors-list"
       >
         {actors.map((actor) => {
-          const birthDate = new Date(actor.birthdate || "");
-          const formattedDate = isNaN(birthDate.getTime())
-            ? "Unknown"
-            : birthDate.toLocaleDateString();
-          return (
-            <Link
-              key={actor.id}
-              to={`/actors/${actor.id}`} // Corrected syntax
-              className="block"
-              data-testid="top-actor-card"
-            >
-              <div className="flex flex-col justify-between h-full shadow-md border rounded-lg overflow-hidden bg-white hover:shadow-lg transition-shadow">
-                <img
-                  src={actor.imageurl || "/path/to/default-image.jpg"}
-                  alt={actor.fullname}
-                  className="w-full h-64 object-cover"
-                />
-                <div className="p-4 flex flex-col justify-between flex-grow">
-                  <div>
-                    <h2 className="text-lg font-bold mb-2">{actor.fullname}</h2>
-                    <p className="text-gray-500 mb-2">
-                      <strong>Born:</strong> {formattedDate || "N/A"}
-                    </p>
-                  </div>
-                  <Link
-                    to={`/actors/${actor.id}`} // Corrected syntax
-                    className="text-blue-500 hover:underline mt-2"
-                  >
-                    View Biography
-                  </Link>
-                </div>
-              </div>
-            </Link>
-          );
+          return <ActorCard key={actor.id} actor={actor} />;
         })}
       </div>
     </Hero>
