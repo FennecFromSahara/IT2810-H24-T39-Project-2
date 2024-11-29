@@ -12,6 +12,8 @@ export default function MovieSection() {
     setDiscoverPagination,
   } = useIMDBStore();
 
+  const limit = 24;
+
   const sortOrder = sortby.startsWith("-") ? "desc" : "asc"; // determine sort order
   const sortbyString = sortby.replace(/^[-+]/, ""); // remove leading '+' or '-'
 
@@ -21,7 +23,7 @@ export default function MovieSection() {
     sortOrder: sortOrder,
     genres: genres,
     page: currentPage,
-    limit: 24,
+    limit: limit,
     startYear: startYear,
     endYear: endYear,
   });
@@ -70,7 +72,7 @@ export default function MovieSection() {
       <DiscoverPagination
         setPagination={setDiscoverPagination}
         pageState={discoverPagination}
-        totalPages={Math.ceil(totalMovies / 12)}
+        totalPages={Math.ceil(totalMovies / limit)}
       />
     </>
   );

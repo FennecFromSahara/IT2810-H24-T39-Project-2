@@ -12,13 +12,15 @@ export default function ActorSection() {
     actorDiscoverPagination: { currentPage },
   } = useIMDBStore();
 
+  const limit = 24;
+
   const sortOrder = sortby.startsWith("-") ? "desc" : "asc"; // determine sort order
   const sortbyString = sortby.replace(/^[-+]/, ""); // remove leading '+' or '-'
 
   // Use the useActors hook to fetch actors based on the search term
   const { actors, total, loading, error } = useActors({
     search: name || "",
-    limit: 24,
+    limit: limit,
     startYear,
     endYear,
     countryId: countryId == null ? null : Number(countryId),
@@ -71,7 +73,7 @@ export default function ActorSection() {
       <DiscoverPagination
         setPagination={setActorDiscoverPagination}
         pageState={actorDiscoverPagination}
-        totalPages={Math.ceil(total / 12)}
+        totalPages={Math.ceil(total / limit)}
       />
     </>
   );
