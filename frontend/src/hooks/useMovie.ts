@@ -32,15 +32,7 @@ const GET_MOVIE = gql`
           name
         }
       }
-      reviews {
-        id
-        rating
-        review
-        reviewDate
-        user {
-          username
-        }
-      }
+
       WatchlistEntry {
         movieId
       }
@@ -71,13 +63,7 @@ interface GetMovieData {
             name: string;
           };
         }[];
-        reviews: {
-          id: number;
-          rating: number;
-          review: string | null;
-          user: { username: string };
-          reviewDate: string;
-        }[];
+
         WatchlistEntry: { movieId: number }[];
       })
     | null;
