@@ -98,13 +98,25 @@ export const reviewResolvers = {
   Query: {
     reviews: async (
       _: unknown,
-      args: { movieid: number },
+      args: { movieid: number; username?: string },
       context: Context
     ) => {
       const { prisma } = context;
+
+      if (!args.username && !args.movieid) {
+        throw new Error('Movie ID or username required');
+      }
       return prisma.review.findMany({
-        where: { movieId: args.movieid },
-        include: { user: { select: { username: true } } },
+        where: {
+          AND: [
+            args.movieid ? { movieId: args.movieid } : {},
+            args.username ? { user: { username: args.username } } : {},
+          ],
+        },
+        include: {
+          user: { select: { username: true } },
+          movie: { select: { title: true, id: true } },
+        },
       });
     },
   },

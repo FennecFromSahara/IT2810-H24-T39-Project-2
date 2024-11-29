@@ -20,7 +20,11 @@ import {
 import { useMovie } from "@/hooks/useMovie";
 import * as React from "react";
 import useIMDBStore from "@/lib/store/IMDBStore";
-import { useReview, PostReviewData } from "@/hooks/useReview";
+import {
+  PostReviewData,
+  useAddReview,
+  useDeleteReview,
+} from "@/hooks/useReview";
 import { Link } from "react-router-dom";
 import {
   useAddToWatchlist,
@@ -70,7 +74,8 @@ export default function MovieDetails() {
     }
   };
 
-  const { addReview, deleteReview } = useReview();
+  const { addReview } = useAddReview();
+  const { deleteReview } = useDeleteReview();
 
   const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
