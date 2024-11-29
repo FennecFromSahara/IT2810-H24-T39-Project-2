@@ -138,7 +138,7 @@ export default function MovieDetails() {
       {/* Hero Section with Movie Title */}
       <Hero
         backgroundImage={movie.posterUrl}
-        className="h-[50vh] flex items-end bg-gray-100 md:pb-24"
+        className="h-[50vh] flex items-end md:pb-24"
       >
         <div className="container mx-auto px-4">
           <h1
@@ -169,7 +169,7 @@ export default function MovieDetails() {
               Description
             </h2>
             {/* Plot */}
-            <p className="text-gray-700 mb-6" data-testid="movie-details-plot">
+            <p className=" mb-6" data-testid="movie-details-plot">
               {movie.plot}
             </p>
 
@@ -179,7 +179,7 @@ export default function MovieDetails() {
               data-testid="movie-details-rating"
             >
               <Star className="w-5 h-5 fill-current text-yellow-500 mr-2" />
-              <span className="text-gray-800">{movie.imdbRating}/10</span>
+              <span>{movie.imdbRating}/10</span>
             </div>
 
             {/* Release Date */}
@@ -187,8 +187,8 @@ export default function MovieDetails() {
               className="flex items-center mb-4"
               data-testid="movie-details-release-date"
             >
-              <Calendar className="w-5 h-5 text-gray-500 mr-2" />
-              <span className="text-gray-800">
+              <Calendar className="w-5 h-5 mr-2" />
+              <span>
                 Release Date: {new Date(movie.releaseYear).toLocaleDateString()}
               </span>
             </div>
@@ -198,9 +198,9 @@ export default function MovieDetails() {
               className="flex items-center"
               data-testid="movie-details-duration"
             >
-              <Clock className="w-5 h-5 text-gray-500 mr-2" />
-              <span className="text-gray-800">
-                {movie.duration ? `${movie.duration} mins` : "N/A"}
+              <Clock className="w-5 h-5 mr-2" />
+              <span>
+                {movie.duration ? `${movie.duration} minutes` : "N/A"}
               </span>
             </div>
 
@@ -222,8 +222,8 @@ export default function MovieDetails() {
               )
             ) : (
               <div className="flex items-center my-4">
-                <LogsIcon className="w-5 h-5 text-gray-500 mr-2" />
-                <span className="text-gray-800">
+                <LogsIcon className="w-5 h-5 mr-2" />
+                <span>
                   <Link className="text-blue-600" to="/login?t=login">
                     Sign in
                   </Link>{" "}

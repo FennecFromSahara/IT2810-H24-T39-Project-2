@@ -27,7 +27,7 @@ export default function FeaturedMovie() {
         <Hero
           data-testid="featured-movie"
           backgroundImage={movie.posterUrl}
-          className="h-[70vh] w-full flex items-end bg-gray-100 md:pb-24 bg-no-repeat bg-cover bg-center"
+          className="h-[70vh] w-full flex items-end md:pb-24 bg-no-repeat bg-cover bg-center"
         >
           <div className="container">
             <h1
@@ -45,7 +45,7 @@ export default function FeaturedMovie() {
             <Link
               data-testid="featured-movie-read-more"
               to={`/movies/${movie.id}`}
-              className="inline-flex items-center bg-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition duration-300"
+              className="inline-flex items-center bg-zinc-900 text-white px-6 py-3 rounded-lg font-semibold hover:bg-zinc-800 transition duration-300"
             >
               Read More
               <ChevronRight className="ml-2 h-5 w-5" />

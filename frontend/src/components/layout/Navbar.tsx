@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import useIMDBStore from "@/lib/store/IMDBStore";
 import SearchBar from "@/components/search/SearchBar";
 import { ModeToggle } from "../mode-toggle";
+import { Separator } from "../ui/separator";
+import { Button } from "../ui/button";
 
 export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState(false);
@@ -77,25 +79,19 @@ export default function Navbar() {
                 <User />
                 {username}
               </span>
-              <button
-                className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-full flex gap-3 items-center"
-                onClick={logOut}
-              >
+              <Button size="lg" className="rounded-full" onClick={logOut}>
                 <LogOut />
                 Sign Out
-              </button>
+              </Button>
             </>
           ) : (
             <>
               <Link to="login?t=login" className="hover:text-muted-foreground">
-                Sign In
+                Sign in
               </Link>
-              <Link
-                to="login?t=signup"
-                className="bg-primary text-primary-foreground shadow hover:bg-primary/90 px-4 py-2 rounded-full"
-              >
-                Create Account
-              </Link>
+              <Button className="rounded-full" size="lg" asChild>
+                <Link to="login?t=signup">Create Account</Link>
+              </Button>
             </>
           )}
         </div>
@@ -105,7 +101,7 @@ export default function Navbar() {
           <Menu
             className={`${
               openDropdown ? "rotate-90" : "rotate-0"
-            } transform transition-transform duration-200 text-white hover:cursor-pointer`}
+            } transform transition-transform duration-200 text-black dark:text-white hover:cursor-pointer`}
             width={30}
             height={30}
             onClick={() => setOpenDropdown(!openDropdown)}
@@ -117,7 +113,7 @@ export default function Navbar() {
       <div
         className={`${
           openDropdown ? "block" : "hidden"
-        } md:hidden bg-gray-800 relative`}
+        } md:hidden bg-background relative border-t`}
       >
         <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
           <SearchBar />
@@ -131,7 +127,7 @@ export default function Navbar() {
           <Link to="watchlist" className="hover:text-muted-foreground">
             Watchlist
           </Link>
-          <hr className="border-gray-600" />
+          <Separator />
           {username ? (
             <>
               <p className="flex gap-3 items-center">

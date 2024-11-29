@@ -10,7 +10,7 @@ export default function ActorCard({ actor }: { actor: Actor }) {
 
   return (
     <Link to={`/actors/${actor.id}`} className="block">
-      <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
+      <Card className="overflow-hidden shadow-foreground/10 hover:shadow-foreground/10 dark:shadow-foreground/5 dark:hover:shadow-foreground/5 hover:shadow-lg transition-shadow duration-300">
         <img
           src={actor.imageurl}
           alt={actor.fullname}
