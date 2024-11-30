@@ -64,7 +64,7 @@ export default function ProfilePage() {
                 <div>
                   <div className="flex justify-between mb-1">
                     <span>Average rating</span>
-                    <span>{statsData.averageRating}</span>
+                    <span>{statsData.averageRating.toFixed(2)}</span>
                   </div>
                 </div>
 
@@ -90,8 +90,15 @@ export default function ProfilePage() {
             {reviewsError && <p>Error loading reviews</p>}
             {reviewsData && (
               <ul className="space-y-4">
-                {reviewsData.map((review) => (
-                  <li key={review.id} className="border-b pb-4">
+                {reviewsData.map((review, index) => (
+                  <li
+                    key={review.id}
+                    className={
+                      index !== reviewsData.length - 1
+                        ? "border-b pb-4"
+                        : "pb-4"
+                    }
+                  >
                     <Link
                       to={`/movies/${review.movie.id}`}
                       className="font-semibold underline"
