@@ -178,8 +178,10 @@ export default function MovieDetails() {
               className="flex items-center mb-4"
               data-testid="movie-details-rating"
             >
-              <Star className="w-5 h-5 text-yellow-500 mr-2" />
-              <span className="text-gray-800">{movie.imdbRating}/10</span>
+              <Star className="w-5 h-5 text-yellow-500 mr-2" />{" "}
+              <span className="text-gray-800">
+                Critic rating: {movie.imdbRating}/10
+              </span>
             </div>
 
             {/* Release Date */}

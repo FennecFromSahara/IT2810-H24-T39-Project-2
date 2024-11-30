@@ -58,6 +58,7 @@ export default function MovieSection() {
   return (
     <>
       <section>
+        <h2 className="text-center text-lg">{totalMovies} results</h2>
         <ul className="flex flex-wrap gap-4 py-4 px-2 justify-center">
           {movies.map((movie: Movie) => (
             <li
