@@ -59,6 +59,7 @@ export default function ActorSection() {
   return (
     <>
       <section>
+        <h2 className="text-center text-lg">{total} results</h2>
         <ul className="flex flex-wrap gap-4 py-4 px-2 justify-center">
           {actors.map((actor) => (
             <li

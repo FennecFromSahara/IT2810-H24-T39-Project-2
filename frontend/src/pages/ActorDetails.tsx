@@ -103,7 +103,7 @@ export default function ActorDetails() {
                 {actor.movieActors.map((movieActor) => (
                   <li key={movieActor.movie.id}>
                     <Link
-                      className="hover:underline"
+                      className="hover:underline text-blue-800"
                       to={`/movies/${movieActor.movie.id}`}
                     >
                       {movieActor.movie.title} (
