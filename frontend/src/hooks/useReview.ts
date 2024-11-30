@@ -1,5 +1,6 @@
 import { gql, useMutation } from "@apollo/client";
 import useIMDBStore from "../lib/store/IMDBStore";
+import { useQuery } from "@apollo/client";
 
 const POST_REVIEW = gql`
   mutation AddReview($rating: Int!, $review: String!, $movieId: Int!) {
@@ -64,5 +65,102 @@ export const useReview = () => {
     loading,
     error,
     deleteReview: deleteReviewMutation,
+  };
+};
+
+const GET_REVIEWS = gql`
+  query GetReviews($movieId: Int, $username: String) {
+    reviews(movieId: $movieId, username: $username) {
+      id
+      review
+      rating
+      reviewDate
+      user {
+        username
+      }
+      movie {
+        title
+        id
+      }
+    }
+  }
+`;
+
+interface GetReviewsData {
+  reviews: {
+    id: number;
+    review: string;
+    rating: number;
+    user: {
+      username: string;
+    };
+    movie: {
+      title: string;
+      id: number;
+    };
+    reviewDate: string;
+  }[];
+}
+
+interface GetReviewsVars {
+  movieId?: number;
+  username?: string;
+}
+
+export const useReviews = (movieId?: number, username?: string) => {
+  const { data, loading, error } = useQuery<GetReviewsData, GetReviewsVars>(
+    GET_REVIEWS,
+    {
+      variables: { movieId, username },
+    },
+  );
+
+  return {
+    data: data?.reviews,
+    loading,
+    error,
+  };
+};
+export const useAddReview = () => {
+  const { userInfo } = useIMDBStore();
+
+  const [addReview, { data, loading, error }] = useMutation<
+    { addReview: ReviewResponseData },
+    PostReviewData
+  >(POST_REVIEW, {
+    context: {
+      headers: {
+        Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "",
+      },
+    },
+  });
+
+  return {
+    addReview,
+    review: data?.addReview || null,
+    loading,
+    error,
+  };
+};
+
+export const useDeleteReview = () => {
+  const { userInfo } = useIMDBStore();
+
+  const [deleteReviewMutation, { data, loading, error }] = useMutation<
+    { deleteReview: boolean },
+    PostDeleteReviewData
+  >(DELETE_REVIEW, {
+    context: {
+      headers: {
+        Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "",
+      },
+    },
+  });
+
+  return {
+    deleteReview: deleteReviewMutation,
+    data,
+    loading,
+    error,
   };
 };
