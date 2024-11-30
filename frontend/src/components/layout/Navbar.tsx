@@ -54,7 +54,7 @@ export default function Navbar() {
           IMDB++
         </Link>
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex space-x-6 mr-6">
+        <nav className="hidden lg:flex space-x-6 mr-6">
           <Link to="discover" className="hover:text-muted-foreground">
             Discover
           </Link>
@@ -67,12 +67,12 @@ export default function Navbar() {
           </Link>
         </nav>
         {/* Search Bar */}
-        <div className="flex-grow max-w-md mx-auto hidden md:block">
+        <div className="flex-grow max-w-md mx-auto hidden lg:block">
           <SearchBar />
         </div>
 
         {/* Desktop Sign In */}
-        <div className="hidden md:flex items-center mx-6 space-x-4">
+        <div className="hidden lg:flex items-center mx-6 space-x-4">
           {username ? (
             <>
               <span className="hover:text-muted-foreground flex gap-3 items-center">
@@ -95,25 +95,26 @@ export default function Navbar() {
             </>
           )}
         </div>
-        <ModeToggle />
+
         {/* Mobile Menu Icon */}
-        <div className="md:hidden ml-auto">
+        <div className="lg:hidden ml-auto pr-4">
           <Menu
             className={`${
               openDropdown ? "rotate-90" : "rotate-0"
-            } transform transition-transform duration-200 text-black dark:text-white hover:cursor-pointer`}
+            } transform transition-transform duration-200 hover:cursor-pointer`}
             width={30}
             height={30}
             onClick={() => setOpenDropdown(!openDropdown)}
           />
         </div>
+        <ModeToggle />
       </div>
       {/* Mobile Dropdown Menu */}
       {/* TODO: Use sheet here? */}
       <div
         className={`${
           openDropdown ? "block" : "hidden"
-        } md:hidden bg-background relative border-t`}
+        } lg:hidden bg-background relative border-t`}
       >
         <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
           <SearchBar />
