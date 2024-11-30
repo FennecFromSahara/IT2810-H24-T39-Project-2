@@ -69,7 +69,7 @@ export default function ActorDetails() {
         className="h-[50vh] flex items-end bg-gray-100 md:pb-24"
       >
         <div className="container mx-auto px-4">
-          <h1 className="text-4xl md:text-6xl font-bold text-black mb-4">
+          <h1 className="text-4xl md:text-6xl font-bold mb-4">
             {actor.fullname}
           </h1>
         </div>

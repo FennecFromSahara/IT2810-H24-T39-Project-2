@@ -142,7 +142,7 @@ export default function MovieDetails() {
       >
         <div className="container mx-auto px-4">
           <h1
-            className="text-4xl md:text-6xl font-bold text-black mb-4"
+            className="text-4xl md:text-6xl font-bold mb-4"
             data-testid="movie-details-title"
           >
             {movie.title}
