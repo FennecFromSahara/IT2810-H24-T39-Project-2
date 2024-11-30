@@ -2,6 +2,7 @@ import Hero from "@/components/layout/Hero";
 import { useMovies } from "@/hooks/useMovies";
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Button } from "../ui/button";
 
 export default function FeaturedMovie() {
   const { movies, loading, error } = useMovies({
@@ -32,24 +33,25 @@ export default function FeaturedMovie() {
           <div className="container">
             <h1
               data-testid="featured-movie-title"
-              className="text-4xl md:text-6xl font-bold text-black mb-4"
+              className="text-4xl md:text-6xl font-bold mb-4"
             >
               {movie.title}
             </h1>
             <p
               data-testid="featured-movie-plot"
-              className="text-xl text-gray-500 mb-6 max-w-2xl"
+              className="text-xl mb-6 max-w-2xl"
             >
               {movie.plot}
             </p>
-            <Link
-              data-testid="featured-movie-read-more"
-              to={`/movies/${movie.id}`}
-              className="inline-flex items-center bg-zinc-900 text-white px-6 py-3 rounded-lg font-semibold hover:bg-zinc-800 transition duration-300"
-            >
-              Read More
-              <ChevronRight className="ml-2 h-5 w-5" />
-            </Link>
+            <Button size="lg" asChild>
+              <Link
+                data-testid="featured-movie-read-more"
+                to={`/movies/${movie.id}`}
+              >
+                Read More
+                <ChevronRight />
+              </Link>
+            </Button>
           </div>
         </Hero>
       )}

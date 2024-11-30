@@ -1,0 +1,17 @@
+.hero-gradient {
+  background-image: linear-gradient(
+      to right,
+      hsl(var(--background) / 1),
+      hsl(var(--foreground) / 0.1)
+    ),
+    var(--hero-bg-image, none);
+}
+
+.dark .hero-gradient {
+  background-image: linear-gradient(
+      to right,
+      hsl(var(--background) / 1),
+      hsl(var(--foreground) / 0.1)
+    ),
+    var(--hero-bg-image, none);
+}

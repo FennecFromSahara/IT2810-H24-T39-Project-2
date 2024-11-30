@@ -1,5 +1,6 @@
 import { ReactNode, HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
+import "./hero.css";
 
 interface HeroProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
@@ -18,12 +19,16 @@ export default function Hero({
       {...rest}
       style={
         backgroundImage
-          ? {
-              backgroundImage: `linear-gradient(to right, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0)), url(${backgroundImage})`,
-            }
-          : {}
+          ? ({
+              "--hero-bg-image": `url(${backgroundImage})`, // Set variable in hero.css
+            } as React.CSSProperties)
+          : undefined
       }
-      className={cn("px-16 pb-4", className)}
+      className={cn(
+        "px-16 pb-4",
+        backgroundImage && "hero-gradient", // Add gradient class if backgroundImage is set
+        className,
+      )}
     >
       {children}
     </div>
