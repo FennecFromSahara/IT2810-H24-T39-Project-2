@@ -8,8 +8,10 @@ export default function Homepage() {
     <>
       <FeaturedMovie />
       <TopRatedMovies />
-      <TopActors />
+      <TopRatedMovies genre="Action" />
+      <TopRatedMovies genre="Sci-Fi" />
       <NewestMovies />
+      <TopActors />
     </>
   );
 }
