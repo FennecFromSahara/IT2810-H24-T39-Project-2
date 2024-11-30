@@ -355,7 +355,7 @@ export default function MovieDetails() {
                   <p data-testid="movie-details-review-text">{review.review}</p>
                   {/* Review Date */}
                 </CardContent>
-                <CardFooter>
+                <CardFooter className="justify-between">
                   <p
                     className="text-sm text-muted-foreground mt-2"
                     data-testid="movie-details-review-date"
