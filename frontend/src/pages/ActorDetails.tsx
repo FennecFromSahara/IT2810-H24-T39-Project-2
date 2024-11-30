@@ -85,17 +85,15 @@ export default function ActorDetails() {
           />
           <div className="mt-6 md:mt-0 md:w-2/3">
             <h2 className="text-2xl font-semibold mb-4">Biography</h2>
-            <p className="text-gray-700 mb-6">{actor.description}</p>
+            <p className="mb-6">{actor.description}</p>
 
             <div className="flex items-center mb-4">
-              <Calendar className="w-5 h-5 text-gray-500 mr-2" />
-              <span className="text-gray-800">Birth Date: {formattedDate}</span>
+              <Calendar className="w-5 h-5 mr-2" />
+              <span>Birth Date: {formattedDate}</span>
             </div>
             <div className="flex items-center mb-4">
-              <Star className="w-5 h-5 text-yellow-500 mr-2" />
-              <span className="text-gray-800">
-                Average movie rating: {getAvgRating()}
-              </span>
+              <Star className="w-5 h-5 fill-current text-yellow-500 mr-2" />
+              <span>Average movie rating: {getAvgRating()}/10</span>
             </div>
             <div>
               <h2 className="text-xl font-semibold mb-4">Movies</h2>
