@@ -9,6 +9,7 @@ import {
   Minus,
   LogsIcon,
   Trash2,
+  Loader2,
 } from "lucide-react";
 import {
   CardContent,
@@ -20,7 +21,12 @@ import {
 import { useMovie } from "@/hooks/useMovie";
 import * as React from "react";
 import useIMDBStore from "@/lib/store/IMDBStore";
-import { useReview, PostReviewData } from "@/hooks/useReview";
+import {
+  useAddReview,
+  useDeleteReview,
+  useReviews,
+  PostReviewData,
+} from "@/hooks/useReview";
 import { Link } from "react-router-dom";
 import {
   useAddToWatchlist,
@@ -42,6 +48,12 @@ export default function MovieDetails() {
     error: movieError,
   } = useMovie({ id: movieId });
 
+  const {
+    data: reviewsData,
+    loading: reviewsLoading,
+    error: reviewsError,
+  } = useReviews(movieId, undefined);
+
   const { addMovie } = useAddToWatchlist();
   const { removeMovie } = useRemoveFromWatchlist();
 
@@ -51,12 +63,15 @@ export default function MovieDetails() {
     if (movie) {
       setInWatchlist(movie?.WatchlistEntry.length > 0);
     }
-    if (movie?.reviews) {
-      setReviews(movie.reviews);
-    }
   }, [movie]);
 
-  const [reviews, setReviews] = useState(movie?.reviews || []);
+  useEffect(() => {
+    if (reviewsData) {
+      setReviews(reviewsData);
+    }
+  }, [reviewsData]);
+
+  const [reviews, setReviews] = useState(reviewsData || []);
 
   const [rating, setRating] = React.useState<number>();
   const [reviewText, setReviewText] = React.useState("");
@@ -75,7 +90,8 @@ export default function MovieDetails() {
     }
   };
 
-  const { addReview, deleteReview } = useReview();
+  const { addReview } = useAddReview();
+  const { deleteReview } = useDeleteReview();
 
   const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -91,18 +107,10 @@ export default function MovieDetails() {
       console.log("Review posted successfully:", res.data?.addReview);
       setRating(0);
       setReviewText("");
-      setReviews((prev) => [
-        ...prev,
-        {
-          ...(res.data?.addReview ?? {
-            id: 0,
-            review: "",
-            rating: 0,
-            reviewDate: "",
-          }),
-          user: { username },
-        },
-      ]);
+      const newReview = res.data?.addReview;
+      if (newReview) {
+        setReviews((prev) => [...prev, newReview]);
+      }
     } catch (error) {
       console.error("Failed to post review:", error);
     }
@@ -195,8 +203,10 @@ export default function MovieDetails() {
               className="flex items-center mb-4"
               data-testid="movie-details-rating"
             >
-              <Star className="w-5 h-5 text-yellow-500 mr-2" />
-              <span className="text-gray-800">{movie.imdbRating}/10</span>
+              <Star className="w-5 h-5 text-yellow-500 mr-2" />{" "}
+              <span className="text-gray-800">
+                Critic rating: {movie.imdbRating}/10
+              </span>
             </div>
 
             {/* Release Date */}
@@ -258,7 +268,7 @@ export default function MovieDetails() {
           className="text-2xl font-semibold mb-6"
           data-testid="movie-details-reviews-heading"
         >
-          Reviews ({movie.reviews.length})
+          Reviews {reviewsData && `(${reviewsData.length})`}
         </h2>
 
         {/* Review Form for Logged-In Users */}
@@ -326,54 +336,59 @@ export default function MovieDetails() {
 
         {/* List of Reviews */}
         <div className="space-y-6" data-testid="movie-details-reviews-list">
-          {reviews.map((review) => (
-            <Card
-              key={review.id}
-              data-testid="movie-details-review-card"
-              className="relative"
-            >
-              <CardHeader>
-                <CardTitle className="flex justify-between items-center">
-                  {/* Reviewer's Username */}
-                  <span data-testid="movie-details-review-username">
-                    {review.user.username}
-                  </span>
+          {reviewsLoading && <Loader2 />}
+          {reviewsError && (
+            <p className="text-red-500">Error loading reviews.</p>
+          )}
+          {reviews &&
+            reviews.map((review) => (
+              <Card
+                key={review.id}
+                data-testid="movie-details-review-card"
+                className="relative"
+              >
+                <CardHeader>
+                  <CardTitle className="flex justify-between items-center">
+                    {/* Reviewer's Username */}
+                    <span data-testid="movie-details-review-username">
+                      {review.user.username}
+                    </span>
 
-                  {/* Review Rating */}
-                  <span
-                    className="text-yellow-500 flex items-center"
-                    data-testid="movie-details-review-rating"
+                    {/* Review Rating */}
+                    <span
+                      className="text-yellow-500 flex items-center"
+                      data-testid="movie-details-review-rating"
+                    >
+                      <Star className="w-4 h-4 mr-1" />
+                      {review.rating}/10
+                    </span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {/* Review Text */}
+                  <p data-testid="movie-details-review-text">{review.review}</p>
+                  {/* Review Date */}
+                </CardContent>
+                <CardFooter>
+                  <p
+                    className="text-sm text-muted-foreground mt-2"
+                    data-testid="movie-details-review-date"
                   >
-                    <Star className="w-4 h-4 mr-1" />
-                    {review.rating}/10
-                  </span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                {/* Review Text */}
-                <p data-testid="movie-details-review-text">{review.review}</p>
-                {/* Review Date */}
-              </CardContent>
-              <CardFooter>
-                <p
-                  className="text-sm text-muted-foreground mt-2"
-                  data-testid="movie-details-review-date"
-                >
-                  {new Date(review.reviewDate).toLocaleDateString()}
-                </p>
-                {review.user.username === username && (
-                  <Button
-                    onClick={() => handleDeleteReview(review.id)}
-                    size="icon"
-                    className="h-8 w-8 ml-3"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                    <span className="sr-only">Delete review</span>
-                  </Button>
-                )}
-              </CardFooter>
-            </Card>
-          ))}
+                    {new Date(review.reviewDate).toLocaleDateString()}
+                  </p>
+                  {review.user.username === username && (
+                    <Button
+                      onClick={() => handleDeleteReview(review.id)}
+                      size="icon"
+                      className="h-8 w-8 ml-3"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                      <span className="sr-only">Delete review</span>
+                    </Button>
+                  )}
+                </CardFooter>
+              </Card>
+            ))}
         </div>
       </div>
     </div>

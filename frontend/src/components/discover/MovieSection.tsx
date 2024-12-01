@@ -12,6 +12,8 @@ export default function MovieSection() {
     setDiscoverPagination,
   } = useIMDBStore();
 
+  const limit = 24;
+
   const sortOrder = sortby.startsWith("-") ? "desc" : "asc"; // determine sort order
   const sortbyString = sortby.replace(/^[-+]/, ""); // remove leading '+' or '-'
 
@@ -21,7 +23,7 @@ export default function MovieSection() {
     sortOrder: sortOrder,
     genres: genres,
     page: currentPage,
-    limit: 12,
+    limit: limit,
     startYear: startYear,
     endYear: endYear,
   });
@@ -54,17 +56,25 @@ export default function MovieSection() {
   }
 
   return (
-    <div className="flex-1">
-      <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4">
-        {movies.map((movie: Movie) => (
-          <MovieCard key={movie.id} movie={movie} />
-        ))}
+    <>
+      <section>
+        <h2 className="text-center text-lg">{totalMovies} results</h2>
+        <ul className="flex flex-wrap gap-4 py-4 px-2 justify-center">
+          {movies.map((movie: Movie) => (
+            <li
+              key={movie.id}
+              className="w-[45%] sm:w-[45%] md:w-[30%] lg:w-[23%] xl:w-[18%] 2xl:w-[15%]"
+            >
+              <MovieCard movie={movie} />
+            </li>
+          ))}
+        </ul>
       </section>
       <DiscoverPagination
         setPagination={setDiscoverPagination}
         pageState={discoverPagination}
-        totalPages={Math.ceil(totalMovies / 12)}
+        totalPages={Math.ceil(totalMovies / limit)}
       />
-    </div>
+    </>
   );
 }

@@ -14,7 +14,7 @@ export default function ActorCard({ actor }: { actor: Actor }) {
         <img
           src={actor.imageurl}
           alt={actor.fullname}
-          className="w-full h-48 object-cover"
+          className="w-full h-full aspect-[2/3] object-cover"
         />
         <CardHeader className="pb-2">
           <CardTitle>{actor.fullname}</CardTitle>

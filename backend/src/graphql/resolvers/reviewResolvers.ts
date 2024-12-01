@@ -48,6 +48,10 @@ export const reviewResolvers = {
             },
             reviewDate: new Date(),
           },
+          include: {
+            user: { select: { username: true } },
+            movie: { select: { title: true, id: true } },
+          },
         });
         console.log(review);
         return review;
@@ -98,13 +102,25 @@ export const reviewResolvers = {
   Query: {
     reviews: async (
       _: unknown,
-      args: { movieid: number },
+      args: { movieId: number; username?: string },
       context: Context
     ) => {
       const { prisma } = context;
+
+      if (!args.username && !args.movieId) {
+        throw new Error('Movie ID or username required');
+      }
       return prisma.review.findMany({
-        where: { movieId: args.movieid },
-        include: { user: { select: { username: true } } },
+        where: {
+          AND: [
+            args.movieId ? { movieId: args.movieId } : {},
+            args.username ? { user: { username: args.username } } : {},
+          ],
+        },
+        include: {
+          user: { select: { username: true } },
+          movie: { select: { title: true, id: true } },
+        },
       });
     },
   },
