@@ -191,11 +191,8 @@ export default function MovieDetails() {
               className="flex items-center mb-4"
               data-testid="movie-details-rating"
             >
-              {/* TODO: changed here */}
-              <Star className="w-5 h-5 text-yellow-500 mr-2" />{" "}
-              <span className="text-gray-800">
-                Critic rating: {movie.imdbRating}/10
-              </span>
+              <Star className="w-5 h-5 text-yellow-500 fill-current mr-2" />{" "}
+              <span>Critic rating: {movie.imdbRating}/10</span>
             </div>
 
             {/* Release Date */}
@@ -348,8 +345,7 @@ export default function MovieDetails() {
                       className="text-yellow-500 flex items-center"
                       data-testid="movie-details-review-rating"
                     >
-                      {/* TODO: check if fill-current is needed */}
-                      <Star className="w-4 h-4 mr-1 fill-current" /> 
+                      <Star className="w-4 h-4 mr-1 fill-current" />
                       {review.rating}/10
                     </span>
                   </CardTitle>
@@ -379,41 +375,6 @@ export default function MovieDetails() {
                 </CardFooter>
               </Card>
             ))}
-                  {/* Review Rating */}
-                  <span
-                    className="text-yellow-500 flex items-center"
-                    data-testid="movie-details-review-rating"
-                  >
-                    <Star className="w-4 h-4 mr-1 fill-current" />
-                    {review.rating}/10
-                  </span>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                {/* Review Text */}
-                <p data-testid="movie-details-review-text">{review.review}</p>
-                {/* Review Date */}
-              </CardContent>
-              <CardFooter>
-                <p
-                  className="text-sm text-muted-foreground mt-2"
-                  data-testid="movie-details-review-date"
-                >
-                  {new Date(review.reviewDate).toLocaleDateString()}
-                </p>
-                {review.user.username === username && (
-                  <Button
-                    onClick={() => handleDeleteReview(review.id)}
-                    size="icon"
-                    className="h-8 w-8"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                    <span className="sr-only">Delete review</span>
-                  </Button>
-                )}
-              </CardFooter>
-            </Card>
-          ))}
         </div>
       </div>
     </div>

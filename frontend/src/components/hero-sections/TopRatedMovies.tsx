@@ -15,9 +15,8 @@ export default function TopRatedMovies(props: TopRatedMoviesProps) {
   });
 
   return (
-    // changed from Hero to /h1
-    <Hero data-testid="top-rated-movies" className="bg-white">
-      <h1 className="text-2xl md:text-4xl font-bold text-black my-4">
+    <Hero data-testid="top-rated-movies">
+      <h1 className="text-2xl md:text-4xl font-bold my-4">
         Top Rated{props.genre ? ` ${props.genre}` : ""} Movies
       </h1>
 
