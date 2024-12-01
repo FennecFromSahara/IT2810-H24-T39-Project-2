@@ -65,6 +65,9 @@ export default function Navbar() {
           <Link to="watchlist" className="hover:text-muted-foreground">
             Watchlist
           </Link>
+          <Link to="profile" className="hover:text-gray-300">
+            Profile
+          </Link>
         </nav>
         {/* Search Bar */}
         <div className="flex-grow max-w-md mx-auto hidden lg:block">
@@ -127,6 +130,9 @@ export default function Navbar() {
           </Link>
           <Link to="watchlist" className="hover:text-muted-foreground">
             Watchlist
+          </Link>
+          <Link to="profile" className="hover:text-gray-300">
+            Profile
           </Link>
           <Separator />
           {username ? (

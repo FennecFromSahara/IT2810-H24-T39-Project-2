@@ -98,6 +98,12 @@ export const typeDefs = gql`
     user: User!
   }
 
+  type UserStatistics {
+    totalReviews: Int!
+    watchlistCount: Int!
+    averageRating: Float!
+  }
+
   type Query {
     # Movie queries
     movies(
@@ -129,7 +135,7 @@ export const typeDefs = gql`
     actor(id: Int!): Actor
 
     # Review queries
-    reviews(movieId: Int!): [Review!]!
+    reviews(movieId: Int, username: String): [Review!]!
 
     # User queries
     validateUser(username: String!, password: String): User
@@ -141,6 +147,9 @@ export const typeDefs = gql`
 
     # Watchlist movies
     getWatchlistMovies(limit: Int, page: Int): MovieResponse!
+
+    # User statistics
+    userStatistics(username: String!): UserStatistics
   }
 
   input MovieCreateInput {

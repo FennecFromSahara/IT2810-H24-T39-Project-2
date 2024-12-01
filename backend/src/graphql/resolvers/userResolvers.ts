@@ -150,5 +150,44 @@ export const userResolvers = {
       user.password = createAccessToken(user.username.toString());
       return user;
     },
+
+    userStatistics: async (
+      _: unknown,
+      args: { username: string },
+      context: Context
+    ) => {
+      const { prisma } = context;
+
+      // Get user ID
+      const user = await prisma.user.findUnique({
+        where: { username: args.username },
+      });
+
+      if (!user) {
+        throw new Error('User not found');
+      }
+
+      // Get number of reviews
+      const totalReviews = await prisma.review.count({
+        where: { userId: user.id },
+      });
+
+      // Get number of movies in watchlist
+      const watchlistCount = await prisma.watchlistEntry.count({
+        where: { userId: user.id },
+      });
+
+      // Get average rating
+      const averageRating = await prisma.review.aggregate({
+        where: { userId: user.id },
+        _avg: { rating: true },
+      });
+
+      return {
+        totalReviews,
+        watchlistCount,
+        averageRating: averageRating._avg.rating,
+      };
+    },
   },
 };

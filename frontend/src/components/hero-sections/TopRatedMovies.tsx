@@ -2,16 +2,24 @@ import Hero from "@/components/layout/Hero";
 import MovieCard from "@/components/cards/MovieCard";
 import { useMovies } from "@/hooks/useMovies";
 
-export default function TopRatedMovies() {
+interface TopRatedMoviesProps {
+  genre?: string;
+}
+
+export default function TopRatedMovies(props: TopRatedMoviesProps) {
   const { movies, loading, error } = useMovies({
     limit: 4,
     sortBy: "imdbRating",
     sortOrder: "desc",
+    genres: props.genre ? [props.genre] : undefined,
   });
 
   return (
-    <Hero data-testid="top-rated-movies">
-      <h1 className="text-2xl md:text-4xl font-bold my-4">Top Rated Movies</h1>
+    // changed from Hero to /h1
+    <Hero data-testid="top-rated-movies" className="bg-white">
+      <h1 className="text-2xl md:text-4xl font-bold text-black my-4">
+        Top Rated{props.genre ? ` ${props.genre}` : ""} Movies
+      </h1>
 
       {loading && <p data-testid="top-rated-movies-loading">Loading...</p>}
       {error && (

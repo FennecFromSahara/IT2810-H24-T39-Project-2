@@ -10,9 +10,13 @@ export default function Homepage() {
       <FeaturedMovie />
       <TopRatedMovies />
       <Separator />
-      <TopActors />
+      <TopRatedMovies genre="Action" />
+      <Separator />
+      <TopRatedMovies genre="Sci-Fi" />
       <Separator />
       <NewestMovies />
+      <Separator />
+      <TopActors />
     </>
   );
 }
