@@ -34,6 +34,8 @@ import {
 } from "@/hooks/useWatchlist";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 export default function MovieDetails() {
   const { id } = useParams<{ id: string }>();
@@ -270,7 +272,7 @@ export default function MovieDetails() {
               >
                 {/* Rating Input */}
                 <label htmlFor="rating">Rating</label>
-                <input
+                <Input
                   name="rating"
                   type="number"
                   placeholder="Rating (1-10)"
@@ -285,7 +287,7 @@ export default function MovieDetails() {
 
                 {/* Comment Textarea */}
                 <label htmlFor="comment">Comment</label>
-                <textarea
+                <Textarea
                   name="comment"
                   className="border rounded-lg p-4"
                   placeholder="Write your review here..."
@@ -295,14 +297,16 @@ export default function MovieDetails() {
                 />
 
                 {/* Submit Review Button */}
-                <button
+                <Button
                   type="submit"
-                  className="border rounded-lg w-fit flex p-4 items-center hover:bg-gray-50"
+                  className="rounded-lg w-fit"
+                  size="lg"
+                  variant="outline"
                   data-testid="movie-details-submit-review"
                 >
-                  <Send className="w-4 h-4 mr-2" />
+                  <Send />
                   Submit Review
-                </button>
+                </Button>
               </form>
             </CardContent>
           </Card>
