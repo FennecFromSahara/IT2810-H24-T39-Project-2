@@ -56,8 +56,6 @@ interface GetMoviesData {
 }
 
 export const useMovies = (options?: UseMoviesOptions) => {
-  
-
   const { data, loading, error } = useQuery<GetMoviesData, UseMoviesOptions>(
     GET_MOVIES,
     {

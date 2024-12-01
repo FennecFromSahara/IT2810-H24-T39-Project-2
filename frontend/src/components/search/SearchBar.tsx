@@ -40,7 +40,6 @@ const SearchBar: React.FC<SearchBarProps> = ({
   } = useMovies({
     search: debouncedSearchTerm,
     limit: debouncedSearchTerm === "" ? 0 : 5,
-    
   });
 
   // Fetch actors based on debounced search term
