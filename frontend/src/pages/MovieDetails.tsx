@@ -31,6 +31,7 @@ import { Link } from "react-router-dom";
 import {
   useAddToWatchlist,
   useRemoveFromWatchlist,
+  useWatchlist,
 } from "@/hooks/useWatchlist";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
@@ -54,8 +55,9 @@ export default function MovieDetails() {
     error: reviewsError,
   } = useReviews(movieId, undefined);
 
-  const { addMovie } = useAddToWatchlist();
-  const { removeMovie } = useRemoveFromWatchlist();
+  const { refetch } = useWatchlist();
+  const { removeMovie } = useRemoveFromWatchlist(refetch);
+  const { addMovie } = useAddToWatchlist(refetch);
 
   const [inWatchlist, setInWatchlist] = useState(false);
 

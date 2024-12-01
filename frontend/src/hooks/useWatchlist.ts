@@ -33,27 +33,27 @@ interface GetMoviesData {
 
 export const useWatchlist = (options?: UseMoviesOptions) => {
   const { userInfo } = useIMDBStore();
-  console.log(options?.page);
-  const { data, loading, error } = useQuery<GetMoviesData, UseMoviesOptions>(
-    GET_WATCHLIST,
-    {
-      variables: {
-        page: options?.page || 1,
-        limit: options?.limit || 10,
-      },
-      context: {
-        headers: {
-          Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "",
-        },
+  const { data, loading, error, refetch } = useQuery<
+    GetMoviesData,
+    UseMoviesOptions
+  >(GET_WATCHLIST, {
+    variables: {
+      page: options?.page || 1,
+      limit: options?.limit || 10,
+    },
+    context: {
+      headers: {
+        Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "",
       },
     },
-  );
-  console.log(data);
+  });
+
   return {
     movies: data?.getWatchlistMovies.movies || [], // The list of movies
     totalMovies: data?.getWatchlistMovies?.totalMovies || 0, // The total count of movies
     loading,
     error,
+    refetch,
   };
 };
 
@@ -64,8 +64,7 @@ const ADD_MOVIE_TO_WATCHLIST = gql`
     }
   }
 `;
-
-export const useAddToWatchlist = () => {
+export const useAddToWatchlist = (refetchWatchlist: () => void) => {
   const { userInfo } = useIMDBStore();
 
   const [addMovieToWatchlist, { loading, error }] = useMutation(
@@ -75,6 +74,9 @@ export const useAddToWatchlist = () => {
         headers: {
           Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "",
         },
+      },
+      onCompleted: () => {
+        refetchWatchlist();
       },
     },
   );
@@ -104,7 +106,7 @@ const REMOVE_MOVIE_FROM_WATCHLIST = gql`
 `;
 
 // Hook for removing a movie from the watchlist
-export const useRemoveFromWatchlist = () => {
+export const useRemoveFromWatchlist = (refetchWatchlist: () => void) => {
   const { userInfo } = useIMDBStore();
 
   const [removeMovieFromWatchlist, { loading, error }] = useMutation(
@@ -115,7 +117,9 @@ export const useRemoveFromWatchlist = () => {
           Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "",
         },
       },
-      // Optional: Update cache after removing the movie
+      onCompleted: () => {
+        refetchWatchlist();
+      },
     },
   );
 

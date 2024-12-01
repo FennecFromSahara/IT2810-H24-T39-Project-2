@@ -4,6 +4,7 @@ import useIMDBStore from "@/lib/store/IMDBStore";
 import { Loader2 } from "lucide-react";
 import { useReviews } from "@/hooks/useReview";
 import { Link } from "react-router-dom";
+import { useEffect } from "react";
 
 export default function ProfilePage() {
   const { userInfo } = useIMDBStore();
@@ -12,12 +13,21 @@ export default function ProfilePage() {
     data: statsData,
     loading: statsLoading,
     error: statsError,
+    refetch: refetchStats,
   } = useUserStatistics(userInfo.username);
   const {
     data: reviewsData,
     loading: reviewsLoading,
     error: reviewsError,
+    refetch: refetchReviews,
   } = useReviews(undefined, userInfo.username);
+
+  useEffect(() => {
+    if (userInfo.token) {
+      refetchStats();
+      refetchReviews();
+    }
+  }, [userInfo.token, refetchStats, refetchReviews]);
 
   if (!userInfo.token) {
     return (
@@ -64,14 +74,20 @@ export default function ProfilePage() {
                 <div>
                   <div className="flex justify-between mb-1">
                     <span>Average rating</span>
-                    <span>{statsData.averageRating.toFixed(2)}</span>
+                    <span>
+                      {statsData.averageRating
+                        ? statsData.averageRating.toFixed(2)
+                        : 0}
+                    </span>
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between mb-1">
                     <span>Movies in watchlist</span>
-                    <span>{statsData.watchlistCount}</span>
+                    <span>
+                      {statsData.watchlistCount ? statsData.watchlistCount : 0}
+                    </span>
                   </div>
                 </div>
               </>
@@ -116,6 +132,9 @@ export default function ProfilePage() {
                   </li>
                 ))}
               </ul>
+            )}
+            {reviewsData && reviewsData.length === 0 && (
+              <p>You have not written any reviews yet</p>
             )}
           </CardContent>
         </Card>

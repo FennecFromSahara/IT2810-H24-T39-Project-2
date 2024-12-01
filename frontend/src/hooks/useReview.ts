@@ -112,17 +112,18 @@ interface GetReviewsVars {
 }
 
 export const useReviews = (movieId?: number, username?: string) => {
-  const { data, loading, error } = useQuery<GetReviewsData, GetReviewsVars>(
-    GET_REVIEWS,
-    {
-      variables: { movieId, username },
-    },
-  );
+  const { data, loading, error, refetch } = useQuery<
+    GetReviewsData,
+    GetReviewsVars
+  >(GET_REVIEWS, {
+    variables: { movieId, username },
+  });
 
   return {
     data: data?.reviews,
     loading,
     error,
+    refetch,
   };
 };
 export const useAddReview = () => {

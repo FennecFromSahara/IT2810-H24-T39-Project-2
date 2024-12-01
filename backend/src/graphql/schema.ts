@@ -99,9 +99,9 @@ export const typeDefs = gql`
   }
 
   type UserStatistics {
-    totalReviews: Int!
-    watchlistCount: Int!
-    averageRating: Float!
+    totalReviews: Int
+    watchlistCount: Int
+    averageRating: Float
   }
 
   type Query {

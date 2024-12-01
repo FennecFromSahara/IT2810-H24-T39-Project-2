@@ -4,6 +4,7 @@ import useIMDBStore from "../lib/store/IMDBStore";
 import { useWatchlist } from "@/hooks/useWatchlist";
 import { Movie } from "@/lib/types";
 import { Link } from "react-router-dom";
+import { useEffect } from "react";
 
 export default function WatchlistPage() {
   const {
@@ -13,10 +14,16 @@ export default function WatchlistPage() {
     userInfo,
   } = useIMDBStore();
 
-  const { movies, totalMovies, loading, error } = useWatchlist({
+  const { movies, totalMovies, loading, error, refetch } = useWatchlist({
     page: currentPage,
     limit: 12,
   });
+
+  useEffect(() => {
+    if (userInfo.token) {
+      refetch();
+    }
+  }, [userInfo.token, refetch]);
 
   if (!userInfo.token) {
     return (
