@@ -45,6 +45,7 @@ interface UseMoviesOptions {
   genres?: string[];
   startYear?: number;
   endYear?: number;
+  skip?: boolean;
 }
 
 interface GetMoviesData {
@@ -55,6 +56,8 @@ interface GetMoviesData {
 }
 
 export const useMovies = (options?: UseMoviesOptions) => {
+  
+
   const { data, loading, error } = useQuery<GetMoviesData, UseMoviesOptions>(
     GET_MOVIES,
     {
@@ -68,6 +71,7 @@ export const useMovies = (options?: UseMoviesOptions) => {
         startYear: options?.startYear || 0,
         endYear: options?.endYear || 0,
       },
+      skip: !options?.search && !options?.limit,
     },
   );
 

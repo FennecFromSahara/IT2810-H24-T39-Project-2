@@ -39,7 +39,8 @@ const SearchBar: React.FC<SearchBarProps> = ({
     error: moviesError,
   } = useMovies({
     search: debouncedSearchTerm,
-    limit: 5,
+    limit: debouncedSearchTerm === "" ? 0 : 5,
+    
   });
 
   // Fetch actors based on debounced search term
@@ -49,7 +50,7 @@ const SearchBar: React.FC<SearchBarProps> = ({
     error: actorsError,
   } = useActors({
     search: debouncedSearchTerm,
-    limit: 5,
+    limit: debouncedSearchTerm === "" ? 0 : 5,
   });
 
   // For closing the search results when clicking outside
