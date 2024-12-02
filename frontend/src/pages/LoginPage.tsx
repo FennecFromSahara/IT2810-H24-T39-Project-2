@@ -149,7 +149,7 @@ export default function LoginPage() {
         if (res.data?.googleLogin) {
           setToken(res.data.googleLogin.token);
           setStoreUsername(res.data.googleLogin.user.username);
-          window.location.href = "/";
+          navigate("/");
         } else {
           setError("Google authentication failed.");
         }
