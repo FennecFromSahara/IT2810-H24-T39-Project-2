@@ -94,11 +94,12 @@ export const watchlistResolvers = {
       args: {
         page?: number;
         limit?: number;
+        movieId?: number;
       },
       context: Context
     ) => {
       const { prisma, username } = context;
-      const { page = 1, limit = 10 } = args;
+      const { page = 1, limit = 10, movieId = null } = args;
 
       // Fetch the movies with pagination and sorting
       if (!username) {
@@ -120,7 +121,10 @@ export const watchlistResolvers = {
         const movies = await prisma.watchlistEntry
           .findMany({
             where: {
-              userId: user.id,
+              AND: {
+                userId: user.id,
+                movieId: movieId ? movieId : undefined,
+              },
             },
             include: {
               Movie: true,

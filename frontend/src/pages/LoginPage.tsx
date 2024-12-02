@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import useIMDBStore from "../lib/store/IMDBStore";
 import {
   Form,
@@ -72,6 +72,8 @@ export default function LoginPage() {
   const [isLogin, setIsLogin] = useState(true);
   const location = useLocation();
 
+  const navigate = useNavigate();
+
   const {
     setUserInfo: { setToken, setUsername: setStoreUsername },
   } = useIMDBStore();
@@ -94,7 +96,7 @@ export default function LoginPage() {
         setToken(res.data.createUser.password);
         setStoreUsername(res.data.createUser.username);
 
-        window.location.href = "/";
+        navigate("/");
       }
     } catch (error: unknown) {
       setError((error as Error).message);
@@ -115,7 +117,7 @@ export default function LoginPage() {
         setToken(res.data.validateUser.password);
         setStoreUsername(res.data.validateUser.username);
 
-        window.location.href = "/";
+        navigate("/");
       }
     } catch (error: unknown) {
       setError((error as Error).message);
@@ -147,7 +149,7 @@ export default function LoginPage() {
         if (res.data?.googleLogin) {
           setToken(res.data.googleLogin.token);
           setStoreUsername(res.data.googleLogin.user.username);
-          window.location.href = "/";
+          navigate("/");
         } else {
           setError("Google authentication failed.");
         }

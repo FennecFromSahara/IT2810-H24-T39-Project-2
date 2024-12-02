@@ -9,6 +9,14 @@ const POST_REVIEW = gql`
       id
       review
       rating
+      reviewDate
+      user {
+        username
+      }
+      movie {
+        title
+        id
+      }
     }
   }
 `;
@@ -29,6 +37,14 @@ interface ReviewResponseData {
   id: number;
   review: string;
   rating: number;
+  user: {
+    username: string;
+  };
+  movie: {
+    title: string;
+    id: number;
+  };
+  reviewDate: string;
 }
 
 interface PostDeleteReviewData {
@@ -97,17 +113,19 @@ interface GetReviewsVars {
 }
 
 export const useReviews = (movieId?: number, username?: string) => {
-  const { data, loading, error } = useQuery<GetReviewsData, GetReviewsVars>(
-    GET_REVIEWS,
-    {
-      variables: { movieId, username },
-    },
-  );
+  const { data, loading, error, refetch } = useQuery<
+    GetReviewsData,
+    GetReviewsVars
+  >(GET_REVIEWS, {
+    variables: { movieId, username },
+    skip: !username && !movieId,
+  });
 
   return {
     data: data?.reviews,
     loading,
     error,
+    refetch,
   };
 };
 export const useAddReview = () => {

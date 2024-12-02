@@ -30,7 +30,7 @@ export default function SearchBar() {
     error: moviesError,
   } = useMovies({
     search: debouncedSearchTerm,
-    limit: 5,
+    limit: debouncedSearchTerm === "" ? 0 : 5,
   });
 
   // Fetch actors based on debounced search term
@@ -40,7 +40,7 @@ export default function SearchBar() {
     error: actorsError,
   } = useActors({
     search: debouncedSearchTerm,
-    limit: 5,
+    limit: debouncedSearchTerm === "" ? 0 : 5,
   });
 
   // For closing the search results when clicking outside

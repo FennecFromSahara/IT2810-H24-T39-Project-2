@@ -24,6 +24,12 @@ interface MovieCardProps extends React.HTMLAttributes<HTMLAnchorElement> {
    * Wether to render the title or username in the header
    */
   header: "title" | "username";
+
+  /**
+   * Refetch function to refetch the reviews
+   */
+  refetch: () => void;
+
   /**
    * Test id for the review card
    */
@@ -34,6 +40,7 @@ export default function ReviewCard({
   review,
   username,
   header,
+  refetch,
 }: MovieCardProps) {
   const { deleteReview } = useDeleteReview();
 
@@ -41,7 +48,7 @@ export default function ReviewCard({
     try {
       await deleteReview({ variables: { id: reviewId } });
       console.log("Review deleted successfully");
-      window.location.reload();
+      refetch();
     } catch (error) {
       console.error("Failed to delete review:", error);
     }
@@ -75,7 +82,9 @@ export default function ReviewCard({
             data-testid="movie-details-review-rating"
           >
             <Star className="w-4 h-4 mr-1 text-yellow-500 fill-current" />
-            {review.rating}/10
+            {
+              review.rating
+            }/10
           </span>
         </CardTitle>
       </CardHeader>

@@ -1,7 +1,7 @@
 // main.tsx
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter as Router } from "react-router-dom";
+import { HashRouter } from "react-router-dom";
 
 // Styles and Components
 import "./index.css";
@@ -33,7 +33,7 @@ createRoot(document.getElementById("root")!).render(
     <ApolloProvider client={client}>
       <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID!}>
         <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
-          <Router basename="/project2">
+          <HashRouter>
             <div className="flex flex-col min-h-screen">
               <Navbar />
               <main className="flex-grow">
@@ -41,7 +41,7 @@ createRoot(document.getElementById("root")!).render(
               </main>
               <Footer />
             </div>
-          </Router>
+          </HashRouter>
         </ThemeProvider>
       </GoogleOAuthProvider>
     </ApolloProvider>

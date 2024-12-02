@@ -48,6 +48,10 @@ export const reviewResolvers = {
             },
             reviewDate: new Date(),
           },
+          include: {
+            user: { select: { username: true } },
+            movie: { select: { title: true, id: true } },
+          },
         });
         console.log(review);
         return review;

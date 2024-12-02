@@ -23,16 +23,18 @@ interface GetStatisticsVars {
 }
 
 export const useUserStatistics = (username: string) => {
-  const { data, loading, error } = useQuery<
+  const { data, loading, error, refetch } = useQuery<
     GetStatisticsData,
     GetStatisticsVars
   >(GET_STATISTICS, {
     variables: { username },
+    skip: !username,
   });
 
   return {
     data: data?.userStatistics,
     loading,
     error,
+    refetch,
   };
 };

@@ -9,6 +9,7 @@ import { PostReviewData, useAddReview, useReviews } from "@/hooks/useReview";
 import {
   useAddToWatchlist,
   useRemoveFromWatchlist,
+  useWatchlist,
 } from "@/hooks/useWatchlist";
 import useIMDBStore from "@/lib/store/IMDBStore";
 import {
@@ -20,6 +21,7 @@ import {
   Plus,
   Send,
   Star,
+  Columns3,
 } from "lucide-react";
 import * as React from "react";
 import { useEffect, useState } from "react";
@@ -42,18 +44,34 @@ export default function MovieDetails() {
     data: reviewsData,
     loading: reviewsLoading,
     error: reviewsError,
+    refetch: refetchReviews,
   } = useReviews(movieId, undefined);
 
-  const { addMovie } = useAddToWatchlist();
+  const { movies: watchlistData, refetch: refetchWatchlist } = useWatchlist({
+    movieId: movieId,
+  });
+
   const { removeMovie } = useRemoveFromWatchlist();
+  const { addMovie } = useAddToWatchlist();
 
   const [inWatchlist, setInWatchlist] = useState(false);
 
   useEffect(() => {
+    console.log(movie);
     if (movie) {
       setInWatchlist(movie?.WatchlistEntry.length > 0);
     }
   }, [movie]);
+
+  useEffect(() => {
+    setInWatchlist(watchlistData?.length > 0);
+  }, [watchlistData]);
+
+  useEffect(() => {
+    if (username) {
+      refetchWatchlist();
+    }
+  }, [refetchWatchlist, username]);
 
   const [rating, setRating] = React.useState<number>();
   const [reviewText, setReviewText] = React.useState("");
@@ -84,10 +102,11 @@ export default function MovieDetails() {
 
     try {
       const res = await addReview({ variables: data });
+
       console.log("Review posted successfully:", res.data?.addReview);
       setRating(0);
       setReviewText("");
-      window.location.reload();
+      refetchReviews();
     } catch (error) {
       console.error("Failed to post review:", error);
     }
@@ -187,7 +206,7 @@ export default function MovieDetails() {
 
             {/* Duration */}
             <div
-              className="flex items-center"
+              className="flex items-center mb-4"
               data-testid="movie-details-duration"
             >
               <Clock className="w-5 h-5 mr-2" />
@@ -195,7 +214,21 @@ export default function MovieDetails() {
                 {movie.duration ? `${movie.duration} minutes` : "N/A"}
               </span>
             </div>
-
+            {/* Genres */}
+            {movie.movieGenres.length > 0 && (
+              <div
+                className="flex items-center"
+                data-testid="movie-details-genres"
+              >
+                <Columns3 className="w-5 h-5 mr-2" />
+                <span>
+                  {movie.movieGenres
+                    .map((genre) => genre.genre.name)
+                    .join(", ")}
+                </span>
+              </div>
+            )}
+            {/* Add to Watchlist Button */}
             {username ? (
               inWatchlist ? (
                 <Button
@@ -315,6 +348,7 @@ export default function MovieDetails() {
                     header="username"
                     review={review}
                     username={username}
+                    refetch={refetchReviews}
                   />
                 </li>
               ))}

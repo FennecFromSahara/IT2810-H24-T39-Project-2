@@ -45,6 +45,7 @@ interface UseMoviesOptions {
   genres?: string[];
   startYear?: number;
   endYear?: number;
+  skip?: boolean;
 }
 
 interface GetMoviesData {
@@ -68,6 +69,7 @@ export const useMovies = (options?: UseMoviesOptions) => {
         startYear: options?.startYear || 0,
         endYear: options?.endYear || 0,
       },
+      skip: !options?.search && !options?.limit,
     },
   );
 
