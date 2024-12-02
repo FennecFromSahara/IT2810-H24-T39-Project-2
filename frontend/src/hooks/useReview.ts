@@ -1,6 +1,7 @@
 import { gql, useMutation } from "@apollo/client";
 import useIMDBStore from "../lib/store/IMDBStore";
 import { useQuery } from "@apollo/client";
+import { Review } from "@/lib/types";
 
 const POST_REVIEW = gql`
   mutation AddReview($rating: Int!, $review: String!, $movieId: Int!) {
@@ -87,19 +88,7 @@ const GET_REVIEWS = gql`
 `;
 
 interface GetReviewsData {
-  reviews: {
-    id: number;
-    review: string;
-    rating: number;
-    user: {
-      username: string;
-    };
-    movie: {
-      title: string;
-      id: number;
-    };
-    reviewDate: string;
-  }[];
+  reviews: Review[];
 }
 
 interface GetReviewsVars {

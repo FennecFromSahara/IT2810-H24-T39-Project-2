@@ -4,6 +4,7 @@ import useIMDBStore from "@/lib/store/IMDBStore";
 import { Loader2 } from "lucide-react";
 import { useReviews } from "@/hooks/useReview";
 import { Link } from "react-router-dom";
+import ReviewCard from "@/components/cards/ReviewCard";
 
 export default function ProfilePage() {
   const { userInfo } = useIMDBStore();
@@ -81,44 +82,28 @@ export default function ProfilePage() {
           </CardContent>
         </Card>
 
-        <Card className="md:col-span-2">
-          <CardHeader>
-            <CardTitle>Your Reviews</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {reviewsLoading && <Loader2></Loader2>}
-            {reviewsError && <p>Error loading reviews</p>}
-            {reviewsData && (
-              <ul className="space-y-4">
-                {reviewsData.map((review, index) => (
-                  <li
-                    key={review.id}
-                    className={
-                      index !== reviewsData.length - 1
-                        ? "border-b pb-4"
-                        : "pb-4"
-                    }
-                  >
-                    <Link
-                      to={`/movies/${review.movie.id}`}
-                      className="font-semibold underline"
-                    >
-                      {review.movie.title}
-                    </Link>
-                    <div className="flex items-center space-x-2 text-sm text-muted-foreground">
-                      <span>Rating: {review.rating}/10</span>
-                      <span>•</span>
-                      <span>
-                        {new Date(review.reviewDate).toLocaleDateString()}
-                      </span>
-                    </div>
-                    <p className="mt-2">{review.review}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </CardContent>
-        </Card>
+        <div className="md:col-span-2">
+          <h2 className="text-2xl font-semibold mb-6">
+            Your reviews {reviewsData && `(${reviewsData.length})`}
+          </h2>
+          {reviewsLoading && <Loader2 />}
+          {reviewsError && (
+            <p className="text-red-500">Error loading reviews</p>
+          )}
+          {reviewsData && (
+            <ul className="space-y-6">
+              {reviewsData.map((review) => (
+                <li key={review.id}>
+                  <ReviewCard
+                    header="title"
+                    review={review}
+                    username={userInfo.username}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
     </div>
   );

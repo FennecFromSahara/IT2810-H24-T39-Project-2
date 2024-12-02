@@ -3,6 +3,9 @@ import { LogOut, Menu, User } from "lucide-react";
 import { Link } from "react-router-dom";
 import useIMDBStore from "@/lib/store/IMDBStore";
 import SearchBar from "@/components/search/SearchBar";
+import { ModeToggle } from "../mode-toggle";
+import { Separator } from "../ui/separator";
+import { Button } from "../ui/button";
 
 export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState(false);
@@ -45,21 +48,21 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="bg-gray-900 text-white relative">
+    <header className="bg-background border-b relative">
       <div className="container mx-auto px-4 py-6 flex items-center">
         <Link to="/" className="text-2xl font-bold mr-6">
           IMDB++
         </Link>
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex space-x-6 mr-6">
-          <Link to="discover" className="hover:text-gray-300">
+        <nav className="hidden lg:flex space-x-6 mr-6">
+          <Link to="discover" className="hover:text-muted-foreground">
             Discover
           </Link>
-          <Link to="discoverActors" className="hover:text-gray-300">
+          <Link to="discoverActors" className="hover:text-muted-foreground">
             Actors
           </Link>
 
-          <Link to="watchlist" className="hover:text-gray-300">
+          <Link to="watchlist" className="hover:text-muted-foreground">
             Watchlist
           </Link>
           <Link to="profile" className="hover:text-gray-300">
@@ -67,74 +70,71 @@ export default function Navbar() {
           </Link>
         </nav>
         {/* Search Bar */}
-        <div className="flex-grow max-w-md mx-auto hidden md:block">
+        <div className="flex-grow max-w-md mx-auto hidden lg:block">
           <SearchBar />
         </div>
 
         {/* Desktop Sign In */}
-        <div className="hidden md:flex items-center ml-6 space-x-4">
+        <div className="hidden lg:flex items-center mx-6 space-x-4">
           {username ? (
             <>
-              <span className="text-gray-300 flex gap-3 items-center">
+              <span className="hover:text-muted-foreground flex gap-3 items-center">
                 <User />
                 {username}
               </span>
-              <button
-                className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-full flex gap-3 items-center"
-                onClick={logOut}
-              >
+              <Button size="lg" className="rounded-full" onClick={logOut}>
                 <LogOut />
                 Sign Out
-              </button>
+              </Button>
             </>
           ) : (
             <>
-              <Link to="login?t=login" className="hover:text-gray-300">
-                Sign In
+              <Link to="login?t=login" className="hover:text-muted-foreground">
+                Sign in
               </Link>
-              <Link
-                to="login?t=signup"
-                className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-full"
-              >
-                Create Account
-              </Link>
+              <Button className="rounded-full" size="lg" asChild>
+                <Link to="login?t=signup">Create Account</Link>
+              </Button>
             </>
           )}
         </div>
+
         {/* Mobile Menu Icon */}
-        <div className="md:hidden ml-auto">
+        <div className="lg:hidden ml-auto pr-4">
           <Menu
             className={`${
               openDropdown ? "rotate-90" : "rotate-0"
-            } transform transition-transform duration-200 text-white hover:cursor-pointer`}
+            } transform transition-transform duration-200 hover:cursor-pointer`}
             width={30}
             height={30}
             onClick={() => setOpenDropdown(!openDropdown)}
           />
         </div>
+        <ModeToggle />
       </div>
       {/* Mobile Dropdown Menu */}
+      {/* TODO: Use sheet here? */}
       <div
         className={`${
           openDropdown ? "block" : "hidden"
-        } md:hidden bg-gray-800 text-white relative`}
+        } lg:hidden bg-background relative border-t`}
       >
         <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
           <SearchBar />
           {/* Mobile Navigation */}
-          <Link to="discover" className="hover:text-gray-300">
+          <Link to="discover" className="hover:text-muted-foreground">
             Discover
           </Link>
-          <Link to="discoverActors" className="hover:text-gray-300">
+          <Link to="discoverActors" className="hover:text-muted-foreground">
             Actors
           </Link>
-          <Link to="watchlist" className="hover:text-gray-300">
+          <Link to="watchlist" className="hover:text-muted-foreground">
             Watchlist
           </Link>
           <Link to="profile" className="hover:text-gray-300">
             Profile
           </Link>
-          <hr className="border-gray-600" />
+          <Separator />
           {username ? (
             <>
               <p className="flex gap-3 items-center">
@@ -151,10 +151,10 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Link to="login?t=login" className="hover:text-gray-300">
+              <Link to="login?t=login" className="hover:text-muted-foreground">
                 Sign In
               </Link>
-              <Link to="login?t=signup" className="hover:text-gray-300">
+              <Link to="login?t=signup" className="hover:text-muted-foreground">
                 Create Account
               </Link>
             </>

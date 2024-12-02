@@ -11,9 +11,7 @@ export default function NewestMovies() {
 
   return (
     <Hero data-testid="newest-movies">
-      <h1 className="text-2xl md:text-4xl font-bold text-black my-4">
-        New Movies
-      </h1>
+      <h1 className="text-2xl md:text-4xl font-bold my-4">New Movies</h1>
 
       {loading && <p data-testid="newest-movies-loading">Loading...</p>}
       {error && (

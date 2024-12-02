@@ -85,7 +85,7 @@ export default function ActorSearchOptions() {
           value={debouncedYearRange}
           className="mt-4"
         />
-        <div className="flex justify-between text-gray-700 mt-2">
+        <div className="flex justify-between text-muted-foreground mt-2">
           <span>{debouncedYearRange[0]}</span>
           <span>{debouncedYearRange[1]}</span>
         </div>
