@@ -23,7 +23,7 @@ export default function WatchlistPage() {
     if (userInfo.token) {
       refetch();
     }
-  }, [userInfo.token, refetch]);
+  }, [refetch, userInfo.token]);
 
   if (!userInfo.token) {
     return (

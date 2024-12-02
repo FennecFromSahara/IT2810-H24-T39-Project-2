@@ -146,7 +146,7 @@ export const typeDefs = gql`
     countries: [Country!]!
 
     # Watchlist movies
-    getWatchlistMovies(limit: Int, page: Int): MovieResponse!
+    getWatchlistMovies(limit: Int, page: Int, movieId: Int): MovieResponse!
 
     # User statistics
     userStatistics(username: String!): UserStatistics

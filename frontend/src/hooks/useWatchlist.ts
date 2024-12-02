@@ -3,8 +3,8 @@ import { Movie } from "@/lib/types";
 import useIMDBStore from "@/lib/store/IMDBStore";
 
 const GET_WATCHLIST = gql`
-  query getWatchlistMovies($page: Int, $limit: Int) {
-    getWatchlistMovies(page: $page, limit: $limit) {
+  query getWatchlistMovies($page: Int, $limit: Int, $movieId: Int) {
+    getWatchlistMovies(page: $page, limit: $limit, movieId: $movieId) {
       movies {
         id
         title
@@ -22,6 +22,7 @@ const GET_WATCHLIST = gql`
 interface UseMoviesOptions {
   page?: number;
   limit?: number;
+  movieId?: number;
 }
 
 interface GetMoviesData {
@@ -33,6 +34,8 @@ interface GetMoviesData {
 
 export const useWatchlist = (options?: UseMoviesOptions) => {
   const { userInfo } = useIMDBStore();
+
+  console.log(!userInfo.username || userInfo.username === "");
   const { data, loading, error, refetch } = useQuery<
     GetMoviesData,
     UseMoviesOptions
@@ -40,12 +43,14 @@ export const useWatchlist = (options?: UseMoviesOptions) => {
     variables: {
       page: options?.page || 1,
       limit: options?.limit || 10,
+      movieId: options?.movieId,
     },
     context: {
       headers: {
         Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "",
       },
     },
+    skip: !userInfo.username || userInfo.username === "",
   });
 
   return {
@@ -64,7 +69,7 @@ const ADD_MOVIE_TO_WATCHLIST = gql`
     }
   }
 `;
-export const useAddToWatchlist = (refetchWatchlist: () => void) => {
+export const useAddToWatchlist = () => {
   const { userInfo } = useIMDBStore();
 
   const [addMovieToWatchlist, { loading, error }] = useMutation(
@@ -74,9 +79,6 @@ export const useAddToWatchlist = (refetchWatchlist: () => void) => {
         headers: {
           Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "",
         },
-      },
-      onCompleted: () => {
-        refetchWatchlist();
       },
     },
   );
@@ -106,7 +108,7 @@ const REMOVE_MOVIE_FROM_WATCHLIST = gql`
 `;
 
 // Hook for removing a movie from the watchlist
-export const useRemoveFromWatchlist = (refetchWatchlist: () => void) => {
+export const useRemoveFromWatchlist = () => {
   const { userInfo } = useIMDBStore();
 
   const [removeMovieFromWatchlist, { loading, error }] = useMutation(
@@ -116,9 +118,6 @@ export const useRemoveFromWatchlist = (refetchWatchlist: () => void) => {
         headers: {
           Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "",
         },
-      },
-      onCompleted: () => {
-        refetchWatchlist();
       },
     },
   );

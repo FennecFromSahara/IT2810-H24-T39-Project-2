@@ -1,40 +1,31 @@
-import { useParams } from "react-router-dom";
+import ReviewCard from "@/components/cards/ReviewCard";
 import Hero from "@/components/layout/Hero";
-import {
-  Star,
-  Calendar,
-  Clock,
-  Send,
-  Plus,
-  Minus,
-  LogsIcon,
-  Trash2,
-  Loader2,
-} from "lucide-react";
-import {
-  CardContent,
-  CardHeader,
-  Card,
-  CardTitle,
-  CardFooter,
-} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { useMovie } from "@/hooks/useMovie";
-import * as React from "react";
-import useIMDBStore from "@/lib/store/IMDBStore";
-import {
-  useAddReview,
-  useDeleteReview,
-  useReviews,
-  PostReviewData,
-} from "@/hooks/useReview";
-import { Link } from "react-router-dom";
+import { PostReviewData, useAddReview, useReviews } from "@/hooks/useReview";
 import {
   useAddToWatchlist,
   useRemoveFromWatchlist,
   useWatchlist,
 } from "@/hooks/useWatchlist";
-import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
+import useIMDBStore from "@/lib/store/IMDBStore";
+import {
+  Calendar,
+  Clock,
+  Loader2,
+  LogsIcon,
+  Minus,
+  Plus,
+  Send,
+  Star,
+  Columns3,
+} from "lucide-react";
+import * as React from "react";
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 
 export default function MovieDetails() {
   const { id } = useParams<{ id: string }>();
@@ -53,27 +44,34 @@ export default function MovieDetails() {
     data: reviewsData,
     loading: reviewsLoading,
     error: reviewsError,
+    refetch: refetchReviews,
   } = useReviews(movieId, undefined);
 
-  const { refetch } = useWatchlist();
-  const { removeMovie } = useRemoveFromWatchlist(refetch);
-  const { addMovie } = useAddToWatchlist(refetch);
+  const { movies: watchlistData, refetch: refetchWatchlist } = useWatchlist({
+    movieId: movieId,
+  });
+
+  const { removeMovie } = useRemoveFromWatchlist();
+  const { addMovie } = useAddToWatchlist();
 
   const [inWatchlist, setInWatchlist] = useState(false);
 
   useEffect(() => {
+    console.log(movie);
     if (movie) {
       setInWatchlist(movie?.WatchlistEntry.length > 0);
     }
   }, [movie]);
 
   useEffect(() => {
-    if (reviewsData) {
-      setReviews(reviewsData);
-    }
-  }, [reviewsData]);
+    setInWatchlist(watchlistData?.length > 0);
+  }, [watchlistData]);
 
-  const [reviews, setReviews] = useState(reviewsData || []);
+  useEffect(() => {
+    if (username) {
+      refetchWatchlist();
+    }
+  }, [refetchWatchlist, username]);
 
   const [rating, setRating] = React.useState<number>();
   const [reviewText, setReviewText] = React.useState("");
@@ -93,7 +91,6 @@ export default function MovieDetails() {
   };
 
   const { addReview } = useAddReview();
-  const { deleteReview } = useDeleteReview();
 
   const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -109,22 +106,9 @@ export default function MovieDetails() {
       console.log("Review posted successfully:", res.data?.addReview);
       setRating(0);
       setReviewText("");
-      const newReview = res.data?.addReview;
-      if (newReview) {
-        setReviews((prev) => [...prev, newReview]);
-      }
+      refetchReviews();
     } catch (error) {
       console.error("Failed to post review:", error);
-    }
-  };
-
-  const handleDeleteReview = async (reviewId: number) => {
-    try {
-      await deleteReview({ variables: { id: reviewId } });
-      console.log("Review deleted successfully");
-      setReviews((prev) => prev.filter((review) => review.id !== reviewId));
-    } catch (error) {
-      console.error("Failed to delete review:", error);
     }
   };
 
@@ -165,11 +149,11 @@ export default function MovieDetails() {
       {/* Hero Section with Movie Title */}
       <Hero
         backgroundImage={movie.posterUrl}
-        className="h-[50vh] flex items-end bg-gray-100 md:pb-24"
+        className="h-[50vh] flex items-end md:pb-24"
       >
         <div className="container mx-auto px-4">
           <h1
-            className="text-4xl md:text-6xl font-bold text-black mb-4"
+            className="text-4xl md:text-6xl font-bold mb-4"
             data-testid="movie-details-title"
           >
             {movie.title}
@@ -196,7 +180,7 @@ export default function MovieDetails() {
               Description
             </h2>
             {/* Plot */}
-            <p className="text-gray-700 mb-6" data-testid="movie-details-plot">
+            <p className=" mb-6" data-testid="movie-details-plot">
               {movie.plot}
             </p>
 
@@ -205,10 +189,8 @@ export default function MovieDetails() {
               className="flex items-center mb-4"
               data-testid="movie-details-rating"
             >
-              <Star className="w-5 h-5 text-yellow-500 mr-2" />{" "}
-              <span className="text-gray-800">
-                Critic rating: {movie.imdbRating}/10
-              </span>
+              <Star className="w-5 h-5 text-yellow-500 fill-current mr-2" />{" "}
+              <span>Critic rating: {movie.imdbRating}/10</span>
             </div>
 
             {/* Release Date */}
@@ -216,23 +198,37 @@ export default function MovieDetails() {
               className="flex items-center mb-4"
               data-testid="movie-details-release-date"
             >
-              <Calendar className="w-5 h-5 text-gray-500 mr-2" />
-              <span className="text-gray-800">
+              <Calendar className="w-5 h-5 mr-2" />
+              <span>
                 Release Date: {new Date(movie.releaseYear).toLocaleDateString()}
               </span>
             </div>
 
             {/* Duration */}
             <div
-              className="flex items-center"
+              className="flex items-center mb-4"
               data-testid="movie-details-duration"
             >
-              <Clock className="w-5 h-5 text-gray-500 mr-2" />
-              <span className="text-gray-800">
-                {movie.duration ? `${movie.duration} mins` : "N/A"}
+              <Clock className="w-5 h-5 mr-2" />
+              <span>
+                {movie.duration ? `${movie.duration} minutes` : "N/A"}
               </span>
             </div>
-
+            {/* Genres */}
+            {movie.movieGenres.length > 0 && (
+              <div
+                className="flex items-center"
+                data-testid="movie-details-genres"
+              >
+                <Columns3 className="w-5 h-5 mr-2" />
+                <span>
+                  {movie.movieGenres
+                    .map((genre) => genre.genre.name)
+                    .join(", ")}
+                </span>
+              </div>
+            )}
+            {/* Add to Watchlist Button */}
             {username ? (
               inWatchlist ? (
                 <Button
@@ -251,8 +247,8 @@ export default function MovieDetails() {
               )
             ) : (
               <div className="flex items-center my-4">
-                <LogsIcon className="w-5 h-5 text-gray-500 mr-2" />
-                <span className="text-gray-800">
+                <LogsIcon className="w-5 h-5 mr-2" />
+                <span>
                   <Link className="text-blue-600" to="/login?t=login">
                     Sign in
                   </Link>{" "}
@@ -286,7 +282,7 @@ export default function MovieDetails() {
               >
                 {/* Rating Input */}
                 <label htmlFor="rating">Rating</label>
-                <input
+                <Input
                   name="rating"
                   type="number"
                   placeholder="Rating (1-10)"
@@ -301,7 +297,7 @@ export default function MovieDetails() {
 
                 {/* Comment Textarea */}
                 <label htmlFor="comment">Comment</label>
-                <textarea
+                <Textarea
                   name="comment"
                   className="border rounded-lg p-4"
                   placeholder="Write your review here..."
@@ -311,14 +307,16 @@ export default function MovieDetails() {
                 />
 
                 {/* Submit Review Button */}
-                <button
+                <Button
                   type="submit"
-                  className="border rounded-lg w-fit flex p-4 items-center hover:bg-gray-50"
+                  className="rounded-lg w-fit"
+                  size="lg"
+                  variant="outline"
                   data-testid="movie-details-submit-review"
                 >
-                  <Send className="w-4 h-4 mr-2" />
+                  <Send />
                   Submit Review
-                </button>
+                </Button>
               </form>
             </CardContent>
           </Card>
@@ -337,60 +335,25 @@ export default function MovieDetails() {
         )}
 
         {/* List of Reviews */}
-        <div className="space-y-6" data-testid="movie-details-reviews-list">
+        <div data-testid="movie-details-reviews-list">
           {reviewsLoading && <Loader2 />}
           {reviewsError && (
             <p className="text-red-500">Error loading reviews.</p>
           )}
-          {reviews &&
-            reviews.map((review) => (
-              <Card
-                key={review.id}
-                data-testid="movie-details-review-card"
-                className="relative"
-              >
-                <CardHeader>
-                  <CardTitle className="flex justify-between items-center">
-                    {/* Reviewer's Username */}
-                    <span data-testid="movie-details-review-username">
-                      {review.user.username}
-                    </span>
-
-                    {/* Review Rating */}
-                    <span
-                      className="text-yellow-500 flex items-center"
-                      data-testid="movie-details-review-rating"
-                    >
-                      <Star className="w-4 h-4 mr-1" />
-                      {review.rating}/10
-                    </span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {/* Review Text */}
-                  <p data-testid="movie-details-review-text">{review.review}</p>
-                  {/* Review Date */}
-                </CardContent>
-                <CardFooter>
-                  <p
-                    className="text-sm text-muted-foreground mt-2"
-                    data-testid="movie-details-review-date"
-                  >
-                    {new Date(review.reviewDate).toLocaleDateString()}
-                  </p>
-                  {review.user.username === username && (
-                    <Button
-                      onClick={() => handleDeleteReview(review.id)}
-                      size="icon"
-                      className="h-8 w-8 ml-3"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                      <span className="sr-only">Delete review</span>
-                    </Button>
-                  )}
-                </CardFooter>
-              </Card>
-            ))}
+          {reviewsData && (
+            <ul className="space-y-6">
+              {reviewsData.map((review) => (
+                <li key={review.id}>
+                  <ReviewCard
+                    header="username"
+                    review={review}
+                    username={username}
+                    refetch={refetchReviews}
+                  />
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </div>

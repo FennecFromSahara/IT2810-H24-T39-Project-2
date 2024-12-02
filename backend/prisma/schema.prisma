@@ -91,4 +91,5 @@ model WatchlistEntry {
   userId  Int
   Movie   Movie @relation(fields: [movieId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "WatchlistEntry_movieid_fkey")
   User    User  @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "WatchlistEntry_userid_fkey")
+  @@unique([movieId, userId])
 }

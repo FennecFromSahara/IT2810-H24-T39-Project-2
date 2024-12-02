@@ -28,6 +28,7 @@ export const useUserStatistics = (username: string) => {
     GetStatisticsVars
   >(GET_STATISTICS, {
     variables: { username },
+    skip: !username,
   });
 
   return {

@@ -69,7 +69,7 @@ export default function DiscoverPagination({
             <PaginationPrevious
               className={`${
                 currentPage === 1
-                  ? "cursor-default text-gray-400 hover:bg-background hover:text-none"
+                  ? "cursor-default text-muted-foreground hover:bg-background hover:text-none"
                   : "cursor-pointer"
               }`}
               onClick={!(currentPage === 1) ? handlePrevPage : undefined}
@@ -106,7 +106,7 @@ export default function DiscoverPagination({
             <PaginationNext
               className={`${
                 isNextDisabled
-                  ? "cursor-default text-gray-400 hover:bg-background hover:text-none"
+                  ? "cursor-default text-muted-foreground hover:bg-background hover:text-none"
                   : "cursor-pointer"
               }`}
               onClick={!isNextDisabled ? handleNextPage : undefined}

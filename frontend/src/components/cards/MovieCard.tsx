@@ -11,7 +11,7 @@ interface MovieCardProps extends React.HTMLAttributes<HTMLAnchorElement> {
 export default function MovieCard({ movie, ...rest }: MovieCardProps) {
   return (
     <Link to={`/movies/${movie.id}`} className="block" {...rest}>
-      <Card className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 h-full flex flex-col">
+      <Card className="overflow-hidden shadow-foreground/10 hover:shadow-foreground/10 dark:shadow-foreground/5 dark:hover:shadow-foreground/5 hover:shadow-lg transition-shadow duration-300">
         {/* Poster Image */}
         <img
           src={movie.posterUrl}
@@ -28,12 +28,14 @@ export default function MovieCard({ movie, ...rest }: MovieCardProps) {
           {/* Rating */}
           <div className="flex items-center text-yellow-500 mb-2">
             <Star className="fill-current w-5 h-5" />
-            <span className="ml-1 text-gray-700 ">{movie.imdbRating}/10</span>
+            <span className="ml-1 text-muted-foreground ">
+              {movie.imdbRating}/10
+            </span>
           </div>
 
           {/* Release Date */}
           {movie.releaseYear ? (
-            <div className="flex items-center text-gray-700">
+            <div className="flex items-center text-muted-foreground">
               <Calendar className="w-4 h-4 mr-1" />
               <span>
                 {new Date(movie.releaseYear)
@@ -46,7 +48,7 @@ export default function MovieCard({ movie, ...rest }: MovieCardProps) {
               </span>
             </div>
           ) : (
-            <div className="flex items-center text-gray-700">
+            <div className="flex items-center text-muted-foreground">
               <Calendar className="w-4 h-4 mr-1" />
               <span>Unknown Release Date</span>
             </div>
@@ -54,12 +56,12 @@ export default function MovieCard({ movie, ...rest }: MovieCardProps) {
 
           {/* Duration */}
           {movie.duration ? (
-            <div className="flex items-center text-gray-700 mt-1">
+            <div className="flex items-center mt-1 text-muted-foreground">
               <Clock className="w-4 h-4 mr-1" />
               <span> {movie.duration} minutes</span>
             </div>
           ) : (
-            <div className="flex items-center text-gray-700 mt-1">
+            <div className="flex items-center mt-1 text-muted-foreground">
               <Clock className="w-4 h-4 mr-1" />
               <span>Unknown Duration</span>
             </div>

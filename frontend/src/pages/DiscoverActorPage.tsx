@@ -42,7 +42,7 @@ export default function DiscoverActorsPage() {
       <div className="flex m-4 gap-2 justify-center">
         <Sheet>
           <SheetTrigger asChild>
-            <Button className="">
+            <Button variant="outline">
               <SlidersHorizontal /> Filters
             </Button>
           </SheetTrigger>

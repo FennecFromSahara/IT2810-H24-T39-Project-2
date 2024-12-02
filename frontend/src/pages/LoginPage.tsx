@@ -251,15 +251,15 @@ export default function LoginPage() {
             {/* Adjusted CardFooter */}
             <CardFooter className="flex flex-col items-center space-y-4 w-full">
               {/* Submit Button */}
-              <Button type="submit" className="w-full bg-gray-900">
+              <Button type="submit" className="w-full">
                 {isLogin ? "Sign in" : "Create account"}
               </Button>
 
               {/* Divider */}
               <div className="flex items-center w-full">
-                <hr className="flex-grow border-gray-300" />
-                <span className="px-2 text-gray-500">OR</span>
-                <hr className="flex-grow border-gray-300" />
+                <hr className="flex-grow bg-border" />
+                <span className="px-2 text-muted-foreground">OR</span>
+                <hr className="flex-grow bg-border" />
               </div>
 
               {/* Google Login Button */}
