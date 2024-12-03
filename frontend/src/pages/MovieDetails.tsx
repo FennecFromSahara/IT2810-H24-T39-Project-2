@@ -27,6 +27,9 @@ import * as React from "react";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
+/**
+ * Page for displaying movie details and reviews
+ */
 export default function MovieDetails() {
   const { id } = useParams<{ id: string }>();
   const movieId = parseInt(id || "", 10);

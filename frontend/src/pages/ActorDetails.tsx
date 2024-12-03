@@ -3,6 +3,9 @@ import Hero from "@/components/layout/Hero";
 import { Calendar, Star } from "lucide-react";
 import { useActor } from "@/hooks/useActor";
 
+/**
+ * Actor details page with actor biography, birth date, movies, and average rating.
+ */
 export default function ActorDetails() {
   const { id } = useParams<{ id: string }>();
   const numericId = parseInt(id || "", 10);

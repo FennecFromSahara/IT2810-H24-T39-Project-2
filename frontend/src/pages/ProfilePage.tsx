@@ -7,6 +7,9 @@ import { Link } from "react-router-dom";
 import ReviewCard from "@/components/cards/ReviewCard";
 import { useEffect } from "react";
 
+/**
+ * Profile page with user statistics and reviews
+ */
 export default function ProfilePage() {
   const { userInfo } = useIMDBStore();
 
