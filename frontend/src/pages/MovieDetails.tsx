@@ -34,11 +34,7 @@ export default function MovieDetails() {
     userInfo: { username },
   } = useIMDBStore();
 
-  const {
-    movie,
-    loading: movieLoading,
-    error: movieError,
-  } = useMovie({ id: movieId });
+  const { movie, loading: movieLoading, error: movieError } = useMovie(movieId);
 
   const {
     data: reviewsData,

@@ -51,40 +51,6 @@ interface PostDeleteReviewData {
   id: number;
 }
 
-export const useReview = () => {
-  const { userInfo } = useIMDBStore();
-
-  const [addReview, { data, loading, error }] = useMutation<
-    { addReview: ReviewResponseData },
-    PostReviewData
-  >(POST_REVIEW, {
-    context: {
-      headers: {
-        Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "",
-      },
-    },
-  });
-
-  const [deleteReviewMutation] = useMutation<
-    { deleteReview: boolean },
-    PostDeleteReviewData
-  >(DELETE_REVIEW, {
-    context: {
-      headers: {
-        Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "",
-      },
-    },
-  });
-
-  return {
-    addReview,
-    review: data?.addReview || null,
-    loading,
-    error,
-    deleteReview: deleteReviewMutation,
-  };
-};
-
 const GET_REVIEWS = gql`
   query GetReviews($movieId: Int, $username: String) {
     reviews(movieId: $movieId, username: $username) {
@@ -112,6 +78,12 @@ interface GetReviewsVars {
   username?: string;
 }
 
+/**
+ * Hook to fetch reviews.
+ * @param movieId The id of the movie to fetch reviews for.
+ * @param username The username of the user to fetch reviews for.
+ * @returns The reviews data, loading state, any error encountered and a refetch function.
+ */
 export const useReviews = (movieId?: number, username?: string) => {
   const { data, loading, error, refetch } = useQuery<
     GetReviewsData,
@@ -128,6 +100,11 @@ export const useReviews = (movieId?: number, username?: string) => {
     refetch,
   };
 };
+
+/**
+ * Hook to add a review.
+ * @returns The addReview mutation function, the review data, loading state and any error encountered.
+ */
 export const useAddReview = () => {
   const { userInfo } = useIMDBStore();
 
@@ -150,6 +127,10 @@ export const useAddReview = () => {
   };
 };
 
+/**
+ * Hook to delete a review.
+ * @returns The deleteReview mutation function, the data, loading state and any error encountered.
+ */
 export const useDeleteReview = () => {
   const { userInfo } = useIMDBStore();
 

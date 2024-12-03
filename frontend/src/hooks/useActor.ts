@@ -38,6 +38,11 @@ interface GetActorVars {
   id: number;
 }
 
+/**
+ * Hook to fetch an actor.
+ * @param id The id of the actor to be fetched.
+ * @returns The actor data, loading state, and any error encountered.
+ */
 export const useActor = (id: number) => {
   const { data, loading, error } = useQuery<GetActorData, GetActorVars>(
     GET_ACTOR,

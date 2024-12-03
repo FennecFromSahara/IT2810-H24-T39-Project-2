@@ -32,6 +32,11 @@ interface GetMoviesData {
   };
 }
 
+/**
+ * Hook to fetch the watchlist movies.
+ * @param options The options to filter the movies.
+ * @returns The list of movies, total count of movies, loading state, any error encountered and a refetch function.
+ */
 export const useWatchlist = (options?: UseMoviesOptions) => {
   const { userInfo } = useIMDBStore();
 
@@ -69,6 +74,11 @@ const ADD_MOVIE_TO_WATCHLIST = gql`
     }
   }
 `;
+
+/**
+ * Hook to add a movie to the watchlist.
+ * @returns The function to add a movie to the watchlist, loading state, and any error encountered.
+ */
 export const useAddToWatchlist = () => {
   const { userInfo } = useIMDBStore();
 
@@ -107,7 +117,10 @@ const REMOVE_MOVIE_FROM_WATCHLIST = gql`
   }
 `;
 
-// Hook for removing a movie from the watchlist
+/**
+ * Hook to remove a movie from the watchlist.
+ * @returns The function to remove a movie from the watchlist, loading state, and any error encountered.
+ */
 export const useRemoveFromWatchlist = () => {
   const { userInfo } = useIMDBStore();
 
