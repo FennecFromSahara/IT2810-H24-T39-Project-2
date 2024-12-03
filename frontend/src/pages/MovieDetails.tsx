@@ -336,9 +336,13 @@ export default function MovieDetails() {
 
         {/* List of Reviews */}
         <div data-testid="movie-details-reviews-list">
-          {reviewsLoading && <Loader2 />}
+          {reviewsLoading && (
+            <Loader2 data-testid="reviews-loading-indicator" />
+          )}
           {reviewsError && (
-            <p className="text-red-500">Error loading reviews.</p>
+            <p className="text-red-500" data-testid="reviews-error">
+              Error loading reviews.
+            </p>
           )}
           {reviewsData && (
             <ul className="space-y-6">

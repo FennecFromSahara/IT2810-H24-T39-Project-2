@@ -48,7 +48,10 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="bg-background border-b relative">
+    <header
+      className="bg-background border-b relative"
+      data-testid="navbar"
+    >
       <div className="container mx-auto px-4 py-6 flex items-center">
         <Link to="/" className="text-2xl font-bold mr-6">
           IMDB++

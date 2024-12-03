@@ -18,27 +18,32 @@ export default function TopRatedMovies(props: TopRatedMoviesProps) {
     genres: props.genre ? [props.genre] : undefined,
   });
 
+  // Generate a genre-specific data-testid
+  const dataTestId = props.genre
+    ? `top-rated-${props.genre.toLowerCase()}-movies`
+    : "top-rated-movies";
+
   return (
-    <Hero data-testid="top-rated-movies">
+    <Hero data-testid={dataTestId}>
       <h1 className="text-2xl md:text-4xl font-bold my-4">
         Top Rated{props.genre ? ` ${props.genre}` : ""} Movies
       </h1>
 
-      {loading && <p data-testid="top-rated-movies-loading">Loading...</p>}
+      {loading && <p data-testid={`${dataTestId}-loading`}>Loading...</p>}
       {error && (
-        <p data-testid="top-rated-movies-error">
+        <p data-testid={`${dataTestId}-error`}>
           Error loading movies: {error.message}
         </p>
       )}
       <div
         className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 py-4"
-        data-testid="top-rated-movies-list"
+        data-testid={`${dataTestId}-list`}
       >
         {movies.map((movie) => (
           <MovieCard
             key={movie.id}
             movie={movie}
-            data-testid="top-rated-movie-card"
+            data-testid={`${dataTestId}-movie-card`}
           />
         ))}
       </div>

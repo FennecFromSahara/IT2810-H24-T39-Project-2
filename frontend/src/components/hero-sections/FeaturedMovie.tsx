@@ -17,7 +17,7 @@ export default function FeaturedMovie() {
     <>
       {loading && <p data-testid="featured-movie-loading">Loading...</p>}
       {error && (
-        <p data-testid="featured-movie-error">
+        <p>
           Error loading movie: {error.message}
         </p>
       )}

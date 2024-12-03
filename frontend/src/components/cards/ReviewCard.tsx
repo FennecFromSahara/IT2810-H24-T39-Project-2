@@ -11,28 +11,11 @@ import { Link } from "react-router-dom";
 import { Button } from "../ui/button";
 import { Review } from "@/lib/types";
 
-interface MovieCardProps extends React.HTMLAttributes<HTMLAnchorElement> {
-  /**
-   * Review object containing review details
-   */
+interface ReviewCardProps extends React.HTMLAttributes<HTMLAnchorElement> {
   review: Review;
-  /**
-   * Username of the currently logged in user
-   */
   username: string;
-  /**
-   * Wether to render the title or username in the header
-   */
   header: "title" | "username";
-
-  /**
-   * Refetch function to refetch the reviews
-   */
   refetch: () => void;
-
-  /**
-   * Test id for the review card
-   */
   "data-testid"?: string;
 }
 
@@ -41,7 +24,7 @@ export default function ReviewCard({
   username,
   header,
   refetch,
-}: MovieCardProps) {
+}: ReviewCardProps) {
   const { deleteReview } = useDeleteReview();
 
   const handleDeleteReview = async (reviewId: number) => {
@@ -82,9 +65,7 @@ export default function ReviewCard({
             data-testid="movie-details-review-rating"
           >
             <Star className="w-4 h-4 mr-1 text-yellow-500 fill-current" />
-            {
-              review.rating
-            }/10
+            {review.rating}/10
           </span>
         </CardTitle>
       </CardHeader>
@@ -105,6 +86,7 @@ export default function ReviewCard({
             size="icon"
             variant="destructive"
             className="h-8 w-8"
+            data-testid="movie-details-delete-review-button"
           >
             <Trash2 className="h-4 w-4" />
             <span className="sr-only">Delete review</span>
