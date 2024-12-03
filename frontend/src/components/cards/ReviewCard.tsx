@@ -103,6 +103,7 @@ export default function ReviewCard({
           <Button
             onClick={() => handleDeleteReview(review.id)}
             size="icon"
+            variant="destructive"
             className="h-8 w-8"
           >
             <Trash2 className="h-4 w-4" />

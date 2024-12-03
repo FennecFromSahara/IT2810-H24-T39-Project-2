@@ -25,7 +25,7 @@ export default function Hero({
           : undefined
       }
       className={cn(
-        "px-16 pb-4",
+        "px-6 pb-4",
         backgroundImage && "hero-gradient", // Add gradient class if backgroundImage is set
         className,
       )}

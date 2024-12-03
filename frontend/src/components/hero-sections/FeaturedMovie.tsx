@@ -28,7 +28,7 @@ export default function FeaturedMovie() {
         <Hero
           data-testid="featured-movie"
           backgroundImage={movie.posterUrl}
-          className="h-[70vh] w-full flex items-end md:pb-24 bg-no-repeat bg-cover bg-center"
+          className="h-[70vh] flex items-end md:pb-24"
         >
           <div className="container">
             <h1
