@@ -4,9 +4,15 @@ import { useMovies } from "@/hooks/useMovies";
 import useResponsiveLimit from "@/hooks/useResponsiveLimit";
 
 interface TopRatedMoviesProps {
+  /**
+   * The genre to filter the movies by.
+   */
   genre?: string;
 }
 
+/**
+ * Component to display the top rated movies.
+ */
 export default function TopRatedMovies(props: TopRatedMoviesProps) {
   // Get the number of movies to display based on the window width
   const limit = useResponsiveLimit();

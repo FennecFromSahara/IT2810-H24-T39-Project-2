@@ -16,6 +16,9 @@ import {
 import { Button } from "../ui/button";
 import { Separator } from "../ui/separator";
 
+/**
+ * Component for filtering and sorting actors
+ */
 export default function ActorSearchOptions() {
   const {
     actorSearchParameters: { countryId, sortby, startYear, endYear },

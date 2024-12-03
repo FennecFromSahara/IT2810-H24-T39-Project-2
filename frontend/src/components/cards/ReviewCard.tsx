@@ -36,6 +36,9 @@ interface MovieCardProps extends React.HTMLAttributes<HTMLAnchorElement> {
   "data-testid"?: string;
 }
 
+/**
+ * Review card component to display review details
+ */
 export default function ReviewCard({
   review,
   username,
