@@ -10,6 +10,7 @@ import { Star, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "../ui/button";
 import { Review } from "@/lib/types";
+import { useState } from "react";
 
 interface MovieCardProps extends React.HTMLAttributes<HTMLAnchorElement> {
   /**
@@ -29,6 +30,10 @@ interface MovieCardProps extends React.HTMLAttributes<HTMLAnchorElement> {
    * Refetch function to refetch the reviews
    */
   refetch: () => void;
+  /**
+   * Function to reset the page after deleting a review
+   */
+  resetPage: () => void;
 
   /**
    * Test id for the review card
@@ -41,16 +46,19 @@ export default function ReviewCard({
   username,
   header,
   refetch,
+  resetPage,
 }: MovieCardProps) {
   const { deleteReview } = useDeleteReview();
+
+  const [error, setError] = useState<string | null>(null);
 
   const handleDeleteReview = async (reviewId: number) => {
     try {
       await deleteReview({ variables: { id: reviewId } });
-      console.log("Review deleted successfully");
+      resetPage();
       refetch();
-    } catch (error) {
-      console.error("Failed to delete review:", error);
+    } catch {
+      setError("Failed to delete review");
     }
   };
 
@@ -61,6 +69,7 @@ export default function ReviewCard({
       className="relative"
     >
       <CardHeader>
+        {error && <p className="text-red-500 text-sm">{error}</p>}
         <CardTitle className="flex justify-between items-center">
           {header === "username" ? (
             // Render Reviewer's Username

@@ -35,7 +35,6 @@ interface GetMoviesData {
 export const useWatchlist = (options?: UseMoviesOptions) => {
   const { userInfo } = useIMDBStore();
 
-  console.log(!userInfo.username || userInfo.username === "");
   const { data, loading, error, refetch } = useQuery<
     GetMoviesData,
     UseMoviesOptions
@@ -69,12 +68,13 @@ const ADD_MOVIE_TO_WATCHLIST = gql`
     }
   }
 `;
-export const useAddToWatchlist = () => {
+export const useAddToWatchlist = (movieId: number) => {
   const { userInfo } = useIMDBStore();
 
   const [addMovieToWatchlist, { loading, error }] = useMutation(
     ADD_MOVIE_TO_WATCHLIST,
     {
+      variables: { movieId },
       context: {
         headers: {
           Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "",
@@ -83,16 +83,8 @@ export const useAddToWatchlist = () => {
     },
   );
 
-  const addMovie = async (movieId: number) => {
-    try {
-      await addMovieToWatchlist({ variables: { movieId } });
-    } catch (err) {
-      console.error("Failed to add movie to watchlist", err);
-    }
-  };
-
   return {
-    addMovie,
+    addMovie: addMovieToWatchlist,
     loading,
     error,
   };
@@ -108,12 +100,13 @@ const REMOVE_MOVIE_FROM_WATCHLIST = gql`
 `;
 
 // Hook for removing a movie from the watchlist
-export const useRemoveFromWatchlist = () => {
+export const useRemoveFromWatchlist = (movieId: number) => {
   const { userInfo } = useIMDBStore();
 
   const [removeMovieFromWatchlist, { loading, error }] = useMutation(
     REMOVE_MOVIE_FROM_WATCHLIST,
     {
+      variables: { movieId },
       context: {
         headers: {
           Authorization: userInfo.token ? `Bearer ${userInfo.token}` : "",
@@ -123,16 +116,9 @@ export const useRemoveFromWatchlist = () => {
   );
 
   // Function to trigger the mutation
-  const removeMovie = async (movieId: number) => {
-    try {
-      await removeMovieFromWatchlist({ variables: { movieId } });
-    } catch (err) {
-      console.error("Failed to remove movie from watchlist", err);
-    }
-  };
 
   return {
-    removeMovie,
+    removeMovie: removeMovieFromWatchlist,
     loading,
     error,
   };

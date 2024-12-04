@@ -22,9 +22,9 @@ export default function MovieCard({ movie, ...rest }: MovieCardProps) {
         {/* Movie Details */}
         <div className="p-4 flex-1 flex flex-col">
           {/* Title */}
-          <h3 className="font-semibold text-lg mb-2 line-clamp-1">
+          <h2 className="font-semibold text-lg mb-2 line-clamp-1">
             {movie.title}
-          </h3>
+          </h2>
           {/* Rating */}
           <div className="flex items-center text-yellow-500 mb-2">
             <Star className="fill-current w-5 h-5" />

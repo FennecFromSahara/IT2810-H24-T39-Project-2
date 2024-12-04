@@ -5,10 +5,14 @@ import { Loader2 } from "lucide-react";
 import { useReviews } from "@/hooks/useReview";
 import { Link } from "react-router-dom";
 import ReviewCard from "@/components/cards/ReviewCard";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import DiscoverPagination from "@/components/discover/DiscoverPagination";
 
 export default function ProfilePage() {
+  const REVIEWS_PER_PAGE = 5;
+
   const { userInfo } = useIMDBStore();
+  const [reviewsPage, setReviewsPage] = useState(1);
 
   const {
     data: statsData,
@@ -21,7 +25,8 @@ export default function ProfilePage() {
     loading: reviewsLoading,
     error: reviewsError,
     refetch: refetchReviews,
-  } = useReviews(undefined, userInfo.username);
+    totalReviews,
+  } = useReviews(undefined, userInfo.username, reviewsPage, REVIEWS_PER_PAGE);
 
   useEffect(() => {
     if (userInfo.token) {
@@ -40,7 +45,7 @@ export default function ProfilePage() {
     return (
       <div className="flex flex-col items-center justify-center mt-20">
         <h1 className="text-4xl text-center m-10 mx-auto">Profile</h1>
-        <div className="flex-1">
+        <div className="flex-1 text-center">
           Please{" "}
           <Link className="text-blue-500" to={"/login?t=login"}>
             sign in
@@ -113,18 +118,32 @@ export default function ProfilePage() {
             <p className="text-red-500">Error loading reviews</p>
           )}
           {reviewsData && (
-            <ul className="space-y-6">
-              {reviewsData.map((review) => (
-                <li key={review.id}>
-                  <ReviewCard
-                    header="title"
-                    review={review}
-                    username={userInfo.username}
-                    refetch={refetchReviews}
-                  />
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="space-y-6">
+                {reviewsData.map((review) => (
+                  <li key={review.id}>
+                    <ReviewCard
+                      header="title"
+                      review={review}
+                      username={userInfo.username}
+                      refetch={refetchReviews}
+                      resetPage={() => setReviewsPage(1)}
+                    />
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-5">
+                <DiscoverPagination
+                  pageState={{ currentPage: reviewsPage }}
+                  setPagination={{
+                    prevPage: () => setReviewsPage(reviewsPage - 1),
+                    nextPage: () => setReviewsPage(reviewsPage + 1),
+                    setPage: (page: number) => setReviewsPage(page),
+                  }}
+                  totalPages={Math.ceil(totalReviews / REVIEWS_PER_PAGE)}
+                />
+              </div>
+            </>
           )}
         </div>
       </div>
