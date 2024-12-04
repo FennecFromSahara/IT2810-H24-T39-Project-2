@@ -3,9 +3,9 @@ import { LogOut, Menu, User } from "lucide-react";
 import { Link } from "react-router-dom";
 import useIMDBStore from "@/lib/store/IMDBStore";
 import SearchBar from "@/components/search/SearchBar";
-import { ModeToggle } from "../mode-toggle";
-import { Separator } from "../ui/separator";
-import { Button } from "../ui/button";
+import { ModeToggle } from "../../mode-toggle";
+import { Separator } from "../../ui/separator";
+import { Button } from "../../ui/button";
 
 /**
  * Navbar component with navigation links, search bar,

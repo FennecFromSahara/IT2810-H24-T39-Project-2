@@ -1,4 +1,4 @@
-import FeaturedMovie from "@/components/hero-sections/FeaturedMovie";
+import FeaturedMovie from "@/components/hero-sections/FeaturedMovie/FeaturedMovie";
 import TopRatedMovies from "@/components/hero-sections/TopRatedMovies/TopRatedMovies";
 import NewestMovies from "@/components/hero-sections/NewestMovies/NewestMovies";
 import TopActors from "@/components/hero-sections/TopActors/TopActors";

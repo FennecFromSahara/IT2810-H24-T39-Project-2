@@ -18,14 +18,12 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: "src/setupTests.ts",
 
-      coverage: {
-        provider: 'v8',
-        reporter: ['text', 'html'], 
-        include: ['src/components/**/*.ts', 'src/components/**/*.tsx'],
-        exclude: ['node_modules', 'test/**'],
-        all: true,
-      },
-    
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "html"],
+      include: ["src/components/**/*.ts", "src/components/**/*.tsx"],
+      exclude: ["node_modules", "test/**"],
+      all: true,
     },
   },
-);
+});

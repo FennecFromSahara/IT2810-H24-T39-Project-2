@@ -6,8 +6,8 @@ import { HashRouter } from "react-router-dom";
 // Styles and Components
 import "./index.css";
 import App from "./App.tsx";
-import Navbar from "./components/layout/Navbar.tsx";
-import Footer from "./components/layout/Footer.tsx";
+import Navbar from "./components/layout/Navbar/Navbar.tsx";
+import Footer from "./components/layout/Footer/Footer.tsx";
 
 // Apollo
 import { ApolloProvider } from "@apollo/client";

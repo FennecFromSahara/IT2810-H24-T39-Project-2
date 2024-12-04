@@ -2,7 +2,7 @@ import Hero from "@/components/layout/Hero";
 import { useMovies } from "@/hooks/useMovies";
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button } from "../ui/button";
+import { Button } from "../../ui/button";
 
 /**
  * Component that displays the featured movie on the home page
@@ -24,7 +24,7 @@ export default function FeaturedMovie() {
           Error loading movie: {error.message}
         </p>
       )}
-      {movie === null && (
+      {(movie === null || movies.length < 1) && (
         <p data-testid="featured-movie-none">No movie found</p>
       )}
       {movie && (
