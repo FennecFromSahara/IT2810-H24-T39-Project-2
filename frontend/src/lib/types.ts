@@ -11,8 +11,8 @@ export type Movie = {
 export type MovieActor = {
   movieId: number;
   actorId: number;
-  movie: Movie;
-  actor: Actor;
+  movie?: Movie;
+  actor?: Actor;
 };
 
 export type Actor = {
@@ -22,7 +22,7 @@ export type Actor = {
   description: string;
   birthdate: string;
   nationality: string;
-  movieActors: MovieActor[];
+  movieActors?: MovieActor[];
   Country: {
     name: string;
   };

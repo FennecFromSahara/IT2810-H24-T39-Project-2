@@ -1,4 +1,4 @@
-import ActorSearchOptions from "../components/discoverActors/ActorSearchOptions";
+import ActorSearchOptions from "../components/discoverActors/ActorSearchOptions/ActorSearchOptions";
 import ActorSection from "../components/discoverActors/ActorSection";
 
 import {

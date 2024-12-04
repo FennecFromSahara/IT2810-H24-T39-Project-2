@@ -1,4 +1,4 @@
-import ReviewCard from "@/components/cards/ReviewCard";
+import ReviewCard from "@/components/cards/ReviewCard/ReviewCard";
 import Hero from "@/components/layout/Hero";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import DiscoverPagination from "../components/discover/DiscoverPagination";
+import DiscoverPagination from "../components/discover/DiscoverPagination/DiscoverPagination";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";

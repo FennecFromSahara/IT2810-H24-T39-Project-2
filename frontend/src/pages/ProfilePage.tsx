@@ -4,9 +4,9 @@ import useIMDBStore from "@/lib/store/IMDBStore";
 import { Loader2 } from "lucide-react";
 import { useReviews } from "@/hooks/useReview";
 import { Link } from "react-router-dom";
-import ReviewCard from "@/components/cards/ReviewCard";
+import ReviewCard from "@/components/cards/ReviewCard/ReviewCard";
 import { useEffect, useState } from "react";
-import DiscoverPagination from "@/components/discover/DiscoverPagination";
+import DiscoverPagination from "@/components/discover/DiscoverPagination/DiscoverPagination";
 
 /**
  * Profile page with user statistics and reviews

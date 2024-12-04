@@ -1,7 +1,7 @@
 import { useActors } from "@/hooks/useActors";
-import useIMDBStore from "../../lib/store/IMDBStore";
-import ActorCard from "../cards/ActorCard";
-import DiscoverPagination from "../discover/DiscoverPagination";
+import useIMDBStore from "../../../lib/store/IMDBStore";
+import ActorCard from "../../cards/ActorCard/ActorCard";
+import DiscoverPagination from "../../discover/DiscoverPagination/DiscoverPagination";
 
 /**
  * Component that displays a list of actors based on search parameters.
