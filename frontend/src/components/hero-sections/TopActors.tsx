@@ -3,6 +3,9 @@ import { useActors } from "@/hooks/useActors";
 import ActorCard from "../cards/ActorCard";
 import useResponsiveLimit from "@/hooks/useResponsiveLimit";
 
+/**
+ * Component to display the top actors.
+ */
 const TopActors = () => {
   // Get the number of movies to display based on the window width
   const limit = useResponsiveLimit();

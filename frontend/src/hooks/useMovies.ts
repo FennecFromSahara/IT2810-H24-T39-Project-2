@@ -55,6 +55,11 @@ interface GetMoviesData {
   };
 }
 
+/**
+ * Hook to fetch movies based on a set of options.
+ * @param options The options to filter the movies.
+ * @returns The movies data, total movies, loading state, and any error encountered.
+ */
 export const useMovies = (options?: UseMoviesOptions) => {
   const { data, loading, error } = useQuery<GetMoviesData, UseMoviesOptions>(
     GET_MOVIES,

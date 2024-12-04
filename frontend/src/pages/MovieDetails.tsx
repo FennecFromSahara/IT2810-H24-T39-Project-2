@@ -28,6 +28,9 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import DiscoverPagination from "../components/discover/DiscoverPagination";
 
+/**
+ * Page for displaying movie details and reviews
+ */
 export default function MovieDetails() {
   const REVIEWS_PER_PAGE = 5;
 
@@ -37,11 +40,7 @@ export default function MovieDetails() {
     userInfo: { username },
   } = useIMDBStore();
 
-  const {
-    movie,
-    loading: movieLoading,
-    error: movieError,
-  } = useMovie({ id: movieId });
+  const { movie, loading: movieLoading, error: movieError } = useMovie(movieId);
   const [error, setError] = useState<string | null>(null);
   const [currentReviewPage, setCurrentReviewPage] = useState(1);
 
@@ -375,17 +374,19 @@ export default function MovieDetails() {
             </ul>
           )}
         </div>
-        <div className="mt-5">
-          <DiscoverPagination
-            totalPages={Math.ceil(totalReviews / REVIEWS_PER_PAGE)}
-            pageState={{ currentPage: currentReviewPage }}
-            setPagination={{
-              setPage: setCurrentReviewPage,
-              nextPage: () => setCurrentReviewPage(currentReviewPage + 1),
-              prevPage: () => setCurrentReviewPage(currentReviewPage - 1),
-            }}
-          />
-        </div>
+        {totalReviews > 0 && (
+          <div className="mt-5">
+            <DiscoverPagination
+              totalPages={Math.ceil(totalReviews / REVIEWS_PER_PAGE)}
+              pageState={{ currentPage: currentReviewPage }}
+              setPagination={{
+                setPage: setCurrentReviewPage,
+                nextPage: () => setCurrentReviewPage(currentReviewPage + 1),
+                prevPage: () => setCurrentReviewPage(currentReviewPage - 1),
+              }}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

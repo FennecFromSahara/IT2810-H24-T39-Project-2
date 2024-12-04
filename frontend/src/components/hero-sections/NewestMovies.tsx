@@ -3,6 +3,9 @@ import MovieCard from "@/components/cards/MovieCard";
 import { useMovies } from "@/hooks/useMovies";
 import useResponsiveLimit from "@/hooks/useResponsiveLimit";
 
+/**
+ * Component to display the newest movies.
+ */
 export default function NewestMovies() {
   // Get the number of movies to display based on the window width
   const limit = useResponsiveLimit();

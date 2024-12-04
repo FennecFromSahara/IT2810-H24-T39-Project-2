@@ -4,6 +4,9 @@ import { ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "../ui/button";
 
+/**
+ * Component that displays the featured movie on the home page
+ */
 export default function FeaturedMovie() {
   const { movies, loading, error } = useMovies({
     limit: 1,

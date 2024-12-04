@@ -8,6 +8,9 @@ import ReviewCard from "@/components/cards/ReviewCard";
 import { useEffect, useState } from "react";
 import DiscoverPagination from "@/components/discover/DiscoverPagination";
 
+/**
+ * Profile page with user statistics and reviews
+ */
 export default function ProfilePage() {
   const REVIEWS_PER_PAGE = 5;
 
@@ -132,17 +135,19 @@ export default function ProfilePage() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-5">
-                <DiscoverPagination
-                  pageState={{ currentPage: reviewsPage }}
-                  setPagination={{
-                    prevPage: () => setReviewsPage(reviewsPage - 1),
-                    nextPage: () => setReviewsPage(reviewsPage + 1),
-                    setPage: (page: number) => setReviewsPage(page),
-                  }}
-                  totalPages={Math.ceil(totalReviews / REVIEWS_PER_PAGE)}
-                />
-              </div>
+              {totalReviews > 0 && (
+                <div className="mt-5">
+                  <DiscoverPagination
+                    pageState={{ currentPage: reviewsPage }}
+                    setPagination={{
+                      prevPage: () => setReviewsPage(reviewsPage - 1),
+                      nextPage: () => setReviewsPage(reviewsPage + 1),
+                      setPage: (page: number) => setReviewsPage(page),
+                    }}
+                    totalPages={Math.ceil(totalReviews / REVIEWS_PER_PAGE)}
+                  />
+                </div>
+              )}
             </>
           )}
         </div>
