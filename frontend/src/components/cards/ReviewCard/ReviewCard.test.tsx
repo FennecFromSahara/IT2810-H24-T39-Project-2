@@ -158,4 +158,20 @@ describe("ReviewCard Component", () => {
       expect(screen.getByText("Failed to delete review")).toBeInTheDocument();
     });
   });
+
+  it("snapshot", () => {
+    const { asFragment } = render(
+      <MemoryRouter>
+        <ReviewCard
+          review={mockReview}
+          username="man1"
+          header="username"
+          refetch={refetch}
+          resetPage={resetPage}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(asFragment()).toMatchSnapshot();
+  });
 });

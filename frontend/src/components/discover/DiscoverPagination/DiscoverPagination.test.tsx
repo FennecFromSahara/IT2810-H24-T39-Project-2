@@ -90,4 +90,16 @@ describe("DiscoverPagination Component", () => {
     fireEvent.click(nextButton);
     expect(setPagination.nextPage).not.toHaveBeenCalled();
   });
+
+  it("snapshot", () => {
+    const { asFragment } = render(
+      <DiscoverPagination
+        pageState={{ currentPage: 3 }}
+        setPagination={setPagination}
+        totalPages={10}
+      />,
+    );
+
+    expect(asFragment()).toMatchSnapshot();
+  });
 });

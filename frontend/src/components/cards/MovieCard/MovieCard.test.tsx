@@ -1,9 +1,10 @@
 import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom"; // Required for the Link component
+import { MemoryRouter } from "react-router-dom";
 import MovieCard from "./MovieCard";
 import "@testing-library/jest-dom";
 import { describe, it, expect } from "vitest";
 import { Movie } from "@/lib/types";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const mockMovie: Movie = {
   id: 1,
@@ -72,5 +73,17 @@ describe("MovieCard Component", () => {
 
     const card = screen.getByTestId("movie-card");
     expect(card).toBeInTheDocument();
+  });
+
+  it("snapshot", () => {
+    const { asFragment } = render(
+      <ThemeProvider defaultTheme="light">
+        <MemoryRouter>
+          <MovieCard movie={mockMovie} />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+
+    expect(asFragment()).toMatchSnapshot();
   });
 });

@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router-dom";
 import ActorCard from "./ActorCard";
 import { describe, it, expect } from "vitest";
 import { Actor } from "@/lib/types";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const mockActor: Actor = {
   id: 1,
@@ -60,5 +61,17 @@ describe("ActorCard Component", () => {
     const link = screen.getByRole("link");
     expect(link).toBeInTheDocument();
     expect(link).toHaveAttribute("href", "/actors/1");
+  });
+
+  it("snapshot", () => {
+    const { asFragment } = render(
+      <ThemeProvider defaultTheme="light">
+        <MemoryRouter>
+          <ActorCard actor={mockActor} />
+        </MemoryRouter>
+      </ThemeProvider>,
+    );
+
+    expect(asFragment()).toMatchSnapshot();
   });
 });

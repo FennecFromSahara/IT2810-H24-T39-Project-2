@@ -1,0 +1,21 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Footer > snapshot 1`] = `
+<DocumentFragment>
+  <footer
+    class="bg-background border-t py-8"
+  >
+    <div
+      class="container mx-auto px-4"
+    >
+      <div
+        class="text-center"
+      >
+        <p>
+          © 2024 IMDB++ All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+</DocumentFragment>
+`;

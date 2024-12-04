@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ActorCard Component > snapshot 1`] = `
+<DocumentFragment>
+  <a
+    class="block"
+    href="/actors/1"
+  >
+    <div
+      class="rounded-xl border bg-card text-card-foreground shadow overflow-hidden shadow-foreground/10 hover:shadow-foreground/10 dark:shadow-foreground/5 dark:hover:shadow-foreground/5 hover:shadow-lg transition-shadow duration-300"
+    >
+      <img
+        alt="Tom cruise"
+        class="w-full h-full aspect-[2/3] object-cover"
+        src="https://example.com/image.png"
+      />
+      <div
+        class="flex flex-col space-y-1.5 p-6 pb-2"
+      >
+        <h2
+          class="font-semibold leading-none tracking-tight"
+        >
+          Tom cruise
+        </h2>
+      </div>
+      <div
+        class="p-6 pt-0"
+      >
+        <p
+          class="text-sm text-muted-foreground"
+        >
+          Germany
+        </p>
+        <p
+          class="text-sm text-muted-foreground"
+        >
+          Born: 24.7.1933
+        </p>
+      </div>
+    </div>
+  </a>
+</DocumentFragment>
+`;
