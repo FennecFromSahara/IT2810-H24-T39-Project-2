@@ -28,7 +28,17 @@ describe("DiscoverPagination Component", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+
   });
+
+  // Needed to avoid errors when running tests
+  beforeAll(() => {
+    window.scrollTo = vi.fn();
+  });
+  afterAll(() => {
+    vi.restoreAllMocks(); 
+  })
+  // --
 
   it("renders correctly with default props", () => {
     renderComponent(3, 10);
