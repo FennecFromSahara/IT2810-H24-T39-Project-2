@@ -100,7 +100,6 @@ export default function SearchBar() {
 
           {/* Error State */}
           {(moviesError || actorsError) && (
-            //TODO: add text-error?
             <div className="p-4 text-center text-destructive">
               An error occurred while fetching results.
             </div>

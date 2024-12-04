@@ -117,7 +117,6 @@ export default function Navbar() {
         <ModeToggle />
       </div>
       {/* Mobile Dropdown Menu */}
-      {/* TODO: Use sheet here? */}
       <div
         className={`${
           openDropdown ? "block" : "hidden"
