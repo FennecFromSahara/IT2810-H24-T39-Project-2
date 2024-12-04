@@ -7,6 +7,10 @@ import { ModeToggle } from "../mode-toggle";
 import { Separator } from "../ui/separator";
 import { Button } from "../ui/button";
 
+/**
+ * Navbar component with navigation links, search bar,
+ * user sign in / out and darkmode toggle
+ */
 export default function Navbar() {
   const [openDropdown, setOpenDropdown] = useState(false);
 
@@ -113,7 +117,6 @@ export default function Navbar() {
         <ModeToggle />
       </div>
       {/* Mobile Dropdown Menu */}
-      {/* TODO: Use sheet here? */}
       <div
         className={`${
           openDropdown ? "block" : "hidden"

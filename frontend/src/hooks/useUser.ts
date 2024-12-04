@@ -37,6 +37,10 @@ export interface PostUserData {
   password: string;
 }
 
+/**
+ * Hook for user operations.
+ * @returns createUser, validateUser, and googleLogin functions.
+ */
 export const useUser = () => {
   // Mutation hook for creating user
   const [createUser] = useMutation<{ createUser: PostUserData }, PostUserData>(

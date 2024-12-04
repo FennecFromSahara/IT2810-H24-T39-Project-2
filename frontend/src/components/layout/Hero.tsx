@@ -3,11 +3,23 @@ import { cn } from "@/lib/utils";
 import "./hero.css";
 
 interface HeroProps extends HTMLAttributes<HTMLDivElement> {
+  /**
+   * The content of the hero.
+   */
   children: ReactNode;
+  /**
+   * Additional classes to apply to the hero.
+   */
   className?: string;
+  /**
+   * The background image of the hero.
+   */
   backgroundImage?: string;
 }
 
+/**
+ * Hero component to display a hero section.
+ */
 export default function Hero({
   children,
   className,
@@ -25,7 +37,7 @@ export default function Hero({
           : undefined
       }
       className={cn(
-        "px-16 pb-4",
+        "px-6 pb-4",
         backgroundImage && "hero-gradient", // Add gradient class if backgroundImage is set
         className,
       )}

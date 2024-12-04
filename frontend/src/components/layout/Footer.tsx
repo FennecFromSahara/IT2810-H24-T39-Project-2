@@ -1,3 +1,6 @@
+/**
+ * Footer component
+ */
 export default function Footer() {
   return (
     <footer className="bg-background border-t py-8">

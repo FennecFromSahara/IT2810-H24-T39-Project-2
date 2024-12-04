@@ -15,6 +15,9 @@ import useIMDBStore from "@/lib/store/IMDBStore";
 import { useEffect, useState } from "react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
+/**
+ * Discover movies page with search options and a list of movies
+ */
 export default function DiscoverPage() {
   const {
     searchParameters: { title },

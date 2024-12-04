@@ -4,6 +4,9 @@ import MovieCard from "../cards/MovieCard";
 import DiscoverPagination from "./DiscoverPagination";
 import { Movie } from "@/lib/types";
 
+/**
+ * Component that displays a list of movies based on search parameters
+ */
 export default function MovieSection() {
   const {
     searchParameters: { title, genres, sortby, startYear, endYear },

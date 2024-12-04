@@ -6,6 +6,9 @@ import { Movie } from "@/lib/types";
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
 
+/**
+ * Page that displays the user's watchlist
+ */
 export default function WatchlistPage() {
   const {
     watchlistPagination,

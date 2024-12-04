@@ -1,10 +1,17 @@
 import Hero from "@/components/layout/Hero";
 import MovieCard from "@/components/cards/MovieCard";
 import { useMovies } from "@/hooks/useMovies";
+import useResponsiveLimit from "@/hooks/useResponsiveLimit";
 
+/**
+ * Component to display the newest movies.
+ */
 export default function NewestMovies() {
+  // Get the number of movies to display based on the window width
+  const limit = useResponsiveLimit();
+
   const { movies, loading, error } = useMovies({
-    limit: 4,
+    limit: limit,
     sortBy: "releaseYear",
     sortOrder: "desc",
   });
@@ -20,7 +27,7 @@ export default function NewestMovies() {
         </p>
       )}
       <div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-4"
+        className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 py-4"
         data-testid="newest-movies-list"
       >
         {movies.map((movie) => (

@@ -16,6 +16,9 @@ import { Input } from "@/components/ui/input";
 import useIMDBStore from "@/lib/store/IMDBStore";
 import { useEffect, useState } from "react";
 
+/**
+ * Discover actors page with search options and a list of actors
+ */
 export default function DiscoverActorsPage() {
   const {
     actorSearchParameters: { name },

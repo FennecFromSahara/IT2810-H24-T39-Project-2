@@ -1,14 +1,24 @@
 import Hero from "@/components/layout/Hero";
 import MovieCard from "@/components/cards/MovieCard";
 import { useMovies } from "@/hooks/useMovies";
+import useResponsiveLimit from "@/hooks/useResponsiveLimit";
 
 interface TopRatedMoviesProps {
+  /**
+   * The genre to filter the movies by.
+   */
   genre?: string;
 }
 
+/**
+ * Component to display the top rated movies.
+ */
 export default function TopRatedMovies(props: TopRatedMoviesProps) {
+  // Get the number of movies to display based on the window width
+  const limit = useResponsiveLimit();
+
   const { movies, loading, error } = useMovies({
-    limit: 4,
+    limit: limit,
     sortBy: "imdbRating",
     sortOrder: "desc",
     genres: props.genre ? [props.genre] : undefined,
@@ -27,7 +37,7 @@ export default function TopRatedMovies(props: TopRatedMoviesProps) {
         </p>
       )}
       <div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 py-4"
+        className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 py-4"
         data-testid="top-rated-movies-list"
       >
         {movies.map((movie) => (

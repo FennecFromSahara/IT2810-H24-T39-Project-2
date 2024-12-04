@@ -55,6 +55,11 @@ interface GetActorsData {
   };
 }
 
+/**
+ * Hook to fetch actors based on a set of options.
+ * @param options The options to filter the actors.
+ * @returns The actors data, total actors, loading state, and any error encountered.
+ */
 export const useActors = (options?: UseActorsOptions) => {
   const { data, loading, error } = useQuery<GetActorsData, UseActorsOptions>(
     GET_ACTORS,

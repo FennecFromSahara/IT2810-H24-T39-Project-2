@@ -69,14 +69,14 @@ interface GetMovieData {
     | null;
 }
 
-interface UseMovieOptions {
-  id: number;
-}
-
-export const useMovie = (options: UseMovieOptions) => {
+/**
+ * Hook to fetch a movie.
+ * @param id The id of the movie to be fetched.
+ * @returns The movie data, loading state, and any error encountered.
+ */
+export const useMovie = (id: number) => {
   const { userInfo } = useIMDBStore();
-  const { id } = options;
-  const { data, loading, error } = useQuery<GetMovieData, UseMovieOptions>(
+  const { data, loading, error } = useQuery<GetMovieData, { id: number }>(
     GET_MOVIE,
     {
       variables: { id },

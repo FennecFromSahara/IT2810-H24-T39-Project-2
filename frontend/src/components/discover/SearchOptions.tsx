@@ -21,6 +21,9 @@ import {
 import { Button } from "../ui/button";
 import { Separator } from "../ui/separator";
 
+/**
+ * Component for filtering and sorting movies
+ */
 export default function SearchOptions() {
   const {
     searchParameters: { genres, sortby, startYear, endYear },

@@ -4,6 +4,9 @@ import NewestMovies from "@/components/hero-sections/NewestMovies";
 import TopActors from "@/components/hero-sections/TopActors";
 import { Separator } from "@/components/ui/separator";
 
+/**
+ * Home page with featured movie, top rated movies, and more
+ */
 export default function Homepage() {
   return (
     <>
