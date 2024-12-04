@@ -76,8 +76,8 @@ model MovieGenre {
 model Review {
   id         Int      @id @default(autoincrement())
   movieId    Int
-  rating     Int
-  review     String?
+  rating     Int 
+  review     String? 
   username   String?
   reviewDate DateTime @db.Date
   userId     Int

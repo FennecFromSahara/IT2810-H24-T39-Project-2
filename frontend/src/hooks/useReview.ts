@@ -52,30 +52,43 @@ interface PostDeleteReviewData {
 }
 
 const GET_REVIEWS = gql`
-  query GetReviews($movieId: Int, $username: String) {
-    reviews(movieId: $movieId, username: $username) {
-      id
-      review
-      rating
-      reviewDate
-      user {
-        username
-      }
-      movie {
-        title
+  query GetReviews($movieId: Int, $username: String, $limit: Int, $page: Int) {
+    reviews(
+      movieId: $movieId
+      username: $username
+      limit: $limit
+      page: $page
+    ) {
+      totalReviews
+      reviews {
         id
+        review
+        rating
+        reviewDate
+        user {
+          username
+        }
+        movie {
+          title
+          id
+        }
       }
     }
   }
 `;
 
 interface GetReviewsData {
-  reviews: Review[];
+  reviews: {
+    reviews: Review[];
+    totalReviews: number;
+  };
 }
 
 interface GetReviewsVars {
   movieId?: number;
   username?: string;
+  limit?: number;
+  page?: number;
 }
 
 /**
@@ -84,17 +97,23 @@ interface GetReviewsVars {
  * @param username The username of the user to fetch reviews for.
  * @returns The reviews data, loading state, any error encountered and a refetch function.
  */
-export const useReviews = (movieId?: number, username?: string) => {
+export const useReviews = (
+  movieId?: number,
+  username?: string,
+  page?: number,
+  limit?: number,
+) => {
   const { data, loading, error, refetch } = useQuery<
     GetReviewsData,
     GetReviewsVars
   >(GET_REVIEWS, {
-    variables: { movieId, username },
+    variables: { movieId, username, page, limit },
     skip: !username && !movieId,
   });
 
   return {
-    data: data?.reviews,
+    data: data?.reviews.reviews || [],
+    totalReviews: data?.reviews.totalReviews || 0,
     loading,
     error,
     refetch,

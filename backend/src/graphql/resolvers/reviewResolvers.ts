@@ -67,7 +67,7 @@ export const reviewResolvers = {
             movie: { select: { title: true, id: true } },
           },
         });
-        console.log(review);
+
         return review;
       } catch (err) {
         console.error(err);
@@ -137,26 +137,48 @@ export const reviewResolvers = {
      */
     reviews: async (
       _: unknown,
-      args: { movieId: number; username?: string },
+      args: {
+        movieId: number;
+        username?: string;
+        page?: number;
+        limit?: number;
+      },
       context: Context
     ) => {
       const { prisma } = context;
+      const page = args.page || 1;
+      const limit = args.limit || 5;
+
+      const skip = (page - 1) * limit;
 
       if (!args.username && !args.movieId) {
         throw new Error('Movie ID or username required');
       }
-      return prisma.review.findMany({
+      const totalReviews = prisma.review.count({
         where: {
           AND: [
             args.movieId ? { movieId: args.movieId } : {},
             args.username ? { user: { username: args.username } } : {},
           ],
         },
+      });
+
+      const reviews = prisma.review.findMany({
+        where: {
+          AND: [
+            args.movieId ? { movieId: args.movieId } : {},
+            args.username ? { user: { username: args.username } } : {},
+          ],
+        },
+        skip,
+        take: limit,
         include: {
           user: { select: { username: true } },
           movie: { select: { title: true, id: true } },
         },
       });
+
+      return { reviews, totalReviews };
     },
   },
 };
