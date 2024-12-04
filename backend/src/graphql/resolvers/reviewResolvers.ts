@@ -42,14 +42,16 @@ export const reviewResolvers = {
       }
 
       try {
+        // Verify that the user exists
         const user = await prisma.user.findUnique({
           where: { username: username.userid },
         });
 
         if (!user) {
-          throw new Error('User not found');
+          throw new Error('Authenticated user not found');
         }
 
+        // Create the review
         const review = await prisma.review.create({
           data: {
             movie: {
@@ -71,9 +73,10 @@ export const reviewResolvers = {
         return review;
       } catch (err) {
         console.error(err);
-        throw new Error('Failed to add review');
+        throw new Error('Failed to add review.');
       }
     },
+
     /**
      * Deletes a review by its ID, ensuring it belongs to the authenticated user.
      *
@@ -96,14 +99,16 @@ export const reviewResolvers = {
       }
 
       try {
+        // Verify that the user exists
         const user = await prisma.user.findUnique({
           where: { username: username.userid },
         });
 
         if (!user) {
-          throw new Error('User not found');
+          throw new Error('Authenticated user not found');
         }
 
+        // Check if the review exists and belongs to the user
         const review = await prisma.review.findFirst({
           where: {
             id: args.id,
@@ -112,10 +117,12 @@ export const reviewResolvers = {
         });
 
         if (!review) {
-          throw new Error('Review not found');
+          throw new Error('Review not found or does not belong to the user');
         }
 
+        // Delete the review
         await prisma.review.delete({ where: { id: args.id } });
+
         return true;
       } catch (err) {
         console.error(err);
@@ -123,6 +130,7 @@ export const reviewResolvers = {
       }
     },
   },
+
   Query: {
     /**
      * Fetches reviews for a specific movie or by a specific user.
@@ -133,7 +141,7 @@ export const reviewResolvers = {
      * @param args.username - Username of the user to fetch reviews by.
      * @param context - Context containing Prisma client.
      * @returns A list of reviews matching the specified filters.
-     * @throws If neither `movieId` nor `username` is provided.
+     * @throws If the movie ID or username is not provided, or if fetching reviews fails.
      */
     reviews: async (
       _: unknown,
@@ -152,33 +160,41 @@ export const reviewResolvers = {
       const skip = (page - 1) * limit;
 
       if (!args.username && !args.movieId) {
-        throw new Error('Movie ID or username required');
+        throw new Error('Either movie ID or username is required');
       }
-      const totalReviews = prisma.review.count({
-        where: {
-          AND: [
-            args.movieId ? { movieId: args.movieId } : {},
-            args.username ? { user: { username: args.username } } : {},
-          ],
-        },
-      });
 
-      const reviews = prisma.review.findMany({
-        where: {
-          AND: [
-            args.movieId ? { movieId: args.movieId } : {},
-            args.username ? { user: { username: args.username } } : {},
-          ],
-        },
-        skip,
-        take: limit,
-        include: {
-          user: { select: { username: true } },
-          movie: { select: { title: true, id: true } },
-        },
-      });
+      try {
+        // Count the total number of matching reviews
+        const totalReviews = await prisma.review.count({
+          where: {
+            AND: [
+              args.movieId ? { movieId: args.movieId } : {},
+              args.username ? { user: { username: args.username } } : {},
+            ],
+          },
+        });
 
-      return { reviews, totalReviews };
+        // Fetch the reviews with pagination
+        const reviews = await prisma.review.findMany({
+          where: {
+            AND: [
+              args.movieId ? { movieId: args.movieId } : {},
+              args.username ? { user: { username: args.username } } : {},
+            ],
+          },
+          skip,
+          take: limit,
+          include: {
+            user: { select: { username: true } },
+            movie: { select: { title: true, id: true } },
+          },
+        });
+
+        return { reviews, totalReviews };
+      } catch (err) {
+        console.error(err);
+        throw new Error('Failed to fetch reviews');
+      }
     },
   },
 };

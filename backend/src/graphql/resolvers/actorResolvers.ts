@@ -21,6 +21,7 @@ export const actorResolvers = {
      * @param args.sortOrder - Sort order (`asc` or `desc`, default: `asc`).
      * @param context - Context containing Prisma client.
      * @returns An object containing the actors list and the total count of matched actors.
+     * @throws If an error occurs while fetching actors from the database.
      */
     actors: async (
       _: unknown,
@@ -47,64 +48,70 @@ export const actorResolvers = {
         sortBy = 'fullname',
         sortOrder = 'asc',
       } = args;
-      const skip = (page - 1) * limit;
 
-      const totalActors = await prisma.actor.count({
-        where: {
-          AND: [
-            search
-              ? { fullname: { contains: search, mode: 'insensitive' } }
-              : {},
-            startYear
-              ? { birthdate: { gte: new Date(`${args.startYear}-01-01`) } }
-              : {},
-            endYear
-              ? { birthdate: { lte: new Date(`${args.endYear}-12-31`) } }
-              : {},
-            countryId ? { countryid: args.countryId } : {},
-          ],
-        },
-      });
+      try {
+        const skip = (page - 1) * limit;
 
-      const actors = prisma.actor.findMany({
-        where: {
-          AND: [
-            search
-              ? { fullname: { contains: search, mode: 'insensitive' } }
-              : {},
-            startYear
-              ? { birthdate: { gte: new Date(`${args.startYear}-01-01`) } }
-              : {},
-            endYear
-              ? { birthdate: { lte: new Date(`${args.endYear}-12-31`) } }
-              : {},
-            countryId ? { countryid: args.countryId } : {},
-          ],
-        },
-        include: {
-          Country: {
-            select: { name: true },
+        const totalActors = await prisma.actor.count({
+          where: {
+            AND: [
+              search
+                ? { fullname: { contains: search, mode: 'insensitive' } }
+                : {},
+              startYear
+                ? { birthdate: { gte: new Date(`${startYear}-01-01`) } }
+                : {},
+              endYear
+                ? { birthdate: { lte: new Date(`${endYear}-12-31`) } }
+                : {},
+              countryId ? { countryid: countryId } : {},
+            ],
           },
-          _count: {
-            select: { movieActors: true },
-          },
-        },
-        skip: skip,
-        take: limit,
-        orderBy:
-          sortBy === 'moviecount'
-            ? {
-                movieActors: { _count: sortOrder },
-              }
-            : {
-                [sortBy]: sortOrder,
-              },
-      });
+        });
 
-      return {
-        totalActors,
-        actors,
-      };
+        const actors = await prisma.actor.findMany({
+          where: {
+            AND: [
+              search
+                ? { fullname: { contains: search, mode: 'insensitive' } }
+                : {},
+              startYear
+                ? { birthdate: { gte: new Date(`${startYear}-01-01`) } }
+                : {},
+              endYear
+                ? { birthdate: { lte: new Date(`${endYear}-12-31`) } }
+                : {},
+              countryId ? { countryid: countryId } : {},
+            ],
+          },
+          include: {
+            Country: {
+              select: { name: true },
+            },
+            _count: {
+              select: { movieActors: true },
+            },
+          },
+          skip: skip,
+          take: limit,
+          orderBy:
+            sortBy === 'moviecount'
+              ? {
+                  movieActors: { _count: sortOrder },
+                }
+              : {
+                  [sortBy]: sortOrder,
+                },
+        });
+
+        return {
+          totalActors,
+          actors,
+        };
+      } catch (err) {
+        console.error(err);
+        throw new Error('Failed to fetch actors.');
+      }
     },
 
     /**
@@ -115,20 +122,32 @@ export const actorResolvers = {
      * @param args.id - ID of the actor to fetch.
      * @param context - Context containing Prisma client.
      * @returns The actor object with detailed information including country and movie appearances.
+     * @throws If an error occurs while fetching the actor from the database.
      */
     actor: async (_: unknown, args: { id: number }, context: Context) => {
       const { prisma } = context;
-      return prisma.actor.findUnique({
-        where: { id: args.id },
-        include: {
-          Country: true,
-          movieActors: {
-            include: {
-              movie: true,
+      try {
+        const actor = await prisma.actor.findUnique({
+          where: { id: args.id },
+          include: {
+            Country: true,
+            movieActors: {
+              include: {
+                movie: true,
+              },
             },
           },
-        },
-      });
+        });
+
+        if (!actor) {
+          throw new Error(`Actor with ID ${args.id} not found.`);
+        }
+
+        return actor;
+      } catch (err) {
+        console.error(err);
+        throw new Error('Failed to fetch actor.');
+      }
     },
   },
 
@@ -140,6 +159,7 @@ export const actorResolvers = {
      * @param _ - Unused parent argument in GraphQL resolvers.
      * @param context - Context containing Prisma client.
      * @returns A list of movie actors that includes the movie details.
+     * @throws If fetching the movie actors fails.
      */
     movieActors: async (
       parent: { id: number },
@@ -147,9 +167,14 @@ export const actorResolvers = {
       context: Context
     ) => {
       const { prisma } = context;
-      return prisma.movieActor.findMany({
-        where: { actorId: parent.id },
-      });
+      try {
+        return await prisma.movieActor.findMany({
+          where: { actorId: parent.id },
+        });
+      } catch (err) {
+        console.error(err);
+        throw new Error('Failed to fetch movie actors.');
+      }
     },
 
     /**
@@ -159,6 +184,7 @@ export const actorResolvers = {
      * @param _ - Unused parent argument in GraphQL resolvers.
      * @param context - Context containing Prisma client.
      * @returns The country object or null if no country is set.
+     * @throws If fetching the country fails.
      */
     Country: async (
       parent: { countryid?: number },
@@ -167,9 +193,15 @@ export const actorResolvers = {
     ) => {
       const { prisma } = context;
       if (!parent.countryid) return null;
-      return prisma.country.findUnique({
-        where: { id: parent.countryid },
-      });
+
+      try {
+        return await prisma.country.findUnique({
+          where: { id: parent.countryid },
+        });
+      } catch (err) {
+        console.error(err);
+        throw new Error('Failed to fetch country');
+      }
     },
   },
 };
