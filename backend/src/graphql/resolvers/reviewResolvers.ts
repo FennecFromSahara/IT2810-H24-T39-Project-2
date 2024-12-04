@@ -9,6 +9,20 @@ interface Context {
 
 export const reviewResolvers = {
   Mutation: {
+    /**
+     * Adds a review for a movie.
+     *
+     * @param _ - Unused parent argument in GraphQL resolvers.
+     * @param args - Arguments containing review data.
+     * @param args.data - Data required to create a review.
+     * @param args.data.rating - Rating for the movie.
+     * @param args.data.review - The textual content of the review.
+     * @param args.data.userId - The ID of the user writing the review.
+     * @param args.data.movieId - The ID of the movie being reviewed.
+     * @param context - Context containing Prisma client and authenticated user info.
+     * @returns The newly created review object.
+     * @throws If the user is not authenticated or the operation fails.
+     */
     addReview: async (
       _: unknown,
       args: {
@@ -60,6 +74,16 @@ export const reviewResolvers = {
         throw new Error('Failed to add review');
       }
     },
+    /**
+     * Deletes a review by its ID, ensuring it belongs to the authenticated user.
+     *
+     * @param _ - Unused parent argument in GraphQL resolvers.
+     * @param args - Arguments containing the review ID.
+     * @param args.id - ID of the review to delete.
+     * @param context - Context containing Prisma client and authenticated user info.
+     * @returns `true` if the review was successfully deleted.
+     * @throws If the user is not authenticated, the review is not found, or the operation fails.
+     */
     deleteReview: async (
       _: unknown,
       args: { id: number },
@@ -100,6 +124,17 @@ export const reviewResolvers = {
     },
   },
   Query: {
+    /**
+     * Fetches reviews for a specific movie or by a specific user.
+     *
+     * @param _ - Unused parent argument in GraphQL resolvers.
+     * @param args - Arguments to filter reviews.
+     * @param args.movieId - ID of the movie to fetch reviews for.
+     * @param args.username - Username of the user to fetch reviews by.
+     * @param context - Context containing Prisma client.
+     * @returns A list of reviews matching the specified filters.
+     * @throws If neither `movieId` nor `username` is provided.
+     */
     reviews: async (
       _: unknown,
       args: { movieId: number; username?: string },
