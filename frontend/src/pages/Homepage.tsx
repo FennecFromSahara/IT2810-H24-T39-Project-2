@@ -1,7 +1,7 @@
-import FeaturedMovie from "../components/hero-sections/FeaturedMovie";
-import TopRatedMovies from "@/components/hero-sections/TopRatedMovies";
-import NewestMovies from "@/components/hero-sections/NewestMovies";
-import TopActors from "@/components/hero-sections/TopActors";
+import FeaturedMovie from "@/components/hero-sections/FeaturedMovie";
+import TopRatedMovies from "@/components/hero-sections/TopRatedMovies/TopRatedMovies";
+import NewestMovies from "@/components/hero-sections/NewestMovies/NewestMovies";
+import TopActors from "@/components/hero-sections/TopActors/TopActors";
 import { Separator } from "@/components/ui/separator";
 
 /**

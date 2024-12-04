@@ -8,8 +8,8 @@ import { ApolloError } from "@apollo/client";
 import { MemoryRouter } from "react-router-dom";
 
 vi.mock("../../../lib/store/IMDBStore", () => ({
-  __esModule: true, // Ensure it works as an ES module
-  default: vi.fn(), // Mock the default export of the module
+  __esModule: true,
+  default: vi.fn(),
 }));
 
 vi.mock("../../../lib/store/IMDBStore", () => ({

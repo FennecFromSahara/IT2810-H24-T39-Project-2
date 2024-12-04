@@ -1,6 +1,6 @@
-import Hero from "../layout/Hero";
+import Hero from "../../layout/Hero";
 import { useActors } from "@/hooks/useActors";
-import ActorCard from "../cards/ActorCard/ActorCard";
+import ActorCard from "../../cards/ActorCard/ActorCard";
 import useResponsiveLimit from "@/hooks/useResponsiveLimit";
 
 /**

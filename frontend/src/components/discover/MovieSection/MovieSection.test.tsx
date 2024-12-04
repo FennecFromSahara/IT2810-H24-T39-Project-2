@@ -7,7 +7,6 @@ import { useMovies } from "@/hooks/useMovies";
 import { MemoryRouter } from "react-router-dom";
 import { ApolloError } from "@apollo/client";
 
-// Mock dependencies
 vi.mock("../../../lib/store/IMDBStore", () => ({
   __esModule: true,
   default: vi.fn(),

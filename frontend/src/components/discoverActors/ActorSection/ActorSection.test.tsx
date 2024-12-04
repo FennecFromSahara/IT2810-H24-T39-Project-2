@@ -8,7 +8,6 @@ import { MemoryRouter } from "react-router-dom";
 import { ApolloError } from "@apollo/client";
 import { Actor } from "@/lib/types";
 
-// Mocking dependencies
 vi.mock("@/hooks/useActors", () => ({
   __esModule: true,
   useActors: vi.fn(),
