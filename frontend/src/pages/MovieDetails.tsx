@@ -234,6 +234,7 @@ export default function MovieDetails() {
                 <Button
                   onClick={handleRemoveFromWatchlist}
                   className="w-full mt-3 md:w-auto"
+                  data-testid="movie-details-remove-watchlist"
                 >
                   <Minus className="mr-2 h-4 w-4" /> Remove from Watchlist
                 </Button>
@@ -241,6 +242,7 @@ export default function MovieDetails() {
                 <Button
                   onClick={handleAddToWatchlist}
                   className="w-full mt-3 md:w-auto"
+                  data-testid="movie-details-add-watchlist"
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add to Watchlist
                 </Button>
