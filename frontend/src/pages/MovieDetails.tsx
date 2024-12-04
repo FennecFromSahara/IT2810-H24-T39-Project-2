@@ -374,17 +374,19 @@ export default function MovieDetails() {
             </ul>
           )}
         </div>
-        <div className="mt-5">
-          <DiscoverPagination
-            totalPages={Math.ceil(totalReviews / REVIEWS_PER_PAGE)}
-            pageState={{ currentPage: currentReviewPage }}
-            setPagination={{
-              setPage: setCurrentReviewPage,
-              nextPage: () => setCurrentReviewPage(currentReviewPage + 1),
-              prevPage: () => setCurrentReviewPage(currentReviewPage - 1),
-            }}
-          />
-        </div>
+        {totalReviews > 0 && (
+          <div className="mt-5">
+            <DiscoverPagination
+              totalPages={Math.ceil(totalReviews / REVIEWS_PER_PAGE)}
+              pageState={{ currentPage: currentReviewPage }}
+              setPagination={{
+                setPage: setCurrentReviewPage,
+                nextPage: () => setCurrentReviewPage(currentReviewPage + 1),
+                prevPage: () => setCurrentReviewPage(currentReviewPage - 1),
+              }}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
