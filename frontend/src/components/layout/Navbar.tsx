@@ -48,10 +48,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header
-      className="bg-background border-b relative"
-      data-testid="navbar"
-    >
+    <header className="bg-background border-b relative" data-testid="navbar">
       <div className="container mx-auto px-4 py-6 flex items-center">
         <Link to="/" className="text-2xl font-bold mr-6">
           IMDB++
@@ -77,22 +74,34 @@ export default function Navbar() {
           <SearchBar />
         </div>
 
-        {/* Desktop Sign In */}
+        {/* Desktop Sign In / Sign Out */}
         <div className="hidden lg:flex items-center mx-6 space-x-4">
           {username ? (
             <>
-              <span className="hover:text-muted-foreground flex gap-3 items-center">
+              <span
+                className="hover:text-muted-foreground flex gap-3 items-center"
+                data-testid="displayed-username"
+              >
                 <User />
                 {username}
               </span>
-              <Button size="lg" className="rounded-full" onClick={logOut}>
+              <Button
+                size="lg"
+                className="rounded-full"
+                onClick={logOut}
+                data-testid="navbar-signout-button"
+              >
                 <LogOut />
                 Sign Out
               </Button>
             </>
           ) : (
             <>
-              <Link to="login?t=login" className="hover:text-muted-foreground">
+              <Link
+                to="login?t=login"
+                className="hover:text-muted-foreground"
+                data-testid="login-button"
+              >
                 Sign in
               </Link>
               <Button className="rounded-full" size="lg" asChild>
@@ -147,6 +156,7 @@ export default function Navbar() {
               <button
                 className="hover:underline py-2 rounded-full flex gap-3 items-center"
                 onClick={logOut}
+                data-testid="mobile-signout-button"
               >
                 <LogOut />
                 Sign Out

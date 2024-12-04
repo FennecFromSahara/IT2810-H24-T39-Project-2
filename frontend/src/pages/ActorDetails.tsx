@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import Hero from "@/components/layout/Hero";
-import { Calendar, Star } from "lucide-react";
+import { Calendar, Star, Loader2 } from "lucide-react";
 import { useActor } from "@/hooks/useActor";
 
 export default function ActorDetails() {
@@ -28,7 +28,10 @@ export default function ActorDetails() {
 
   if (isNaN(numericId)) {
     return (
-      <div className="flex items-center justify-center h-screen">
+      <div
+        className="flex items-center justify-center h-screen"
+        data-testid="actor-details-invalid-id"
+      >
         <h2 className="text-2xl font-bold">
           Invalid actor ID. Please check the URL or go back to the homepage.
         </h2>
@@ -37,17 +40,35 @@ export default function ActorDetails() {
   }
 
   if (loading) {
-    return <div>Loading actor details...</div>;
+    return (
+      <div
+        className="flex items-center justify-center h-screen"
+        data-testid="actor-details-loading"
+      >
+        <Loader2 className="w-8 h-8 animate-spin" />
+        <span className="ml-2">Loading actor details...</span>
+      </div>
+    );
   }
 
   if (error) {
     console.error(error);
-    return <div>Error loading actor details.</div>;
+    return (
+      <div
+        className="flex items-center justify-center h-screen"
+        data-testid="actor-details-error"
+      >
+        <span className="ml-2">Error loading actor details.</span>
+      </div>
+    );
   }
 
   if (!actor) {
     return (
-      <div className="flex items-center justify-center h-screen">
+      <div
+        className="flex items-center justify-center h-screen"
+        data-testid="actor-details-not-found"
+      >
         <h2 className="text-2xl font-bold">
           Actor not found. Please check the URL or go back to the homepage.
         </h2>
@@ -69,7 +90,10 @@ export default function ActorDetails() {
         className="h-[50vh] flex items-end bg-gray-100 md:pb-24"
       >
         <div className="container mx-auto px-4">
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">
+          <h1
+            className="text-4xl md:text-6xl font-bold mb-4"
+            data-testid="actor-details-name"
+          >
             {actor.fullname}
           </h1>
         </div>
@@ -78,31 +102,60 @@ export default function ActorDetails() {
       {/* Main Content Section */}
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col md:flex-row md:space-x-8">
+          {/* Actor Photo */}
           <img
             src={actor.imageurl || "/path/to/default-image.jpg"}
             alt={`${actor.fullname} Photo`}
             className="w-full md:w-1/3 rounded-lg shadow-md object-cover"
+            data-testid="actor-details-photo"
           />
           <div className="mt-6 md:mt-0 md:w-2/3">
-            <h2 className="text-2xl font-semibold mb-4">Biography</h2>
-            <p className="mb-6">{actor.description}</p>
+            {/* Biography Heading */}
+            <h2
+              className="text-2xl font-semibold mb-4"
+              data-testid="actor-details-biography-heading"
+            >
+              Biography
+            </h2>
+            {/* Biography Text */}
+            <p className="mb-6" data-testid="actor-details-biography">
+              {actor.description}
+            </p>
 
-            <div className="flex items-center mb-4">
+            {/* Birth Date */}
+            <div
+              className="flex items-center mb-4"
+              data-testid="actor-details-birthdate"
+            >
               <Calendar className="w-5 h-5 mr-2" />
               <span>Birth Date: {formattedDate}</span>
             </div>
-            <div className="flex items-center mb-4">
-              <Star className="w-5 h-5 fill-current text-yellow-500 mr-2" />
+            {/* Average Movie Rating */}
+            <div
+              className="flex items-center mb-4"
+              data-testid="actor-details-average-rating"
+            >
+              <Star className="w-5 h-5 text-yellow-500 fill-current mr-2" />
               <span>Average movie rating: {getAvgRating()}/10</span>
             </div>
+            {/* Movies List */}
             <div>
-              <h2 className="text-xl font-semibold mb-4">Movies</h2>
-              <ul className="list-disc list-inside">
+              <h2
+                className="text-xl font-semibold mb-4"
+                data-testid="actor-details-movies-heading"
+              >
+                Movies
+              </h2>
+              <ul
+                className="list-disc list-inside"
+                data-testid="actor-details-movies-list"
+              >
                 {actor.movieActors.map((movieActor) => (
                   <li key={movieActor.movie.id}>
                     <Link
                       className="hover:underline text-blue-800"
                       to={`/movies/${movieActor.movie.id}`}
+                      data-testid="actor-details-movie-link"
                     >
                       {movieActor.movie.title} (
                       {new Date(movieActor.movie.releaseYear).getFullYear()})
