@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import DiscoverPagination from "../components/discover/DiscoverPagination";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -48,6 +49,8 @@ const formSchema = z.object({
 });
 
 export default function MovieDetails() {
+  const REVIEWS_PER_PAGE = 5;
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -70,29 +73,25 @@ export default function MovieDetails() {
     loading: movieLoading,
     error: movieError,
   } = useMovie({ id: movieId });
+  const [error, setError] = useState<string | null>(null);
+  const [currentReviewPage, setCurrentReviewPage] = useState(1);
 
   const {
     data: reviewsData,
+    totalReviews,
     loading: reviewsLoading,
     error: reviewsError,
     refetch: refetchReviews,
-  } = useReviews(movieId, undefined);
+  } = useReviews(movieId, undefined, currentReviewPage, REVIEWS_PER_PAGE);
 
   const { movies: watchlistData, refetch: refetchWatchlist } = useWatchlist({
     movieId: movieId,
   });
 
-  const { removeMovie } = useRemoveFromWatchlist();
-  const { addMovie } = useAddToWatchlist();
+  const { removeMovie } = useRemoveFromWatchlist(movieId);
+  const { addMovie } = useAddToWatchlist(movieId);
 
   const [inWatchlist, setInWatchlist] = useState(false);
-
-  useEffect(() => {
-    console.log(movie);
-    if (movie) {
-      setInWatchlist(movie?.WatchlistEntry.length > 0);
-    }
-  }, [movie]);
 
   useEffect(() => {
     setInWatchlist(watchlistData?.length > 0);
@@ -104,17 +103,28 @@ export default function MovieDetails() {
     }
   }, [refetchWatchlist, username]);
 
-  const handleAddToWatchlist = () => {
+  const handleAddToWatchlist = async () => {
     if (movie != null) {
-      addMovie(movie.id);
-      setInWatchlist(true);
+      try {
+        await addMovie();
+
+        setInWatchlist(true);
+        setError(null);
+      } catch {
+        setError("Failed to add movie to watchlist");
+      }
     }
   };
 
-  const handleRemoveFromWatchlist = () => {
+  const handleRemoveFromWatchlist = async () => {
     if (movie != null) {
-      removeMovie(movie.id);
-      setInWatchlist(false);
+      try {
+        await removeMovie();
+        setInWatchlist(false);
+        setError(null);
+      } catch {
+        setError("Failed to remove movie from watchlist");
+      }
     }
   };
 
@@ -128,13 +138,13 @@ export default function MovieDetails() {
     };
 
     try {
-      const res = await addReview({ variables: data });
+      await addReview({ variables: data });
 
-      console.log("Review posted successfully:", res.data?.addReview);
       form.reset();
       refetchReviews();
-    } catch (error) {
-      console.error("Failed to post review:", error);
+      setError(null);
+    } catch {
+      setError("Failed to add review");
     }
   };
 
@@ -186,8 +196,14 @@ export default function MovieDetails() {
           </h1>
         </div>
       </Hero>
-
+      {/* Error Message if any */}
+      {error && (
+        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mx-auto mt-4 max-w-[600px] text-center">
+          <strong className="font-bold">{error}</strong>
+        </div>
+      )}
       {/* Movie Details Section */}
+
       <Hero className="container mx-auto px-4 py-8">
         <div className="flex flex-col md:flex-row md:space-x-8">
           {/* Movie Poster */}
@@ -275,7 +291,10 @@ export default function MovieDetails() {
               <div className="flex items-center my-4">
                 <LogsIcon className="w-5 h-5 mr-2" />
                 <span>
-                  <Link className="text-blue-600" to="/login?t=login">
+                  <Link
+                    className="text-blue-700 font-bold hover:text-blue-800 dark:text-blue-300"
+                    to="/login?t=login"
+                  >
                     Sign in
                   </Link>{" "}
                   to add to your watchlist
@@ -382,7 +401,7 @@ export default function MovieDetails() {
           <p className="mb-4" data-testid="movie-details-login-prompt">
             Please{" "}
             <Link
-              className="text-blue-500 font-bold hover:text-blue-600"
+              className="text-blue-700 font-bold hover:text-blue-800 dark:text-blue-300"
               to="/login?t=login"
             >
               sign in
@@ -406,11 +425,23 @@ export default function MovieDetails() {
                     review={review}
                     username={username}
                     refetch={refetchReviews}
+                    resetPage={() => setCurrentReviewPage(1)}
                   />
                 </li>
               ))}
             </ul>
           )}
+        </div>
+        <div className="mt-5">
+          <DiscoverPagination
+            totalPages={Math.ceil(totalReviews / REVIEWS_PER_PAGE)}
+            pageState={{ currentPage: currentReviewPage }}
+            setPagination={{
+              setPage: setCurrentReviewPage,
+              nextPage: () => setCurrentReviewPage(currentReviewPage + 1),
+              prevPage: () => setCurrentReviewPage(currentReviewPage - 1),
+            }}
+          />
         </div>
       </div>
     </div>
