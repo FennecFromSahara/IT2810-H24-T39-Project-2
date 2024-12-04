@@ -181,20 +181,9 @@ export default function MovieDetails() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section with Movie Title */}
-      <Hero
-        backgroundImage={movie.posterUrl}
-        className="h-[50vh] flex items-end md:pb-24"
-      >
-        <div className="container mx-auto px-4">
-          <h1
-            className="text-4xl md:text-6xl font-bold mb-4"
-            data-testid="movie-details-title"
-          >
-            {movie.title}
-          </h1>
-        </div>
-      </Hero>
+      {/* Hero Section */}
+      <Hero backgroundImage={movie.posterUrl} className="h-[50vh] bg-contain" />
+
       {/* Error Message if any */}
       {error && (
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mx-auto mt-4 max-w-[600px] text-center">

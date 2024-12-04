@@ -69,14 +69,8 @@ export default function ActorDetails() {
       {/* Hero Section */}
       <Hero
         backgroundImage={actor.imageurl || "/path/to/default-image.jpg"}
-        className="h-[50vh] flex items-end bg-gray-100 md:pb-24"
-      >
-        <div className="container mx-auto px-4">
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">
-            {actor.fullname}
-          </h1>
-        </div>
-      </Hero>
+        className="h-[50vh] bg-contain"
+      />
 
       {/* Main Content Section */}
       <div className="container mx-auto px-4 py-8">
