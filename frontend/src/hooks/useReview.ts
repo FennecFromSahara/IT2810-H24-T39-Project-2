@@ -95,6 +95,8 @@ interface GetReviewsVars {
  * Hook to fetch reviews.
  * @param movieId The id of the movie to fetch reviews for.
  * @param username The username of the user to fetch reviews for.
+ * @param page The page number.
+ * @param limit Reviews per page.
  * @returns The reviews data, loading state, any error encountered and a refetch function.
  */
 export const useReviews = (
