@@ -1,4 +1,4 @@
-import FeaturedMovie from "../components/hero-sections/FeaturedMovie";
+import FeaturedMovies from "../components/hero-sections/FeaturedMovies";
 import TopRatedMovies from "@/components/hero-sections/TopRatedMovies";
 import NewestMovies from "@/components/hero-sections/NewestMovies";
 import TopActors from "@/components/hero-sections/TopActors";
@@ -10,7 +10,8 @@ import { Separator } from "@/components/ui/separator";
 export default function Homepage() {
   return (
     <>
-      <FeaturedMovie />
+      <FeaturedMovies />
+      <Separator />
       <TopRatedMovies />
       <Separator />
       <TopRatedMovies genre="Action" />
