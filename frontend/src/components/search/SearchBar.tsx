@@ -124,7 +124,11 @@ export default function SearchBar({ testid = "navbar-search-input" }) {
                 <h3 className="mb-2 text-sm font-semibold uppercase">Movies</h3>
                 <ul>
                   {movies.map((movie) => (
-                    <li key={`movie-${movie.id}`} className="mb-2 last:mb-0" data-testid="navbar-search-movie-result">
+                    <li
+                      key={`movie-${movie.id}`}
+                      className="mb-2 last:mb-0"
+                      data-testid="navbar-search-movie-result"
+                    >
                       <Link
                         to={`/movies/${movie.id}`}
                         className="flex items-center p-2 transition-colors duration-200 rounded hover:bg-accent hover:text-accent-foreground"
@@ -152,7 +156,11 @@ export default function SearchBar({ testid = "navbar-search-input" }) {
                 <h3 className="mb-2 text-sm font-semibold uppercase">Actors</h3>
                 <ul>
                   {actors.map((actor) => (
-                    <li key={`actor-${actor.id}`} className="mb-2 last:mb-0" data-testid="navbar-search-actor-result">
+                    <li
+                      key={`actor-${actor.id}`}
+                      className="mb-2 last:mb-0"
+                      data-testid="navbar-search-actor-result"
+                    >
                       <Link
                         to={`/actors/${actor.id}`}
                         className="flex items-center p-2 transition-colors duration-200 rounded hover:bg-accent hover:text-accent-foreground"

@@ -42,8 +42,12 @@ describe("Homepage E2E Tests", () => {
     // Test the search bar
     cy.get('[data-testid="navbar-search-input"]').type("inters");
     cy.wait(400);
-    cy.get('[data-testid="navbar-search-movie-result"]').should("be.visible").contains("Interstellar");
-    cy.get('[data-testid="navbar-search-actor-result"]').should("be.visible").contains("Shelley Winters");
+    cy.get('[data-testid="navbar-search-movie-result"]')
+      .should("be.visible")
+      .contains("Interstellar");
+    cy.get('[data-testid="navbar-search-actor-result"]')
+      .should("be.visible")
+      .contains("Shelley Winters");
   });
 
   // Test 2: Display Featured Movie

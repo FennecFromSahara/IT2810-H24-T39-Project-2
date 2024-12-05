@@ -90,9 +90,11 @@ describe("Discover Actors E2E tests", () => {
         cy.contains("Italy").should("be.visible");
       });
     });
-    cy.get('[data-testid="actor-card-list-element"]').first().within(() => {
-      cy.contains("Alan Rickman").should("be.visible");
-    });
+    cy.get('[data-testid="actor-card-list-element"]')
+      .first()
+      .within(() => {
+        cy.contains("Alan Rickman").should("be.visible");
+      });
 
     // Reset the filters
     cy.get('[data-testid="reset-filter"]').click();
