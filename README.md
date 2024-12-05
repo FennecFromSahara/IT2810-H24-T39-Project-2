@@ -89,9 +89,6 @@ The website will be available at [localhost:5173](http://localhost:5173)
 
 To build frontend, run `npm run build`
 
-**If you dont want to host the backend locally**  
-You can use the hosted backend by changing `http://localhost:3001/graphql` in `frontend/src/lib/apollo/apolloClient.ts` to ``http://it2810-39.idi.ntnu.no:3001/graphql``
-
 ## Backend
 **If you want to run the backend locally**
 1. From the root, navigate to the `backend`-folder
