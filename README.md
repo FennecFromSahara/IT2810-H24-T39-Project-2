@@ -83,6 +83,16 @@ VITE_GOOGLE_CLIENT_ID=<your-own-clientid>
 The website will be available at [localhost:5173](http://localhost:5173)
 
 To build frontend, run `npm run build`
+## Testing
+We prioritized thorough testing to ensure the reliability and functionality of the application. Here's how we approached testing:
+1. Component Testing with Vitest:
+We used Vitest to test individual components and ensure they function as expected. To run the component tests run the following in your terminal while in the frontend folder.
+	`npm run test`
+	To check the test coverage for components, you can run the following command in the frontend folder:
+ `npx vitest run --coverage`
+	
+2. End-to-End (E2E) Testing with Cypress:
+We used Cypress for end-to-end testing to validate complete user flows, such as searching for movies, adding items to the watchlist, and navigating through the website. This helps ensure a user-friendly experience across the application.
 
 # Technologies
 ## Frontend
