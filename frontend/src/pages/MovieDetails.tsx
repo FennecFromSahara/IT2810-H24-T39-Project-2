@@ -181,9 +181,6 @@ export default function MovieDetails() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <Hero backgroundImage={movie.posterUrl} className="h-[50vh] bg-contain" />
-
       {/* Error Message if any */}
       {error && (
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mx-auto mt-4 max-w-[600px] text-center">
@@ -202,12 +199,12 @@ export default function MovieDetails() {
             data-testid="movie-details-poster"
           />
           <div className="mt-6 md:mt-0 md:w-2/3">
-            {/* Description Heading */}
+            {/* Title Heading */}
             <h2
               className="text-2xl font-semibold mb-4"
-              data-testid="movie-details-description-heading"
+              data-testid="movie-details-title"
             >
-              Description
+              {movie.title}
             </h2>
             {/* Plot */}
             <p className=" mb-6" data-testid="movie-details-plot">
@@ -251,6 +248,7 @@ export default function MovieDetails() {
                 {movie.duration ? `${movie.duration} minutes` : "N/A"}
               </span>
             </div>
+
             {/* Genres */}
             {movie.movieGenres.length > 0 && (
               <div
@@ -265,12 +263,14 @@ export default function MovieDetails() {
                 </span>
               </div>
             )}
+
             {/* Add to Watchlist Button */}
             {username ? (
               inWatchlist ? (
                 <Button
                   onClick={handleRemoveFromWatchlist}
                   className="w-full mt-3 md:w-auto"
+                  data-testid="movie-details-remove-watchlist"
                 >
                   <Minus className="mr-2 h-4 w-4" /> Remove from Watchlist
                 </Button>
@@ -278,6 +278,7 @@ export default function MovieDetails() {
                 <Button
                   onClick={handleAddToWatchlist}
                   className="w-full mt-3 md:w-auto"
+                  data-testid="movie-details-add-watchlist"
                 >
                   <Plus className="mr-2 h-4 w-4" /> Add to Watchlist
                 </Button>
@@ -294,6 +295,24 @@ export default function MovieDetails() {
                   </Link>{" "}
                   to add to your watchlist
                 </span>
+              </div>
+            )}
+            {/* Actors */}
+            {movie.movieActors.length > 0 && (
+              <div>
+                <h2 className="text-xl font-semibold mb-4">Actors</h2>
+                <ul className="list-disc list-inside">
+                  {movie.movieActors.map((movieactor) => (
+                    <li key={movieactor.actor.id}>
+                      <Link
+                        className="hover:underline text-blue-800"
+                        to={`/actors/${movieactor.actor.id}`}
+                      >
+                        {movieactor.actor.fullname}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
           </div>
@@ -326,7 +345,7 @@ export default function MovieDetails() {
                     control={form.control}
                     name="rating"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem data-testid="movie-details-rating-input">
                         <FormLabel htmlFor="rating">Rating</FormLabel>
                         <FormControl>
                           <div className="flex items-center space-x-1">
@@ -339,6 +358,7 @@ export default function MovieDetails() {
                                 <Star
                                   key={starValue}
                                   size={24}
+                                  data-testid={`movie-details-review-star-${starValue}`}
                                   className={`cursor-pointer fill-current transition-all ${isFilled ? "text-yellow-500" : "text-gray-400"}`}
                                   onClick={() =>
                                     form.setValue("rating", starValue)
@@ -407,9 +427,13 @@ export default function MovieDetails() {
 
         {/* List of Reviews */}
         <div data-testid="movie-details-reviews-list">
-          {reviewsLoading && <Loader2 />}
+          {reviewsLoading && (
+            <Loader2 data-testid="reviews-loading-indicator" />
+          )}
           {reviewsError && (
-            <p className="text-red-500">Error loading reviews.</p>
+            <p className="text-red-500" data-testid="reviews-error">
+              Error loading reviews.
+            </p>
           )}
           {reviewsData && (
             <ul className="space-y-6">

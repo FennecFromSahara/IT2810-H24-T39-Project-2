@@ -4,6 +4,7 @@ exports[`Footer > snapshot 1`] = `
 <DocumentFragment>
   <footer
     class="bg-background border-t py-8"
+    data-testid="footer"
   >
     <div
       class="container mx-auto px-4"

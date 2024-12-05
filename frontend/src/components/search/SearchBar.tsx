@@ -9,7 +9,7 @@ import { Input } from "../ui/input";
 /**
  * Search bar component to search for movies and actors
  */
-export default function SearchBar() {
+export default function SearchBar({ testid = "navbar-search-input" }) {
   const [searchInput, setSearchInput] = useState("");
   const debouncedSearchTerm = useDebounce(searchInput, 300);
 
@@ -75,12 +75,13 @@ export default function SearchBar() {
       <div className="relative">
         <Input
           type="search"
-          placeholder="Search movies or actors..."
+          placeholder="Search movies or actors"
           aria-label="Search movies or actors"
           className="w-full h-11 py-2 pl-10 pr-4 rounded-full"
           value={searchInput}
           onChange={handleSearchChange}
           onKeyUp={onSearch}
+          data-testid={testid}
         />
         <Search
           className="absolute left-3 top-1/2 transform -translate-y-1/2"
@@ -123,7 +124,11 @@ export default function SearchBar() {
                 <h3 className="mb-2 text-sm font-semibold uppercase">Movies</h3>
                 <ul>
                   {movies.map((movie) => (
-                    <li key={`movie-${movie.id}`} className="mb-2 last:mb-0">
+                    <li
+                      key={`movie-${movie.id}`}
+                      className="mb-2 last:mb-0"
+                      data-testid="navbar-search-movie-result"
+                    >
                       <Link
                         to={`/movies/${movie.id}`}
                         className="flex items-center p-2 transition-colors duration-200 rounded hover:bg-accent hover:text-accent-foreground"
@@ -151,7 +156,11 @@ export default function SearchBar() {
                 <h3 className="mb-2 text-sm font-semibold uppercase">Actors</h3>
                 <ul>
                   {actors.map((actor) => (
-                    <li key={`actor-${actor.id}`} className="mb-2 last:mb-0">
+                    <li
+                      key={`actor-${actor.id}`}
+                      className="mb-2 last:mb-0"
+                      data-testid="navbar-search-actor-result"
+                    >
                       <Link
                         to={`/actors/${actor.id}`}
                         className="flex items-center p-2 transition-colors duration-200 rounded hover:bg-accent hover:text-accent-foreground"

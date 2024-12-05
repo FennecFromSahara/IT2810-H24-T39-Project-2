@@ -76,6 +76,7 @@ export default function MovieSection() {
             <li
               key={movie.id}
               className="w-[45%] sm:w-[45%] md:w-[30%] lg:w-[23%] xl:w-[18%] 2xl:w-[15%]"
+              data-testid="movie-card-list-element"
             >
               <MovieCard movie={movie} />
             </li>

@@ -7,7 +7,8 @@ exports[`ActorCard Component > snapshot 1`] = `
     href="/actors/1"
   >
     <div
-      class="rounded-xl border bg-card text-card-foreground shadow overflow-hidden shadow-foreground/10 hover:shadow-foreground/10 dark:shadow-foreground/5 dark:hover:shadow-foreground/5 hover:shadow-lg transition-shadow duration-300"
+      class="rounded-xl border bg-card text-card-foreground shadow overflow-hidden shadow-foreground/10 hover:ring-1 hover:ring-muted-foreground hover:shadow-foreground/10 dark:shadow-foreground/5 dark:hover:shadow-foreground/5 hover:shadow-lg transition-shadow duration-300"
+      data-testid="actor-card"
     >
       <img
         alt="Tom cruise"

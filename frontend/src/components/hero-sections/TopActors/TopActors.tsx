@@ -22,7 +22,7 @@ const TopActors = () => {
 
   if (loading) {
     return (
-      <Hero data-testid="top-actors">
+      <Hero data-testid="top-actors-list">
         <h1 className="text-2xl md:text-4xl font-bold my-4">Top Actors</h1>
         <div data-testid="top-actors-loading">Loading...</div>
       </Hero>
@@ -31,7 +31,7 @@ const TopActors = () => {
 
   if (error || !actors) {
     return (
-      <Hero data-testid="top-actors">
+      <Hero data-testid="top-actors-list">
         <h1 className="text-2xl md:text-4xl font-bold my-4">Top Actors</h1>
         <div data-testid="top-actors-error">Error loading actors.</div>
       </Hero>
@@ -43,7 +43,7 @@ const TopActors = () => {
       <h1 className="text-2xl md:text-4xl font-bold my-4 ">Top Actors</h1>
 
       <Carousel className="w-full" opts={{ slidesToScroll: "auto" }}>
-        <CarouselContent className="-ml-2">
+        <CarouselContent className="-ml-2" data-testid="top-actors-list">
           {actors.map((actor) => (
             <CarouselItem
               key={actor.id}

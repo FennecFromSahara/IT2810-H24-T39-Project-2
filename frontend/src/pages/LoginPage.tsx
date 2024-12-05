@@ -1,4 +1,3 @@
-// LoginPage.tsx
 import { useState, useEffect } from "react";
 import {
   CardContent,
@@ -219,6 +218,7 @@ export default function LoginPage() {
                             isLogin ? "Enter your username" : "Enter username"
                           }
                           {...field}
+                          data-testid="login-username-input"
                         />
                       </FormControl>
                       <FormMessage />
@@ -243,6 +243,7 @@ export default function LoginPage() {
                               : "Enter password (Optional)"
                           }
                           {...field}
+                          data-testid="login-password-input"
                         />
                       </FormControl>
                       <FormMessage />
@@ -254,7 +255,11 @@ export default function LoginPage() {
             {/* Adjusted CardFooter */}
             <CardFooter className="flex flex-col items-center space-y-4 w-full">
               {/* Submit Button */}
-              <Button type="submit" className="w-full">
+              <Button
+                type="submit"
+                className="w-full"
+                data-testid="login-submit-button" // Changed from "movie-details-submit-review" to "login-submit-button"
+              >
                 {isLogin ? "Sign in" : "Create account"}
               </Button>
 

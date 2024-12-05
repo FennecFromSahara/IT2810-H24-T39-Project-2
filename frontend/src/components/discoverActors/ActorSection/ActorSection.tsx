@@ -68,6 +68,7 @@ export default function ActorSection() {
             <li
               key={actor.id}
               className="w-[45%] sm:w-[45%] md:w-[30%] lg:w-[23%] xl:w-[18%] 2xl:w-[15%]"
+              data-testid="actor-card-list-element"
             >
               <ActorCard actor={actor} />
             </li>

@@ -31,10 +31,11 @@ export default function NewestMovies() {
 
       {movies && (
         <Carousel className="w-full" opts={{ slidesToScroll: "auto" }}>
-          <CarouselContent className="-ml-2">
+          <CarouselContent className="-ml-2" data-testid="newest-movies-list">
             {movies.map((movie) => (
               <CarouselItem
                 key={movie.id}
+                data-testid="newest-movie-card"
                 className="pl-2 sm:basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5 2xl:basis-1/6"
               >
                 <div className="p-1">
