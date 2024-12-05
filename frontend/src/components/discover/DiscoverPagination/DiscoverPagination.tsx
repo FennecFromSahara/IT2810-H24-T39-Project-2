@@ -71,20 +71,22 @@ export default function DiscoverPagination({
   })();
 
   const isNextDisabled = currentPage === totalPages;
+  const isPrevDisabled = currentPage === 1;
 
   return (
     <section className="flex justify-center mb-5 items-center gap-5">
-      <Pagination>
+      <Pagination data-testid="pagination-component">
         <PaginationContent>
           {/* Previous button */}
-          <PaginationItem>
+          <PaginationItem data-testid="pagination-previous">
             <PaginationPrevious
               className={`${
-                currentPage === 1
+                isPrevDisabled
                   ? "cursor-default text-muted-foreground hover:bg-background hover:text-none"
                   : "cursor-pointer"
               }`}
-              onClick={!(currentPage === 1) ? handlePrevPage : undefined}
+              onClick={!isPrevDisabled ? handlePrevPage : undefined}
+              data-testid="pagination-previous-button"
             />
           </PaginationItem>
 
@@ -92,13 +94,15 @@ export default function DiscoverPagination({
           {visiblePages.map((page, index, array) => (
             <React.Fragment key={page}>
               {index > 0 && page > array[index - 1] + 1 && (
-                <PaginationItem>
+                <PaginationItem data-testid="pagination-ellipsis">
                   <PaginationEllipsis />
                 </PaginationItem>
               )}
-              <PaginationItem>
+              <PaginationItem data-testid={`pagination-page-${page}`}>
                 <PaginationLink
-                  className="cursor-pointer"
+                  className={`cursor-pointer ${
+                    page === currentPage ? "active" : ""
+                  }`}
                   onClick={() => {
                     if (page !== currentPage) {
                       setPage(page);
@@ -106,6 +110,8 @@ export default function DiscoverPagination({
                     }
                   }}
                   isActive={page === currentPage}
+                  data-testid={`pagination-link-${page}`}
+                  aria-current={page === currentPage ? "page" : undefined}
                 >
                   {page}
                 </PaginationLink>
@@ -114,7 +120,7 @@ export default function DiscoverPagination({
           ))}
 
           {/* Next button */}
-          <PaginationItem>
+          <PaginationItem data-testid="pagination-next">
             <PaginationNext
               className={`${
                 isNextDisabled
@@ -122,6 +128,7 @@ export default function DiscoverPagination({
                   : "cursor-pointer"
               }`}
               onClick={!isNextDisabled ? handleNextPage : undefined}
+              data-testid="pagination-next-button"
             />
           </PaginationItem>
         </PaginationContent>

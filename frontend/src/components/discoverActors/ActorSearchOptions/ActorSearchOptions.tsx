@@ -119,7 +119,10 @@ export default function ActorSearchOptions() {
               resetPage();
             }}
           >
-            <SelectTrigger className="w-full mt-2">
+            <SelectTrigger
+              className="w-full mt-2"
+              data-testid="sort-by-nationality"
+            >
               <SelectValue placeholder="Any" />
             </SelectTrigger>
             <SelectContent>
@@ -151,7 +154,7 @@ export default function ActorSearchOptions() {
             resetPage();
           }}
         >
-          <SelectTrigger className="w-full mt-2">
+          <SelectTrigger className="w-full mt-2" data-testid="sort-by-select">
             <SelectValue placeholder="None" />
           </SelectTrigger>
           <SelectContent>
@@ -170,7 +173,11 @@ export default function ActorSearchOptions() {
         </Select>
       </div>
       {/* Reset button */}
-      <Button className="m-5 gap-3 w-[100px] mx-auto" onClick={handleReset}>
+      <Button
+        className="m-5 gap-3 w-[100px] mx-auto"
+        onClick={handleReset}
+        data-testid="reset-filter"
+      >
         Reset
         <RotateCcw size={20} />
       </Button>

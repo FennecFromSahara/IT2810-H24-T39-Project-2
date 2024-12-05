@@ -28,7 +28,12 @@ export default function TopRatedMovies({ genre }: TopRatedMoviesProps) {
   });
 
   return (
-    <div data-testid="top-rated-movies" className="pb-4 mx-14">
+    <div
+      data-testid={
+        genre ? `top-rated-${genre.toLowerCase()}-movies` : "top-rated-movies"
+      }
+      className="pb-4 mx-14"
+    >
       <h1 className="text-2xl md:text-4xl font-bold my-4">
         Top Rated{genre ? ` ${genre}` : ""} Movies
       </h1>
@@ -40,19 +45,30 @@ export default function TopRatedMovies({ genre }: TopRatedMoviesProps) {
         </p>
       )}
 
-      <Carousel className="w-full" opts={{ slidesToScroll: "auto" }}>
+      <Carousel
+        className="w-full"
+        opts={{ slidesToScroll: "auto" }}
+        data-testid={
+          genre
+            ? `top-rated-${genre.toLowerCase()}-movies-list`
+            : "top-rated-movies-list"
+        }
+      >
         <CarouselContent className="-ml-2">
           {movies.map((movie) => (
             <CarouselItem
               key={movie.id}
               className="pl-2 sm:basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5 2xl:basis-1/6"
             >
-              <div className="p-1">
-                <MovieCard
-                  key={movie.id}
-                  movie={movie}
-                  data-testid="top-rated-movie-card"
-                />
+              <div
+                className="p-1"
+                data-testid={
+                  genre
+                    ? `top-rated-${genre.toLowerCase()}-movies-movie-card`
+                    : "top-rated-movies-movie-card"
+                }
+              >
+                <MovieCard key={movie.id} movie={movie} />
               </div>
             </CarouselItem>
           ))}

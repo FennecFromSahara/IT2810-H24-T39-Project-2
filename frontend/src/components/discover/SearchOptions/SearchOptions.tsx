@@ -125,6 +125,7 @@ export default function SearchOptions() {
                     toggleGenre(g.name);
                     resetPage();
                   }}
+                  data-testid={`genre-checkbox-${g.name}`}
                 />
                 <Label htmlFor={g.id}>{g.name}</Label>
               </div>
@@ -149,7 +150,7 @@ export default function SearchOptions() {
             resetPage();
           }}
         >
-          <SelectTrigger className="w-full mt-2">
+          <SelectTrigger data-testid="sort-by-select" className="w-full mt-2">
             <SelectValue placeholder="None" />
           </SelectTrigger>
           <SelectContent>

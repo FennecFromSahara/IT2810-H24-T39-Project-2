@@ -12,23 +12,10 @@ import { Button } from "../../ui/button";
 import { Review } from "@/lib/types";
 import { useState } from "react";
 
-interface MovieCardProps extends React.HTMLAttributes<HTMLAnchorElement> {
-  /**
-   * Review object containing review details
-   */
+interface ReviewCardProps extends React.HTMLAttributes<HTMLAnchorElement> {
   review: Review;
-  /**
-   * Username of the currently logged in user
-   */
   username: string;
-  /**
-   * Wether to render the title or username in the header
-   */
   header: "title" | "username";
-
-  /**
-   * Refetch function to refetch the reviews
-   */
   refetch: () => void;
   /**
    * Function to reset the page after deleting a review
@@ -50,7 +37,7 @@ export default function ReviewCard({
   header,
   refetch,
   resetPage,
-}: MovieCardProps) {
+}: ReviewCardProps) {
   const { deleteReview } = useDeleteReview();
 
   const [error, setError] = useState<string | null>(null);
@@ -117,6 +104,7 @@ export default function ReviewCard({
             size="icon"
             variant="destructive"
             className="h-8 w-8"
+            data-testid="movie-details-delete-review-button"
           >
             <Trash2 className="h-4 w-4" />
             <span className="sr-only">Delete review</span>
