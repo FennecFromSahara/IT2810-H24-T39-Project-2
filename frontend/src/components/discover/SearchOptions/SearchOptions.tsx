@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import useIMDBStore from "../../lib/store/IMDBStore";
+import useIMDBStore from "../../../lib/store/IMDBStore";
 import {
   Columns3,
   ArrowDownNarrowWide,
@@ -8,8 +8,8 @@ import {
 } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
 import { useGenres } from "@/hooks/useGenres";
-import { Checkbox } from "../ui/checkbox";
-import { Label } from "../ui/label";
+import { Checkbox } from "../../ui/checkbox";
+import { Label } from "../../ui/label";
 import {
   Select,
   SelectContent,
@@ -18,9 +18,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Button } from "../ui/button";
-import { Separator } from "../ui/separator";
+import { Button } from "../../ui/button";
+import { Separator } from "../../ui/separator";
 
+/**
+ * Component for filtering and sorting movies
+ */
 export default function SearchOptions() {
   const {
     searchParameters: { genres, sortby, startYear, endYear },
@@ -82,6 +85,7 @@ export default function SearchOptions() {
         </Label>
         <Slider
           id="yearRange"
+          data-testid="test-slider"
           defaultValue={[1900, currentYear]}
           min={1900}
           max={currentYear}
@@ -138,6 +142,7 @@ export default function SearchOptions() {
           Sort by
         </Label>
         <Select
+          data-testid="sortby-select"
           value={sortby}
           onValueChange={(value) => {
             setSortBy(value === "none" ? "" : value);

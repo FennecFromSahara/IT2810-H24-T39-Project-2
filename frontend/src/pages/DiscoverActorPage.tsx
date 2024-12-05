@@ -1,5 +1,5 @@
-import ActorSearchOptions from "../components/discoverActors/ActorSearchOptions";
-import ActorSection from "../components/discoverActors/ActorSection";
+import ActorSearchOptions from "../components/discoverActors/ActorSearchOptions/ActorSearchOptions";
+import ActorSection from "../components/discoverActors/ActorSection/ActorSection";
 
 import {
   Sheet,
@@ -16,6 +16,9 @@ import { Input } from "@/components/ui/input";
 import useIMDBStore from "@/lib/store/IMDBStore";
 import { useEffect, useState } from "react";
 
+/**
+ * Discover actors page with search options and a list of actors
+ */
 export default function DiscoverActorsPage() {
   const {
     actorSearchParameters: { name },

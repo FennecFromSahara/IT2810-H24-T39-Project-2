@@ -2,7 +2,17 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { Actor } from "@/lib/types";
 
-export default function ActorCard({ actor }: { actor: Actor }) {
+interface ActorCardProps {
+  /**
+   * Actor object containing actor details
+   */
+  actor: Actor;
+}
+
+/**
+ * Actor card component to display actor details
+ */
+export default function ActorCard({ actor }: ActorCardProps) {
   const formatBirthdate = (date: string) => {
     const d = new Date(date);
     return `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`;

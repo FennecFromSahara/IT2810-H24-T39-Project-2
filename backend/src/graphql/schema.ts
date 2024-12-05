@@ -93,6 +93,11 @@ export const typeDefs = gql`
     totalActors: Int!
   }
 
+  type ReviewResponse {
+    reviews: [Review!]!
+    totalReviews: Int!
+  }
+
   type AuthPayload {
     token: String!
     user: User!
@@ -135,7 +140,12 @@ export const typeDefs = gql`
     actor(id: Int!): Actor
 
     # Review queries
-    reviews(movieId: Int, username: String): [Review!]!
+    reviews(
+      movieId: Int
+      username: String
+      page: Int
+      limit: Int
+    ): ReviewResponse!
 
     # User queries
     validateUser(username: String!, password: String): User

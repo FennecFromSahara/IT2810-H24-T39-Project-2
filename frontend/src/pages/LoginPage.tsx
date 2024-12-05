@@ -59,6 +59,9 @@ interface GoogleTokenPayload {
   name: string;
 }
 
+/**
+ * Login page with a form to sign in or create an account
+ */
 export default function LoginPage() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),

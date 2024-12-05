@@ -9,6 +9,17 @@ interface Context {
 
 export const watchlistResolvers = {
   Mutation: {
+    /**
+     * Adds a movie to the authenticated user's watchlist.
+     *
+     * @param _ - Unused parent argument in GraphQL resolvers.
+     * @param args - Arguments containing data for the watchlist entry.
+     * @param args.data - Data required to add a movie to the watchlist.
+     * @param args.data.movieId - The ID of the movie to add to the watchlist.
+     * @param context - Context containing Prisma client and authenticated user info.
+     * @returns The newly created watchlist entry.
+     * @throws If the user is not authenticated or the operation fails.
+     */
     addMovieToWatchlist: async (
       _: unknown,
       args: {
@@ -50,6 +61,17 @@ export const watchlistResolvers = {
         throw new Error('Failed to add movie to watchlist');
       }
     },
+    /**
+     * Removes a movie from the authenticated user's watchlist.
+     *
+     * @param _ - Unused parent argument in GraphQL resolvers.
+     * @param args - Arguments containing data for the watchlist removal.
+     * @param args.data - Data required to remove a movie from the watchlist.
+     * @param args.data.movieId - The ID of the movie to remove from the watchlist.
+     * @param context - Context containing Prisma client and authenticated user info.
+     * @returns The result of the delete operation (number of rows affected).
+     * @throws If the user is not authenticated or the operation fails.
+     */
     removeMovieFromWatchlist: async (
       _: unknown,
       args: {
@@ -89,6 +111,18 @@ export const watchlistResolvers = {
     },
   },
   Query: {
+    /**
+     * Retrieves movies from the authenticated user's watchlist.
+     *
+     * @param _ - Unused parent argument in GraphQL resolvers.
+     * @param args - Arguments for pagination and optional filtering by movie ID.
+     * @param args.page - Page number for pagination.
+     * @param args.limit - Number of entries per page.
+     * @param args.movieId - Optional ID of a specific movie to filter by.
+     * @param context - Context containing Prisma client and authenticated user info.
+     * @returns An object containing the list of movies and the total count of movies in the watchlist.
+     * @throws If the user is not authenticated or the operation fails.
+     */
     getWatchlistMovies: async (
       _: unknown,
       args: {

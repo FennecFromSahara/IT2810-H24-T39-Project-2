@@ -4,10 +4,19 @@ import { Link } from "react-router-dom";
 import { Movie } from "@/lib/types";
 
 interface MovieCardProps extends React.HTMLAttributes<HTMLAnchorElement> {
+  /**
+   * Movie object containing movie details
+   */
   movie: Movie;
+  /**
+   * Test id for the movie card
+   */
   "data-testid"?: string;
 }
 
+/**
+ * Movie card component to display movie details
+ */
 export default function MovieCard({ movie, ...rest }: MovieCardProps) {
   return (
     <Link to={`/movies/${movie.id}`} className="block" {...rest}>
@@ -22,9 +31,9 @@ export default function MovieCard({ movie, ...rest }: MovieCardProps) {
         {/* Movie Details */}
         <div className="p-4 flex-1 flex flex-col">
           {/* Title */}
-          <h3 className="font-semibold text-lg mb-2 line-clamp-1">
+          <h2 className="font-semibold text-lg mb-2 line-clamp-1">
             {movie.title}
-          </h3>
+          </h2>
           {/* Rating */}
           <div className="flex items-center text-yellow-500 mb-2">
             <Star className="fill-current w-5 h-5" />
