@@ -1,10 +1,9 @@
 /**
  * This file contains E2E tests for the Discover actors page of the application (http://localhost:5173/project2/#/discoverActors)
  * It tests the following scenarios:
- * 1. Load the discover actors page successfully
- * 2. Pagination
- * 3. Search for an actor
- * 4. Filter actors
+ * 1. Pagination
+ * 2. Search for an actor
+ * 3. Filter actors
  */
 
 describe("Discover Actors E2E tests", () => {
@@ -16,10 +15,7 @@ describe("Discover Actors E2E tests", () => {
     cy.visit("/#/discoverActors");
   });
 
-  // Test 1: Load the discover actors page successfully
-  it("should load the discover actors page successfully", () => {});
-
-  // Test 2: Pagination
+  // Test 1: Pagination
   it("should navigate through pagination", () => {
     // Ensure the pagination component is visible
     cy.get('[data-testid="pagination-component"]').should("be.visible");
@@ -60,7 +56,7 @@ describe("Discover Actors E2E tests", () => {
       .and("have.attr", "aria-current", "page");
   });
 
-  // Test 3: Search for a specific actor
+  // Test 2: Search for a specific actor
   it("should search for a specific actor", () => {
     // Search for "Leonardo DiCaprio" and wait for the results to load
     cy.get('[data-testid="search-input"]').type("Leonardo DiCaprio");
@@ -75,7 +71,7 @@ describe("Discover Actors E2E tests", () => {
     });
   });
 
-  // Test 4: Filter actors by nationality and birthdate
+  // Test 3: Filter actors by nationality and birthdate
   it("should filter actors by nationality, birthdate, and sort by criteria", () => {
     // Click on the filter button
     cy.get('[data-testid="filter-button"]').click();
