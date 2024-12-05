@@ -13,11 +13,6 @@ interface ActorCardProps {
  * Actor card component to display actor details
  */
 export default function ActorCard({ actor }: ActorCardProps) {
-  const formatBirthdate = (date: string) => {
-    const d = new Date(date);
-    return `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`;
-  };
-
   return (
     <Link to={`/actors/${actor.id}`} className="block">
       <Card className="overflow-hidden shadow-foreground/10 hover:shadow-foreground/10 dark:shadow-foreground/5 dark:hover:shadow-foreground/5 hover:shadow-lg transition-shadow duration-300">
@@ -32,7 +27,14 @@ export default function ActorCard({ actor }: ActorCardProps) {
         <CardContent>
           <p className="text-sm text-muted-foreground">{actor.Country.name}</p>
           <p className="text-sm text-muted-foreground">
-            Born: {formatBirthdate(actor.birthdate)}
+            Born:{" "}
+            {new Date(actor.birthdate)
+              .toLocaleDateString("en-GB", {
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+              })
+              .replace(/\//g, ".")}
           </p>
         </CardContent>
       </Card>

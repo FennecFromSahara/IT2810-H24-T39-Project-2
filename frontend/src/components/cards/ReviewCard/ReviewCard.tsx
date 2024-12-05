@@ -109,7 +109,13 @@ export default function ReviewCard({
           className="text-sm text-muted-foreground mt-2"
           data-testid="movie-details-review-date"
         >
-          {new Date(review.reviewDate).toLocaleDateString()}
+          {new Date(review.reviewDate)
+            .toLocaleDateString("en-GB", {
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit",
+            })
+            .replace(/\//g, ".")}
         </p>
         {review.user.username === username && (
           <Button

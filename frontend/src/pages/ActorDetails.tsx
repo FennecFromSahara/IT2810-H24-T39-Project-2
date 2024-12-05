@@ -58,12 +58,6 @@ export default function ActorDetails() {
     );
   }
 
-  // Format birth date
-  const birthDate = new Date(actor.birthdate || "");
-  const formattedDate = isNaN(birthDate.getTime())
-    ? "Unknown"
-    : birthDate.toLocaleDateString();
-
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
@@ -86,7 +80,16 @@ export default function ActorDetails() {
 
             <div className="flex items-center mb-4">
               <Calendar className="w-5 h-5 mr-2" />
-              <span>Birth Date: {formattedDate}</span>
+              <span>
+                Birth Date:{" "}
+                {new Date(actor.birthdate)
+                  .toLocaleDateString("en-GB", {
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit",
+                  })
+                  .replace(/\//g, ".")}
+              </span>
             </div>
             <div className="flex items-center mb-4">
               <Star className="w-5 h-5 fill-current text-yellow-500 mr-2" />
