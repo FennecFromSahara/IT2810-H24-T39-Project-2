@@ -68,7 +68,7 @@ describe("Homepage E2E Tests", () => {
     // Check that the correct number of movie cards are present
     cy.get(`[data-testid="${sectionTestId}-movie-card"]`).should(
       "have.length",
-      10,
+      24,
     );
   });
 
@@ -90,12 +90,12 @@ describe("Homepage E2E Tests", () => {
     cy.contains(`Top Rated ${genre} Movies`).should("be.visible");
 
     // Verify the movies list is visible
-    cy.get(`[data-testid="${sectionTestId}-list"]`).should("be.visible");
+    cy.get(`[data-testid="${sectionTestId}"]`).should("be.visible");
 
     // Check that the correct number of movie cards are present
     cy.get(`[data-testid="${sectionTestId}-movie-card"]`).should(
       "have.length",
-      10,
+      24,
     );
   });
 
@@ -122,7 +122,7 @@ describe("Homepage E2E Tests", () => {
     // Check that the correct number of movie cards are present
     cy.get(`[data-testid="${sectionTestId}-movie-card"]`).should(
       "have.length",
-      10,
+      24,
     );
   });
 
@@ -144,7 +144,7 @@ describe("Homepage E2E Tests", () => {
     cy.get('[data-testid="newest-movies-list"]').should("be.visible");
 
     // Check that the correct number of movie cards are present
-    cy.get('[data-testid="newest-movie-card"]').should("have.length", 10);
+    cy.get('[data-testid="newest-movie-card"]').should("have.length", 24);
   });
 
   // Test 7: Display the Top Actors Section
@@ -165,6 +165,6 @@ describe("Homepage E2E Tests", () => {
     cy.get('[data-testid="top-actors-list"]').should("be.visible");
 
     // Check that the correct number of actor cards are present
-    cy.get('[data-testid="actor-card"]').should("have.length", 10);
+    cy.get('[data-testid="actor-card"]').should("have.length", 24);
   });
 });

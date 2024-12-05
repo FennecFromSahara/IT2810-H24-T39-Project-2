@@ -39,11 +39,6 @@ describe("Movie Details Page E2E Tests", () => {
     // Verify the movie poster is visible
     cy.get('[data-testid="movie-details-poster"]').should("be.visible");
 
-    // Verify the description heading
-    cy.get('[data-testid="movie-details-description-heading"]')
-      .should("be.visible")
-      .and("contain", "Description");
-
     // Verify the movie plot is visible and not empty
     cy.get('[data-testid="movie-details-plot"]')
       .should("be.visible")

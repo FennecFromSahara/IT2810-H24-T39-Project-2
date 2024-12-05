@@ -199,12 +199,12 @@ export default function MovieDetails() {
             data-testid="movie-details-poster"
           />
           <div className="mt-6 md:mt-0 md:w-2/3">
-            {/* Description Heading */}
+            {/* Title Heading */}
             <h2
               className="text-2xl font-semibold mb-4"
-              data-testid="movie-details-description-heading"
+              data-testid="movie-details-title"
             >
-              Description
+              {movie.title}
             </h2>
             {/* Plot */}
             <p className=" mb-6" data-testid="movie-details-plot">

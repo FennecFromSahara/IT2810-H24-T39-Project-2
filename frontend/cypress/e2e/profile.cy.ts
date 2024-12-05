@@ -37,27 +37,25 @@ describe("Profile E2E tests", () => {
     cy.get('[data-testid="reviews-section"]').should("be.visible");
     cy.get('[data-testid="reviews-list"]').should("have.length.greaterThan", 0);
   });
-  -(
-    // Test 3: Sign out
-    it("should allow the user to sign out", () => {
-      // Click the "Sign Out" button in the navbar
-      cy.get('[data-testid="navbar-signout-button"]').click();
+  // Test 3: Sign out
+  it("should allow the user to sign out", () => {
+    // Click the "Sign Out" button in the navbar
+    cy.get('[data-testid="navbar-signout-button"]').click();
 
-      // Username should not be visible
-      cy.get('[data-testid="displayed-username"]').should("not.exist");
+    // Username should not be visible
+    cy.get('[data-testid="displayed-username"]').should("not.exist");
 
-      // "Sign Out" button should not be visible
-      cy.get('[data-testid="navbar-signout-button"]').should("not.exist");
+    // "Sign Out" button should not be visible
+    cy.get('[data-testid="navbar-signout-button"]').should("not.exist");
 
-      // "Sign in" button should be visible
-      cy.get('[data-testid="login-button"]')
-        .should("be.visible")
-        .and("contain", "Sign in");
+    // "Sign in" button should be visible
+    cy.get('[data-testid="login-button"]')
+      .should("be.visible")
+      .and("contain", "Sign in");
 
-      // Verify that the text on the page is correct
-      cy.get('[data-testid="sign-in-prompt"]')
-        .should("be.visible")
-        .and("contain", "Please sign in");
-    })
-  );
+    // Verify that the text on the page is correct
+    cy.get('[data-testid="sign-in-prompt"]')
+      .should("be.visible")
+      .and("contain", "Please sign in");
+  });
 });
