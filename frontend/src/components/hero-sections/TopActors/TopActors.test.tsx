@@ -3,7 +3,7 @@ import { vi, MockedFunction } from "vitest";
 import "@testing-library/jest-dom";
 import TopActors from "@/components/hero-sections/TopActors/TopActors";
 import { useActors } from "@/hooks/useActors";
-import useResponsiveLimit from "@/hooks/useResponsiveLimit";
+
 import { Actor } from "@/lib/types";
 import { ApolloError } from "@apollo/client";
 
@@ -12,7 +12,20 @@ vi.mock("@/components/cards/ActorCard/ActorCard", () => ({
 }));
 
 vi.mock("@/hooks/useActors");
-vi.mock("@/hooks/useResponsiveLimit");
+
+vi.mock("@/components/ui/carousel", () => ({
+  Carousel: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  CarouselContent: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  CarouselItem: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  CarouselPrevious: () => <button>Previous</button>,
+  CarouselNext: () => <button>Next</button>,
+}));
 
 describe("TopActors", () => {
   beforeEach(() => {
@@ -76,10 +89,6 @@ describe("TopActors", () => {
       error: undefined,
     });
 
-    (
-      useResponsiveLimit as MockedFunction<typeof useResponsiveLimit>
-    ).mockReturnValue(10);
-
     render(<TopActors />);
 
     const actorCards = screen.getAllByText("ActorCard");
@@ -114,10 +123,6 @@ describe("TopActors", () => {
       loading: false,
       error: undefined,
     });
-
-    (
-      useResponsiveLimit as MockedFunction<typeof useResponsiveLimit>
-    ).mockReturnValue(10);
 
     render(<TopActors />);
 

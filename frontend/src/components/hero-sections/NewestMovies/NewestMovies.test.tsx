@@ -3,15 +3,28 @@ import { vi, MockedFunction } from "vitest";
 import "@testing-library/jest-dom";
 import NewestMovies from "@/components/hero-sections/NewestMovies/NewestMovies";
 import { useMovies } from "@/hooks/useMovies";
-import useResponsiveLimit from "@/hooks/useResponsiveLimit";
+
 import { ApolloError } from "@apollo/client";
 
 vi.mock("@/components/cards/MovieCard/MovieCard", () => ({
   default: vi.fn(() => <div>MovieCard</div>),
 }));
 
+vi.mock("@/components/ui/carousel", () => ({
+  Carousel: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  CarouselContent: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  CarouselItem: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  CarouselPrevious: () => <button>Previous</button>,
+  CarouselNext: () => <button>Next</button>,
+}));
+
 vi.mock("@/hooks/useMovies");
-vi.mock("@/hooks/useResponsiveLimit");
 
 describe("NewestMovies", () => {
   beforeEach(() => {
@@ -26,9 +39,9 @@ describe("NewestMovies", () => {
       error: undefined,
     });
 
-    render(<NewestMovies />);
-
-    expect(screen.getByTestId("newest-movies-loading")).toBeInTheDocument();
+    const r = render(<NewestMovies />);
+    console.log(r.container.innerHTML);
+    expect(screen.getByText("Loading...")).toBeInTheDocument();
   });
 
   it("renders error message when theres an error", async () => {
@@ -60,6 +73,18 @@ describe("NewestMovies", () => {
         genre: "Comedy",
         releaseYear: new Date("2020-01-01"),
       },
+      {
+        id: 3,
+        title: "Movie 3",
+        genre: "Drama",
+        releaseYear: new Date("2020-01-01"),
+      },
+      {
+        id: 4,
+        title: "Movie 4",
+        genre: "Action",
+        releaseYear: new Date("2020-01-01"),
+      },
     ];
 
     (useMovies as MockedFunction<typeof useMovies>).mockReturnValue({
@@ -68,10 +93,6 @@ describe("NewestMovies", () => {
       loading: false,
       error: undefined,
     });
-
-    (
-      useResponsiveLimit as MockedFunction<typeof useResponsiveLimit>
-    ).mockReturnValue(10);
 
     render(<NewestMovies />);
 
@@ -93,6 +114,18 @@ describe("NewestMovies", () => {
         genre: "Comedy",
         releaseYear: new Date("2020-01-01"),
       },
+      {
+        id: 3,
+        title: "Movie 3",
+        genre: "Drama",
+        releaseYear: new Date("2020-01-01"),
+      },
+      {
+        id: 4,
+        title: "Movie 4",
+        genre: "Action",
+        releaseYear: new Date("2020-01-01"),
+      },
     ];
 
     (useMovies as MockedFunction<typeof useMovies>).mockReturnValue({
@@ -101,10 +134,6 @@ describe("NewestMovies", () => {
       loading: false,
       error: undefined,
     });
-
-    (
-      useResponsiveLimit as MockedFunction<typeof useResponsiveLimit>
-    ).mockReturnValue(10);
 
     render(<NewestMovies />);
 

@@ -3,7 +3,6 @@ import { vi, MockedFunction } from "vitest";
 import "@testing-library/jest-dom";
 import TopRatedMovies from "@/components/hero-sections/TopRatedMovies/TopRatedMovies";
 import { useMovies } from "@/hooks/useMovies";
-import useResponsiveLimit from "@/hooks/useResponsiveLimit";
 import { ApolloError } from "@apollo/client";
 
 vi.mock("@/components/cards/MovieCard/MovieCard", () => ({
@@ -11,7 +10,20 @@ vi.mock("@/components/cards/MovieCard/MovieCard", () => ({
 }));
 
 vi.mock("@/hooks/useMovies");
-vi.mock("@/hooks/useResponsiveLimit");
+
+vi.mock("@/components/ui/carousel", () => ({
+  Carousel: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  CarouselContent: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  CarouselItem: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  CarouselPrevious: () => <button>Previous</button>,
+  CarouselNext: () => <button>Next</button>,
+}));
 
 describe("TopRatedMovies", () => {
   beforeEach(() => {
@@ -96,10 +108,6 @@ describe("TopRatedMovies", () => {
       error: undefined,
     });
 
-    (
-      useResponsiveLimit as MockedFunction<typeof useResponsiveLimit>
-    ).mockReturnValue(10);
-
     render(<TopRatedMovies genre="Action" />);
 
     expect(screen.getByText("Top Rated Action Movies")).toBeInTheDocument();
@@ -127,10 +135,6 @@ describe("TopRatedMovies", () => {
       loading: false,
       error: undefined,
     });
-
-    (
-      useResponsiveLimit as MockedFunction<typeof useResponsiveLimit>
-    ).mockReturnValue(10);
 
     render(<TopRatedMovies />);
 
