@@ -289,6 +289,24 @@ export default function MovieDetails() {
                 </span>
               </div>
             )}
+            {/* Actors */}
+            {movie.movieActors.length > 0 && (
+              <div>
+                <h2 className="text-xl font-semibold mb-4">Actors</h2>
+                <ul className="list-disc list-inside">
+                  {movie.movieActors.map((movieactor) => (
+                    <li key={movieactor.actor.id}>
+                      <Link
+                        className="hover:underline text-blue-800"
+                        to={`/actors/${movieactor.actor.id}`}
+                      >
+                        {movieactor.actor.fullname}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </Hero>
