@@ -53,12 +53,13 @@ exports[`ReviewCard Component > snapshot 1`] = `
     <div
       class="flex items-center p-6 pt-0 justify-between"
     >
-      <p
+      <time
         class="text-sm text-muted-foreground mt-2"
         data-testid="movie-details-review-date"
+        datetime="2023-10-25T00:00:00.000Z"
       >
         25.10.2023
-      </p>
+      </time>
       <button
         class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 h-8 w-8"
       >

@@ -31,11 +31,12 @@ exports[`ActorCard Component > snapshot 1`] = `
         >
           Germany
         </p>
-        <p
+        <time
           class="text-sm text-muted-foreground"
+          datetime="1933-07-24T00:00:00.000Z"
         >
           Born: 24.07.1933
-        </p>
+        </time>
       </div>
     </div>
   </a>
