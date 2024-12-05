@@ -10,7 +10,7 @@ import { Separator } from "@/components/ui/separator";
 export default function Homepage() {
   return (
     <>
-      <FeaturedMovies />
+      <FeaturedMovie />
       <Separator />
       <TopRatedMovies />
       <Separator />

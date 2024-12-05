@@ -1,7 +1,13 @@
-import Hero from "@/components/layout/Hero";
 import MovieCard from "@/components/cards/MovieCard/MovieCard";
 import { useMovies } from "@/hooks/useMovies";
-import useResponsiveLimit from "@/hooks/useResponsiveLimit";
+
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 interface TopRatedMoviesProps {
   /**
@@ -13,21 +19,18 @@ interface TopRatedMoviesProps {
 /**
  * Component to display the top rated movies.
  */
-export default function TopRatedMovies(props: TopRatedMoviesProps) {
-  // Get the number of movies to display based on the window width
-  const limit = useResponsiveLimit();
-
+export default function TopRatedMovies({ genre }: TopRatedMoviesProps) {
   const { movies, loading, error } = useMovies({
-    limit: limit,
+    limit: 24,
     sortBy: "imdbRating",
     sortOrder: "desc",
-    genres: props.genre ? [props.genre] : undefined,
+    genres: genre ? [genre] : undefined,
   });
 
   return (
-    <Hero data-testid="top-rated-movies">
+    <div data-testid="top-rated-movies" className="pb-4 mx-14">
       <h1 className="text-2xl md:text-4xl font-bold my-4">
-        Top Rated{props.genre ? ` ${props.genre}` : ""} Movies
+        Top Rated{genre ? ` ${genre}` : ""} Movies
       </h1>
 
       {loading && <p data-testid="top-rated-movies-loading">Loading...</p>}
@@ -36,18 +39,27 @@ export default function TopRatedMovies(props: TopRatedMoviesProps) {
           Error loading movies: {error.message}
         </p>
       )}
-      <div
-        className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-4 py-4"
-        data-testid="top-rated-movies-list"
-      >
-        {movies.map((movie) => (
-          <MovieCard
-            key={movie.id}
-            movie={movie}
-            data-testid="top-rated-movie-card"
-          />
-        ))}
-      </div>
-    </Hero>
+
+      <Carousel className="w-full" opts={{ slidesToScroll: "auto" }}>
+        <CarouselContent className="-ml-2">
+          {movies.map((movie) => (
+            <CarouselItem
+              key={movie.id}
+              className="pl-2 sm:basis-1/2 md:basis-1/3 lg:basis-1/4 xl:basis-1/5 2xl:basis-1/6"
+            >
+              <div className="p-1">
+                <MovieCard
+                  key={movie.id}
+                  movie={movie}
+                  data-testid="top-rated-movie-card"
+                />
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious />
+        <CarouselNext />
+      </Carousel>
+    </div>
   );
 }
