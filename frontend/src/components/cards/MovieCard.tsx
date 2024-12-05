@@ -10,7 +10,12 @@ interface MovieCardProps extends React.HTMLAttributes<HTMLAnchorElement> {
 
 export default function MovieCard({ movie, ...rest }: MovieCardProps) {
   return (
-    <Link to={`/movies/${movie.id}`} className="block" {...rest}>
+    <Link
+      to={`/movies/${movie.id}`}
+      className="block"
+      {...rest}
+      data-testid="movie-item"
+    >
       <Card className="overflow-hidden shadow-foreground/10 hover:shadow-foreground/10 dark:shadow-foreground/5 dark:hover:shadow-foreground/5 hover:shadow-lg transition-shadow duration-300">
         {/* Poster Image */}
         <img
@@ -26,7 +31,10 @@ export default function MovieCard({ movie, ...rest }: MovieCardProps) {
             {movie.title}
           </h2>
           {/* Rating */}
-          <div className="flex items-center text-yellow-500 mb-2">
+          <div
+            className="flex items-center text-yellow-500 mb-2"
+            data-testid="movie-item-rating"
+          >
             <Star className="fill-current w-5 h-5" />
             <span className="ml-1 text-muted-foreground ">
               {movie.imdbRating}/10
@@ -37,7 +45,7 @@ export default function MovieCard({ movie, ...rest }: MovieCardProps) {
           {movie.releaseYear ? (
             <div className="flex items-center text-muted-foreground">
               <Calendar className="w-4 h-4 mr-1" />
-              <span>
+              <span data-testid="movie-item-releaseYear">
                 {new Date(movie.releaseYear)
                   .toLocaleDateString("en-GB", {
                     year: "numeric",

@@ -82,6 +82,7 @@ export default function SearchOptions() {
         </Label>
         <Slider
           id="yearRange"
+          data-testid="year-range-slider"
           defaultValue={[1900, currentYear]}
           min={1900}
           max={currentYear}
@@ -116,6 +117,7 @@ export default function SearchOptions() {
               <div className="flex items-center gap-1" key={g.id}>
                 <Checkbox
                   id={g.id}
+                  data-testid={`genre-checkbox-${g.name}`}
                   checked={genres.includes(g.name)}
                   onCheckedChange={() => {
                     toggleGenre(g.name);
@@ -144,13 +146,13 @@ export default function SearchOptions() {
             resetPage();
           }}
         >
-          <SelectTrigger className="w-full mt-2">
-            <SelectValue placeholder="None" />
+          <SelectTrigger className="w-full mt-2" data-testid="sort-by-select">
+            <SelectValue placeholder="Featured" />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              <SelectItem value="none">None</SelectItem>
-              <SelectItem value="+imdbRating">Worst rating</SelectItem>
+              <SelectItem value="none">Featured</SelectItem>
+              <SelectItem value="+imdbRating" data-testid="sort-by-worst">Worst rating</SelectItem>
               <SelectItem value="-imdbRating">Best rating</SelectItem>
               <SelectItem value="+releaseYear">Oldest</SelectItem>
               <SelectItem value="-releaseYear">Newest</SelectItem>
@@ -160,7 +162,11 @@ export default function SearchOptions() {
       </div>
 
       {/* Reset button */}
-      <Button className="m-5 gap-3 w-[100px] mx-auto" onClick={handleReset}>
+      <Button
+        className="m-5 gap-3 w-[100px] mx-auto"
+        onClick={handleReset}
+        data-testid="reset-filters-button"
+      >
         Reset
         <RotateCcw size={20} />
       </Button>

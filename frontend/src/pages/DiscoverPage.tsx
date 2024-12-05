@@ -1,3 +1,6 @@
+import { useState, useEffect } from "react";
+import { useDebounce } from "@/hooks/useDebounce";
+
 import SearchOptions from "../components/discover/SearchOptions";
 import MovieSection from "../components/discover/MovieSection";
 import {
@@ -12,7 +15,6 @@ import { Button } from "@/components/ui/button";
 import { SlidersHorizontal } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import useIMDBStore from "@/lib/store/IMDBStore";
-import { useEffect, useState } from "react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function DiscoverPage() {
@@ -22,29 +24,26 @@ export default function DiscoverPage() {
     setDiscoverPagination: { resetPage },
   } = useIMDBStore();
 
-  const [debouncedTitle, setDebouncedTitle] = useState(title);
+  const [titleInput, setTitleInput] = useState(title);
+  const debouncedTitle = useDebounce(titleInput, 300);
 
-  // Effect to debounce title search
+  // Effect to update the store when debouncedTitle changes
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setTitle(debouncedTitle);
-      resetPage();
-    }, 300);
-
-    return () => clearTimeout(timer);
+    setTitle(debouncedTitle);
+    resetPage();
   }, [debouncedTitle, setTitle, resetPage]);
 
   return (
     <>
-      <h1 className="text-4xl text-center m-10 mx-auto">Discover movies</h1>
+      <h1 className="text-4xl text-center m-10 mx-auto">Discover Movies</h1>
       <div className="flex m-4 gap-2 justify-center">
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline">
+            <Button variant="outline" data-testid="filter-button">
               <SlidersHorizontal /> Filters
             </Button>
           </SheetTrigger>
-          <SheetContent side={"left"}>
+          <SheetContent side="left">
             {/* Scroll area for smaller screens */}
             <ScrollArea className="h-full">
               <SheetHeader>
@@ -62,8 +61,9 @@ export default function DiscoverPage() {
           type="search"
           placeholder="Search movies"
           className="w-1/2"
-          onChange={(e) => setDebouncedTitle(e.currentTarget.value)}
-          value={debouncedTitle}
+          onChange={(e) => setTitleInput(e.currentTarget.value)}
+          value={titleInput}
+          data-testid="search-input"
         />
       </div>
 
