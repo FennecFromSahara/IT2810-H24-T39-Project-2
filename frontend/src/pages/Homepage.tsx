@@ -11,6 +11,7 @@ export default function Homepage() {
   return (
     <>
       <FeaturedMovie />
+      <Separator />
       <TopRatedMovies />
       <Separator />
       <TopRatedMovies genre="Action" />

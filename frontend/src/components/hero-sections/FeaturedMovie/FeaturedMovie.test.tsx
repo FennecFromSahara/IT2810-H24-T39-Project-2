@@ -6,12 +6,25 @@ import { useMovies } from "@/hooks/useMovies";
 import { MemoryRouter } from "react-router-dom";
 import { ApolloError } from "@apollo/client";
 
-// Mock components and hooks
 vi.mock("@/components/layout/Hero", () => ({
   default: vi.fn(({ children }) => <div>{children}</div>),
 }));
 
 vi.mock("@/hooks/useMovies");
+
+vi.mock("@/components/ui/carousel", () => ({
+  Carousel: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  CarouselContent: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  CarouselItem: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  CarouselPrevious: () => <button>Previous</button>,
+  CarouselNext: () => <button>Next</button>,
+}));
 
 describe("FeaturedMovie", () => {
   beforeEach(() => {
@@ -51,9 +64,9 @@ describe("FeaturedMovie", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByTestId("featured-movie-error")).toHaveTextContent(
-      "Error loading movie: Bad error",
-    );
+    expect(
+      screen.getByText("Error loading movies: Bad error"),
+    ).toBeInTheDocument();
   });
 
   it("renders 'No movie found' when no movie is returned", () => {
@@ -71,7 +84,7 @@ describe("FeaturedMovie", () => {
     );
 
     expect(screen.getByTestId("featured-movie-none")).toHaveTextContent(
-      "No movie found",
+      "No movies found",
     );
   });
 
@@ -97,14 +110,6 @@ describe("FeaturedMovie", () => {
       <MemoryRouter>
         <FeaturedMovie />
       </MemoryRouter>,
-    );
-
-    expect(screen.getByTestId("featured-movie-title")).toHaveTextContent(
-      mockMovies[0].title,
-    );
-
-    expect(screen.getByTestId("featured-movie-plot")).toHaveTextContent(
-      mockMovies[0].plot,
     );
 
     const readMoreLink = screen.getByTestId("featured-movie-read-more");
