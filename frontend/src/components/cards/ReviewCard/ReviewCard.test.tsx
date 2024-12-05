@@ -60,9 +60,7 @@ describe("ReviewCard Component", () => {
     expect(
       screen.getByText("Amazing movie with great performances."),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(new Date("10-25-2023").toLocaleDateString()),
-    ).toBeInTheDocument();
+    expect(screen.getByText("25.10.2023")).toBeInTheDocument();
   });
 
   it("renders review details correctly with username header", () => {

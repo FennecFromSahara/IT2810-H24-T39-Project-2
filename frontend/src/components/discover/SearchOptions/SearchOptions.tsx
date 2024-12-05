@@ -105,19 +105,22 @@ export default function SearchOptions() {
 
       {/* Genre */}
       <div className="m-2">
-        <Label className="flex gap-2 items-center text-base pb-4">
+        <Label
+          htmlFor="genres"
+          className="flex gap-2 items-center text-base pb-4"
+        >
           <Columns3 size={20} className="inline" />
           Genres
         </Label>
 
-        <div className="grid grid-cols-2 gap-2 ">
-          {genresLoading ? (
-            <p>Loading genres...</p>
-          ) : genresError ? (
-            <p>Error loading genres</p>
-          ) : (
-            fetchedGenres.map((g) => (
-              <div className="flex items-center gap-1" key={g.id}>
+        {genresLoading ? (
+          <p>Loading genres...</p>
+        ) : genresError ? (
+          <p>Error loading genres</p>
+        ) : (
+          <ul id="genres" className="grid grid-cols-2 gap-2 ">
+            {fetchedGenres.map((g) => (
+              <li className="flex items-center gap-1" key={g.id}>
                 <Checkbox
                   id={g.id}
                   checked={genres.includes(g.name)}
@@ -128,10 +131,10 @@ export default function SearchOptions() {
                   data-testid={`genre-checkbox-${g.name}`}
                 />
                 <Label htmlFor={g.id}>{g.name}</Label>
-              </div>
-            ))
-          )}
-        </div>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <Separator className="m-2" />
@@ -150,7 +153,11 @@ export default function SearchOptions() {
             resetPage();
           }}
         >
-          <SelectTrigger data-testid="sort-by-select" className="w-full mt-2">
+          <SelectTrigger
+            id="sortBy"
+            data-testid="sort-by-select"
+            className="w-full mt-2"
+          >
             <SelectValue placeholder="None" />
           </SelectTrigger>
           <SelectContent>

@@ -89,13 +89,10 @@ The website will be available at [localhost:5173](http://localhost:5173)
 
 To build frontend, run `npm run build`
 
-**If you dont want to host the backend locally**  
-You can use the hosted backend by changing `http://localhost:3001/graphql` in `frontend/src/lib/apollo/apolloClient.ts` to ``http://it2810-39.idi.ntnu.no:3001/graphql``
-
 ## Backend
 **If you want to run the backend locally**
 1. From the root, navigate to the `backend`-folder
-2. If you want to run the backend locally, you need to have your own postgresql database with data. Then:
+2. If you want to run the backend locally, you need to have your own postgresql database. You can use the script in the `database` folder to populate it with data. Then:
 - Create a file named `.env` in the root of the `backend`-folder with values for `DATABASE_URL`, `JWT_SECRET` and `GOOGLE_CLIENT_ID`:
 ```
 # Example

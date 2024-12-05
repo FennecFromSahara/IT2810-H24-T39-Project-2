@@ -34,28 +34,28 @@ export default function ActorSection() {
 
   if (loading) {
     return (
-      <div className="flex flex-1 items-center justify-center">
+      <section className="flex flex-1 items-center justify-center">
         <p>Loading actors...</p>
-      </div>
+      </section>
     );
   }
 
   if (error) {
     return (
-      <div className="flex flex-1 items-center justify-center">
+      <section className="flex flex-1 items-center justify-center">
         <p>Error loading actors: {error.message}</p>
-      </div>
+      </section>
     );
   }
 
   if (actors.length === 0) {
     return (
-      <div className="flex flex-1 items-center justify-center">
+      <section className="flex flex-1 items-center justify-center">
         <p>
           No actors found with the current filters. Please try different
           options.
         </p>
-      </div>
+      </section>
     );
   }
 

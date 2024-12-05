@@ -78,12 +78,6 @@ export default function ActorDetails() {
     );
   }
 
-  // Format birth date
-  const birthDate = new Date(actor.birthdate || "");
-  const formattedDate = isNaN(birthDate.getTime())
-    ? "Unknown"
-    : birthDate.toLocaleDateString();
-
   return (
     <div className="min-h-screen">
       {/* Main Content Section */}
@@ -122,7 +116,16 @@ export default function ActorDetails() {
               data-testid="actor-details-birthdate"
             >
               <Calendar className="w-5 h-5 mr-2" />
-              <span>Birth Date: {formattedDate}</span>
+              <time dateTime={new Date(actor.birthdate).toISOString()}>
+                Birth Date:{" "}
+                {new Date(actor.birthdate)
+                  .toLocaleDateString("en-GB", {
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit",
+                  })
+                  .replace(/\//g, ".")}
+              </time>
             </div>
             {/* Average Movie Rating */}
             <div
