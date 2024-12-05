@@ -95,7 +95,7 @@ You can use the hosted backend by changing `http://localhost:3001/graphql` in `f
 ## Backend
 **If you want to run the backend locally**
 1. From the root, navigate to the `backend`-folder
-2. If you want to run the backend locally, you need to have your own postgresql database with data. Then:
+2. If you want to run the backend locally, you need to have your own postgresql database. You can use the script in the `database` folder to populate it with data. Then:
 - Create a file named `.env` in the root of the `backend`-folder with values for `DATABASE_URL`, `JWT_SECRET` and `GOOGLE_CLIENT_ID`:
 ```
 # Example
