@@ -25,7 +25,7 @@ export default function MovieCard({ movie, ...rest }: MovieCardProps) {
       {...rest}
       data-testid="movie-item"
     >
-      <Card className="overflow-hidden shadow-foreground/10 hover:shadow-foreground/10 dark:shadow-foreground/5 dark:hover:shadow-foreground/5 hover:shadow-lg transition-shadow duration-300">
+      <Card className="overflow-hidden shadow-foreground/10 hover:ring-1 hover:ring-muted-foreground hover:shadow-foreground/10 dark:shadow-foreground/5 dark:hover:shadow-foreground/5 hover:shadow-lg transition-shadow duration-300">
         {/* Poster Image */}
         <img
           src={movie.posterUrl}

@@ -181,9 +181,6 @@ export default function MovieDetails() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <Hero backgroundImage={movie.posterUrl} className="h-[50vh] bg-contain" />
-
       {/* Error Message if any */}
       {error && (
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mx-auto mt-4 max-w-[600px] text-center">
@@ -244,6 +241,7 @@ export default function MovieDetails() {
                 {movie.duration ? `${movie.duration} minutes` : "N/A"}
               </span>
             </div>
+
             {/* Genres */}
             {movie.movieGenres.length > 0 && (
               <div
@@ -258,6 +256,7 @@ export default function MovieDetails() {
                 </span>
               </div>
             )}
+
             {/* Add to Watchlist Button */}
             {username ? (
               inWatchlist ? (
