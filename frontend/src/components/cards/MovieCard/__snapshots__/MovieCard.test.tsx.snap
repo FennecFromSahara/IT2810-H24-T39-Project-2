@@ -82,6 +82,7 @@ exports[`MovieCard Component > snapshot 1`] = `
             />
           </svg>
           <time
+            data-testid="movie-item-releaseYear"
             datetime="2010-07-16T00:00:00.000Z"
           >
             16.07.2010
