@@ -48,7 +48,8 @@ We added ARIA labels to interactive elements to make them easier to understand f
 We achieved a 100% accessibility score on Google's Lighthouse tool, showing our commitment to creating a website that meets high standards for accessibility and usability.
 3. Keyboard Navigation (Tabbing):
 We ensured that  interactive elements on the website are fully navigable using the keyboard. Tabbing through the interface functions seamlessly, allowing users who rely on keyboard navigation to access all features without any trouble.
-
+4. Responsiveness:
+We have made sure to develop a responsive website that works well on all the devices we have tested with varying screen sizes. This ensures that users can access the website from any device.
 
 # Set-up 
 
