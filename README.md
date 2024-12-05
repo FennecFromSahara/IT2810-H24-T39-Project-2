@@ -72,6 +72,12 @@ Please follow the steps precisely, and in the given order.
 1. Navigate to the `frontend`-folder
 2. Create a file named `.env` in the root of the `frontend`-folder with the following content:
 ```
+# Option 1: Local backend
+VITE_BACKEND_URL="http://localhost:3001"
+
+# Option 2: Hosted backend
+VITE_BACKEND_URL="http://it2810-39.idi.ntnu.no:3001"
+
 # Optional - if you want google login to work locally.
 VITE_GOOGLE_CLIENT_ID=<your-own-clientid>
 ```
@@ -103,6 +109,15 @@ GOOGLE_CLIENT_ID="<your-own-clientid>"
 6. Run `npm run start` to start the server
 
 The server will be available at [localhost:3001](http://localhost:3001) (/graphql)
+
+
+## VM Backend
+If the backend stops working, you can restart it:
+1. Navigate to `~/T39-Project-2/backend`.
+2. Run `npx tsc` to compile the typescript.
+3. Run `pm2 restart imdbbackend`, or `pm2 start dist/index.js` if the process is not running.
+
+
 
 ## Testing
 We prioritized thorough testing to ensure the reliability and functionality of the application. Here's how we approached testing:
