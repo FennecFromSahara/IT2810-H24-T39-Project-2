@@ -1,5 +1,5 @@
 import Hero from "@/components/layout/Hero";
-import MovieCard from "@/components/cards/MovieCard";
+import MovieCard from "@/components/cards/MovieCard/MovieCard";
 import { useMovies } from "@/hooks/useMovies";
 import useResponsiveLimit from "@/hooks/useResponsiveLimit";
 

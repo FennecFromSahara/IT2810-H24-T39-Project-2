@@ -1,7 +1,7 @@
 import { useMovies } from "@/hooks/useMovies";
-import useIMDBStore from "../../lib/store/IMDBStore";
-import MovieCard from "../cards/MovieCard";
-import DiscoverPagination from "./DiscoverPagination";
+import useIMDBStore from "../../../lib/store/IMDBStore";
+import MovieCard from "../../cards/MovieCard/MovieCard";
+import DiscoverPagination from "../DiscoverPagination/DiscoverPagination";
 import { Movie } from "@/lib/types";
 
 /**

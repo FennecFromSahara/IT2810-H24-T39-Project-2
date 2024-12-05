@@ -1,5 +1,5 @@
-import SearchOptions from "../components/discover/SearchOptions";
-import MovieSection from "../components/discover/MovieSection";
+import SearchOptions from "../components/discover/SearchOptions/SearchOptions";
+import MovieSection from "../components/discover/MovieSection/MovieSection";
 import {
   Sheet,
   SheetContent,

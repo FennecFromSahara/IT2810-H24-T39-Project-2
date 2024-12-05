@@ -1,5 +1,5 @@
-import MovieCard from "@/components/cards/MovieCard";
-import DiscoverPagination from "@/components/discover/DiscoverPagination";
+import MovieCard from "@/components/cards/MovieCard/MovieCard";
+import DiscoverPagination from "@/components/discover/DiscoverPagination/DiscoverPagination";
 import useIMDBStore from "../lib/store/IMDBStore";
 import { useWatchlist } from "@/hooks/useWatchlist";
 import { Movie } from "@/lib/types";
