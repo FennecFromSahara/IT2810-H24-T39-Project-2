@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Search } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useMovies } from "@/hooks/useMovies";
 import { useActors } from "@/hooks/useActors";
 import { useDebounce } from "@/hooks/useDebounce";
@@ -13,17 +13,8 @@ export default function SearchBar({ testid = "navbar-search-input" }) {
   const [searchInput, setSearchInput] = useState("");
   const debouncedSearchTerm = useDebounce(searchInput, 300);
 
-  const navigate = useNavigate();
-
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchInput(e.target.value);
-  };
-
-  const onSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      navigate(`/search?query=${encodeURIComponent(searchInput)}`);
-      setSearchInput("");
-    }
   };
 
   // Fetch movies based on debounced search term
@@ -80,7 +71,6 @@ export default function SearchBar({ testid = "navbar-search-input" }) {
           className="w-full h-11 py-2 pl-10 pr-4 rounded-full"
           value={searchInput}
           onChange={handleSearchChange}
-          onKeyUp={onSearch}
           data-testid={testid}
         />
         <Search
