@@ -57,7 +57,7 @@ exports[`ReviewCard Component > snapshot 1`] = `
         class="text-sm text-muted-foreground mt-2"
         data-testid="movie-details-review-date"
       >
-        10/25/2023
+        25/10/2023
       </p>
       <button
         class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 h-8 w-8"
