@@ -4,10 +4,19 @@ import { Link } from "react-router-dom";
 import { Movie } from "@/lib/types";
 
 interface MovieCardProps extends React.HTMLAttributes<HTMLAnchorElement> {
+  /**
+   * Movie object containing movie details
+   */
   movie: Movie;
+  /**
+   * Test id for the movie card
+   */
   "data-testid"?: string;
 }
 
+/**
+ * Movie card component to display movie details
+ */
 export default function MovieCard({ movie, ...rest }: MovieCardProps) {
   return (
     <Link

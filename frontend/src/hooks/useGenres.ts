@@ -18,6 +18,10 @@ interface GetGenresData {
   genres: Genre[];
 }
 
+/**
+ * Hook to fetch genres.
+ * @returns The genres data, loading state, and any error encountered.
+ */
 export const useGenres = () => {
   const { data, loading, error } = useQuery<GetGenresData>(GET_GENRES);
 

@@ -9,6 +9,23 @@ interface Context {
 
 export const movieResolvers = {
   Query: {
+    /**
+     * Fetches a list of movies with optional filtering, sorting, and pagination.
+     *
+     * @param _ - Unused parent argument in GraphQL resolvers.
+     * @param args - Arguments for filtering, sorting, and pagination.
+     * @param args.search - Search term for movie titles (case-insensitive).
+     * @param args.sortBy - Field to sort by (default: `title`).
+     * @param args.sortOrder - Sort order (`asc` or `desc`, default: `asc`).
+     * @param args.page - Page number for pagination.
+     * @param args.limit - Number of items per page.
+     * @param args.genres - Array of genre names to filter by.
+     * @param args.startYear - Filter movies released after this year.
+     * @param args.endYear - Filter movies released before this year.
+     * @param context - Context containing Prisma client and user information.
+     * @returns An object containing movies and the total count of matched movies.
+     * @throws If an error occurs while fetching movies from the database.
+     */
     movies: async (
       _: unknown,
       args: {
@@ -154,6 +171,16 @@ export const movieResolvers = {
       }
     },
 
+    /**
+     * Fetches a single movie by its ID with detailed information.
+     *
+     * @param _ - Unused parent argument in GraphQL resolvers.
+     * @param args - Arguments containing the movie ID.
+     * @param args.id - ID of the movie to fetch.
+     * @param context - Context containing Prisma client and user information.
+     * @returns The movie object with detailed information.
+     * @throws If an error occurs while fetching the movie from the database.
+     */
     movie: async (_: unknown, args: { id: number }, context: Context) => {
       const { prisma, username } = context;
       try {
@@ -206,6 +233,15 @@ export const movieResolvers = {
   },
 
   Mutation: {
+    /**
+     * Adds a new movie to the database.
+     *
+     * @param _ - Unused parent argument in GraphQL resolvers.
+     * @param args - Data required to create a new movie.
+     * @param context - Context containing Prisma client.
+     * @returns The newly created movie object.
+     * @throws If an error occurs while adding the movie to the database.
+     */
     addMovie: async (
       _: unknown,
       args: Prisma.MovieCreateInput,

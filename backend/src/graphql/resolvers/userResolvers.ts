@@ -13,6 +13,18 @@ const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 export const userResolvers = {
   Mutation: {
+    /**
+     * Creates a new user with or without a password.
+     *
+     * @param _ - Unused parent argument in GraphQL resolvers.
+     * @param args - Arguments containing the user data.
+     * @param args.data - Data required to create the user.
+     * @param args.data.username - Username of the new user.
+     * @param args.data.password - Optional password for the user.
+     * @param context - Context containing Prisma client.
+     * @returns The created user with a generated token.
+     * @throws If the username already exists or the operation fails.
+     */
     createUser: async (
       _: unknown,
       args: {
@@ -61,7 +73,16 @@ export const userResolvers = {
       }
     },
 
-    // Google Login Mutation Resolver
+    /**
+     * Handles Google login and returns a token along with user data.
+     *
+     * @param _ - Unused parent argument in GraphQL resolvers.
+     * @param args - Arguments containing the Google authentication token.
+     * @param args.token - The Google authentication token.
+     * @param context - Context containing Prisma client.
+     * @returns An object containing the app token and user data.
+     * @throws If the Google token is invalid or user creation fails.
+     */
     googleLogin: async (
       _: unknown,
       args: { token: string },
@@ -118,6 +139,17 @@ export const userResolvers = {
   },
 
   Query: {
+    /**
+     * Validates user credentials and returns the user with a generated token.
+     *
+     * @param _ - Unused parent argument in GraphQL resolvers.
+     * @param args - Arguments containing the username and optional password.
+     * @param args.username - The username of the user to validate.
+     * @param args.password - Optional password for validation.
+     * @param context - Context containing Prisma client.
+     * @returns The validated user with a generated token.
+     * @throws If the user is not found or the password is invalid.
+     */
     validateUser: async (
       _: unknown,
       args: { username: string; password?: string },
@@ -151,6 +183,16 @@ export const userResolvers = {
       return user;
     },
 
+    /**
+     * Retrieves user statistics such as total reviews, watchlist count, and average rating.
+     *
+     * @param _ - Unused parent argument in GraphQL resolvers.
+     * @param args - Arguments containing the username.
+     * @param args.username - The username of the user to fetch statistics for.
+     * @param context - Context containing Prisma client.
+     * @returns An object containing user statistics (total reviews, watchlist count, average rating).
+     * @throws If the user is not found.
+     */
     userStatistics: async (
       _: unknown,
       args: { username: string },

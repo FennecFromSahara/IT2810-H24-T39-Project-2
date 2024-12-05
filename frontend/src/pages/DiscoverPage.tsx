@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { useDebounce } from "@/hooks/useDebounce";
 
-import SearchOptions from "../components/discover/SearchOptions";
-import MovieSection from "../components/discover/MovieSection";
+import SearchOptions from "../components/discover/SearchOptions/SearchOptions";
+import MovieSection from "../components/discover/MovieSection/MovieSection";
 import {
   Sheet,
   SheetContent,
@@ -17,6 +17,9 @@ import { Input } from "@/components/ui/input";
 import useIMDBStore from "@/lib/store/IMDBStore";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
+/**
+ * Discover movies page with search options and a list of movies
+ */
 export default function DiscoverPage() {
   const {
     searchParameters: { title },

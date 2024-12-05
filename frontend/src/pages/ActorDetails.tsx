@@ -3,6 +3,9 @@ import Hero from "@/components/layout/Hero";
 import { Calendar, Star, Loader2 } from "lucide-react";
 import { useActor } from "@/hooks/useActor";
 
+/**
+ * Actor details page with actor biography, birth date, movies, and average rating.
+ */
 export default function ActorDetails() {
   const { id } = useParams<{ id: string }>();
   const numericId = parseInt(id || "", 10);
@@ -12,13 +15,13 @@ export default function ActorDetails() {
   // Calculate average rating of movies
   const getAvgRating = () => {
     const filteredMovies = actor?.movieActors.filter(
-      (movie) => movie.movie.imdbRating !== undefined,
+      (movie) => movie.movie?.imdbRating !== undefined,
     );
     if (!filteredMovies || filteredMovies.length === 0) {
       return "No ratings available";
     }
     const ratings = filteredMovies.map((movie) =>
-      parseFloat(movie.movie.imdbRating || "0"),
+      parseFloat(movie.movie?.imdbRating || "0"),
     );
     const avgRating =
       ratings.reduce((acc, rating) => acc + rating, 0) / ratings.length;
@@ -87,17 +90,8 @@ export default function ActorDetails() {
       {/* Hero Section */}
       <Hero
         backgroundImage={actor.imageurl || "/path/to/default-image.jpg"}
-        className="h-[50vh] flex items-end bg-gray-100 md:pb-24"
-      >
-        <div className="container mx-auto px-4">
-          <h1
-            className="text-4xl md:text-6xl font-bold mb-4"
-            data-testid="actor-details-name"
-          >
-            {actor.fullname}
-          </h1>
-        </div>
-      </Hero>
+        className="h-[50vh] bg-contain"
+      />
 
       {/* Main Content Section */}
       <div className="container mx-auto px-4 py-8">
@@ -151,14 +145,17 @@ export default function ActorDetails() {
                 data-testid="actor-details-movies-list"
               >
                 {actor.movieActors.map((movieActor) => (
-                  <li key={movieActor.movie.id}>
+                  <li key={movieActor.movie?.id}>
                     <Link
                       className="hover:underline text-blue-800"
-                      to={`/movies/${movieActor.movie.id}`}
+                      to={`/movies/${movieActor.movie?.id}`}
                       data-testid="actor-details-movie-link"
                     >
-                      {movieActor.movie.title} (
-                      {new Date(movieActor.movie.releaseYear).getFullYear()})
+                      {movieActor.movie?.title} (
+                      {movieActor.movie
+                        ? new Date(movieActor.movie.releaseYear).getFullYear()
+                        : "Unknown"}
+                      )
                     </Link>
                   </li>
                 ))}

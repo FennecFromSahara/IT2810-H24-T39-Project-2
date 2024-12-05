@@ -91,6 +91,14 @@ interface GetReviewsVars {
   page?: number;
 }
 
+/**
+ * Hook to fetch reviews.
+ * @param movieId The id of the movie to fetch reviews for.
+ * @param username The username of the user to fetch reviews for.
+ * @param page The page number.
+ * @param limit Reviews per page.
+ * @returns The reviews data, loading state, any error encountered and a refetch function.
+ */
 export const useReviews = (
   movieId?: number,
   username?: string,
@@ -113,6 +121,11 @@ export const useReviews = (
     refetch,
   };
 };
+
+/**
+ * Hook to add a review.
+ * @returns The addReview mutation function, the review data, loading state and any error encountered.
+ */
 export const useAddReview = () => {
   const { userInfo } = useIMDBStore();
 
@@ -135,6 +148,10 @@ export const useAddReview = () => {
   };
 };
 
+/**
+ * Hook to delete a review.
+ * @returns The deleteReview mutation function, the data, loading state and any error encountered.
+ */
 export const useDeleteReview = () => {
   const { userInfo } = useIMDBStore();
 

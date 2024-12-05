@@ -1,10 +1,13 @@
 import { useActors } from "@/hooks/useActors";
-import useIMDBStore from "../../lib/store/IMDBStore";
-import ActorCard from "../cards/ActorCard";
-import DiscoverPagination from "../discover/DiscoverPagination";
+import useIMDBStore from "../../../lib/store/IMDBStore";
+import ActorCard from "../../cards/ActorCard/ActorCard";
+import DiscoverPagination from "../../discover/DiscoverPagination/DiscoverPagination";
 
+/**
+ * Component that displays a list of actors based on search parameters.
+ */
 export default function ActorSection() {
-  // Get the search term from Zustand
+  // Get the search parameters from the store
   const {
     actorSearchParameters: { name, countryId, startYear, endYear, sortby },
     setActorDiscoverPagination,

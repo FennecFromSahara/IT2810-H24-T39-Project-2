@@ -18,6 +18,10 @@ interface GetCountriesData {
   countries: Country[];
 }
 
+/**
+ * Hook to fetch countries.
+ * @returns The countries data, loading state, and any error encountered.
+ */
 export const useCountries = () => {
   const { data, loading, error } = useQuery<GetCountriesData>(GET_COUNTRIES);
 

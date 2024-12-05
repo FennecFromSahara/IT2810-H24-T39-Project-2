@@ -6,6 +6,9 @@ import { useActors } from "@/hooks/useActors";
 import { useDebounce } from "@/hooks/useDebounce";
 import { Input } from "../ui/input";
 
+/**
+ * Search bar component to search for movies and actors
+ */
 export default function SearchBar() {
   const [searchInput, setSearchInput] = useState("");
   const debouncedSearchTerm = useDebounce(searchInput, 300);
@@ -97,7 +100,6 @@ export default function SearchBar() {
 
           {/* Error State */}
           {(moviesError || actorsError) && (
-            //TODO: add text-error?
             <div className="p-4 text-center text-destructive">
               An error occurred while fetching results.
             </div>

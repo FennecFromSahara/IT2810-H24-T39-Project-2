@@ -1,8 +1,7 @@
-import ReviewCard from "@/components/cards/ReviewCard";
+import ReviewCard from "@/components/cards/ReviewCard/ReviewCard";
 import Hero from "@/components/layout/Hero";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useMovie } from "@/hooks/useMovie";
 import { PostReviewData, useAddReview, useReviews } from "@/hooks/useReview";
@@ -23,13 +22,48 @@ import {
   Star,
   Columns3,
 } from "lucide-react";
-import * as React from "react";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import DiscoverPagination from "../components/discover/DiscoverPagination";
+import DiscoverPagination from "../components/discover/DiscoverPagination/DiscoverPagination";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 
+// Define Zod schema for review validation
+const formSchema = z.object({
+  rating: z
+    .number()
+    .min(1, { message: "Rating must be at least 1." })
+    .max(10, { message: "Rating cannot exceed 10." }),
+  comment: z
+    .string()
+    .max(500, { message: "Review cannot exceed 500 characters." }),
+});
+
+/**
+ * Page for displaying movie details and reviews
+ */
 export default function MovieDetails() {
   const REVIEWS_PER_PAGE = 5;
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      rating: 1,
+      comment: "",
+    },
+  });
+
+  // Track hovered star index
+  const [hovered, setHovered] = useState<number | null>(null);
 
   const { id } = useParams<{ id: string }>();
   const movieId = parseInt(id || "", 10);
@@ -37,11 +71,7 @@ export default function MovieDetails() {
     userInfo: { username },
   } = useIMDBStore();
 
-  const {
-    movie,
-    loading: movieLoading,
-    error: movieError,
-  } = useMovie({ id: movieId });
+  const { movie, loading: movieLoading, error: movieError } = useMovie(movieId);
   const [error, setError] = useState<string | null>(null);
   const [currentReviewPage, setCurrentReviewPage] = useState(1);
 
@@ -72,9 +102,6 @@ export default function MovieDetails() {
     }
   }, [refetchWatchlist, username]);
 
-  const [rating, setRating] = React.useState<number>();
-  const [reviewText, setReviewText] = React.useState("");
-
   const handleAddToWatchlist = async () => {
     if (movie != null) {
       try {
@@ -102,19 +129,17 @@ export default function MovieDetails() {
 
   const { addReview } = useAddReview();
 
-  const handleSubmitReview = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmitReview = async (values: z.infer<typeof formSchema>) => {
     const data: PostReviewData = {
       movieId,
-      review: reviewText,
-      rating: rating || 0,
+      review: values.comment,
+      rating: values.rating || 0,
     };
 
     try {
       await addReview({ variables: data });
 
-      setRating(0);
-      setReviewText("");
+      form.reset();
       refetchReviews();
       setError(null);
     } catch {
@@ -156,20 +181,9 @@ export default function MovieDetails() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section with Movie Title */}
-      <Hero
-        backgroundImage={movie.posterUrl}
-        className="h-[50vh] flex items-end md:pb-24"
-      >
-        <div className="container mx-auto px-4">
-          <h1
-            className="text-4xl md:text-6xl font-bold mb-4"
-            data-testid="movie-details-title"
-          >
-            {movie.title}
-          </h1>
-        </div>
-      </Hero>
+      {/* Hero Section */}
+      <Hero backgroundImage={movie.posterUrl} className="h-[50vh] bg-contain" />
+
       {/* Error Message if any */}
       {error && (
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mx-auto mt-4 max-w-[600px] text-center">
@@ -297,48 +311,79 @@ export default function MovieDetails() {
               <CardTitle className="text-xl">Write Review</CardTitle>
             </CardHeader>
             <CardContent>
-              <form
-                onSubmit={handleSubmitReview}
-                className="space-y-4 flex flex-col"
-              >
-                {/* Rating Input */}
-                <label htmlFor="rating">Rating</label>
-                <Input
-                  name="rating"
-                  type="number"
-                  placeholder="Rating (1-10)"
-                  className="border w-fit p-3 rounded-lg min-w-40"
-                  min="1"
-                  max="10"
-                  value={rating || ""}
-                  onChange={(e) => setRating(parseInt(e.target.value, 10))}
-                  required
-                  data-testid="movie-details-rating-input"
-                />
-
-                {/* Comment Textarea */}
-                <label htmlFor="comment">Comment</label>
-                <Textarea
-                  name="comment"
-                  className="border rounded-lg p-4"
-                  placeholder="Write your review here..."
-                  value={reviewText}
-                  onChange={(e) => setReviewText(e.target.value)}
-                  data-testid="movie-details-review-textarea"
-                />
-
-                {/* Submit Review Button */}
-                <Button
-                  type="submit"
-                  className="rounded-lg w-fit"
-                  size="lg"
-                  variant="outline"
-                  data-testid="movie-details-submit-review"
+              <Form {...form}>
+                <form
+                  onSubmit={form.handleSubmit(handleSubmitReview)}
+                  className="space-y-4 flex flex-col"
                 >
-                  <Send />
-                  Submit Review
-                </Button>
-              </form>
+                  {/* Rating Input */}
+                  <FormField
+                    control={form.control}
+                    name="rating"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel htmlFor="rating">Rating</FormLabel>
+                        <FormControl>
+                          <div className="flex items-center space-x-1">
+                            {[...Array(10)].map((_, index) => {
+                              const starValue = index + 1;
+                              const isFilled =
+                                (hovered || field.value) >= starValue;
+
+                              return (
+                                <Star
+                                  key={starValue}
+                                  size={24}
+                                  className={`cursor-pointer fill-current transition-all ${isFilled ? "text-yellow-500" : "text-gray-400"}`}
+                                  onClick={() =>
+                                    form.setValue("rating", starValue)
+                                  } // Update the rating value on click
+                                  onMouseEnter={() => setHovered(starValue)} // Highlight stars on hover
+                                  onMouseLeave={() => setHovered(null)} // Reset hover on mouse leave
+                                />
+                              );
+                            })}
+                          </div>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* Comment Textarea */}
+                  <FormField
+                    control={form.control}
+                    name="comment"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel htmlFor="comment">Comment</FormLabel>
+                        <FormControl>
+                          <Textarea
+                            id="comment"
+                            placeholder="Write your review here..."
+                            className="border rounded-lg p-4"
+                            {...field}
+                            data-testid="movie-details-review-textarea"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  {/* Submit Review Button */}
+                  <Button
+                    type="submit"
+                    className="rounded-lg w-fit"
+                    size="lg"
+                    variant="outline"
+                    data-testid="movie-details-submit-review"
+                  >
+                    <Send />
+                    Submit Review
+                  </Button>
+                </form>
+              </Form>
             </CardContent>
           </Card>
         ) : (
@@ -381,17 +426,19 @@ export default function MovieDetails() {
             </ul>
           )}
         </div>
-        <div className="mt-5">
-          <DiscoverPagination
-            totalPages={Math.ceil(totalReviews / REVIEWS_PER_PAGE)}
-            pageState={{ currentPage: currentReviewPage }}
-            setPagination={{
-              setPage: setCurrentReviewPage,
-              nextPage: () => setCurrentReviewPage(currentReviewPage + 1),
-              prevPage: () => setCurrentReviewPage(currentReviewPage - 1),
-            }}
-          />
-        </div>
+        {totalReviews > 0 && (
+          <div className="mt-5">
+            <DiscoverPagination
+              totalPages={Math.ceil(totalReviews / REVIEWS_PER_PAGE)}
+              pageState={{ currentPage: currentReviewPage }}
+              setPagination={{
+                setPage: setCurrentReviewPage,
+                nextPage: () => setCurrentReviewPage(currentReviewPage + 1),
+                prevPage: () => setCurrentReviewPage(currentReviewPage - 1),
+              }}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

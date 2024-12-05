@@ -10,15 +10,27 @@ import {
 import React from "react";
 
 interface DiscoverPaginationProps {
+  /**
+   * Function to set the pagination state
+   */
   setPagination: {
     prevPage: () => void;
     nextPage: () => void;
     setPage: (page: number) => void;
   };
+  /**
+   * The current page state
+   */
   pageState: { currentPage: number };
+  /**
+   * The total number of pages
+   */
   totalPages: number;
 }
 
+/**
+ * Component to render pagination
+ */
 export default function DiscoverPagination({
   pageState,
   setPagination,

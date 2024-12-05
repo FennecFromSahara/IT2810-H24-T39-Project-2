@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
 import { useDebounce } from "./useDebounce";
 
+/**
+ * Hook to limit the number of movies displayed based on the window width
+ * @returns The number of movies to display
+ */
 const useResponsiveLimit = () => {
   // Add state to keep track of the number of movies to display
   const [limit, setLimit] = useState(1);
