@@ -227,7 +227,14 @@ export default function MovieDetails() {
             >
               <Calendar className="w-5 h-5 mr-2" />
               <span>
-                Release Date: {new Date(movie.releaseYear).toLocaleDateString()}
+                Release Date:{" "}
+                {new Date(movie.releaseYear)
+                  .toLocaleDateString("en-GB", {
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit",
+                  })
+                  .replace(/\//g, ".")}
               </span>
             </div>
 

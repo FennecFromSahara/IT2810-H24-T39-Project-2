@@ -81,11 +81,12 @@ exports[`MovieCard Component > snapshot 1`] = `
               d="M3 10h18"
             />
           </svg>
-          <span
+          <time
             data-testid="movie-item-releaseYear"
+            datetime="2010-07-16T00:00:00.000Z"
           >
             16.07.2010
-          </span>
+          </time>
         </div>
         <div
           class="flex items-center mt-1 text-muted-foreground"

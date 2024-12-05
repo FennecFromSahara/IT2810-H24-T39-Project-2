@@ -54,7 +54,10 @@ export default function MovieCard({ movie, ...rest }: MovieCardProps) {
           {movie.releaseYear ? (
             <div className="flex items-center text-muted-foreground">
               <Calendar className="w-4 h-4 mr-1" />
-              <span data-testid="movie-item-releaseYear">
+              <time
+                dateTime={new Date(movie.releaseYear).toISOString()}
+                data-testid="movie-item-releaseYear"
+              >
                 {new Date(movie.releaseYear)
                   .toLocaleDateString("en-GB", {
                     year: "numeric",
@@ -62,7 +65,7 @@ export default function MovieCard({ movie, ...rest }: MovieCardProps) {
                     day: "2-digit",
                   })
                   .replace(/\//g, ".")}
-              </span>
+              </time>
             </div>
           ) : (
             <div className="flex items-center text-muted-foreground">
