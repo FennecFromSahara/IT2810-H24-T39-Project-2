@@ -128,7 +128,7 @@ export default function FeaturedMovieCard({ movie }: { movie: Movie }) {
         <div className="md:w-1/2 p-6 md:p-12 text-left">
           {/* Movie Title as Link */}
           <Link to={`/movies/${id}`} aria-label={`View details for ${title}`}>
-            <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-white hover:underline">
+            <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-foreground hover:underline">
               {title}
             </h1>
           </Link>
@@ -149,14 +149,14 @@ export default function FeaturedMovieCard({ movie }: { movie: Movie }) {
                 <StarHalf className="w-5 h-5 fill-yellow-400 text-yellow-400" />
               )}
             </div>
-            <span className="text-xl font-bold text-white">
+            <span className="text-xl font-bold text-foreground">
               {Number(rating || 0).toFixed(1)}
               <span className="text-base font-normal">/10</span>
             </span>
           </div>
 
           {/* Movie Description */}
-          <p className="text-base lg:text-lg mb-6 max-w-lg line-clamp-3 text-gray-300">
+          <p className="text-base lg:text-lg mb-6 max-w-lg line-clamp-3 text-foreground/90">
             {plot}
           </p>
 
@@ -165,7 +165,7 @@ export default function FeaturedMovieCard({ movie }: { movie: Movie }) {
           detailedMovie.movieActors &&
           detailedMovie.movieActors.length > 0 ? (
             <div>
-              <h3 className="text-lg font-semibold mb-2 text-gray-300">
+              <h3 className="text-lg font-semibold mb-2 text-foreground/90">
                 Starring:
               </h3>
               <div className="flex flex-wrap justify-start gap-2">
@@ -176,7 +176,7 @@ export default function FeaturedMovieCard({ movie }: { movie: Movie }) {
                     aria-label={`View details for ${movieActor.actor.fullname}`}
                   >
                     <span
-                      className="bg-gray-200 text-black px-3 py-1 rounded-full text-sm hover:bg-gray-300 transition-colors duration-200"
+                      className="bg-primary text-primary-foreground shadow hover:bg-primary/90 px-3 py-1 rounded-full text-sm transition-colors duration-200"
                       title={`View details for ${movieActor.actor.fullname}`}
                     >
                       {movieActor.actor.fullname}
