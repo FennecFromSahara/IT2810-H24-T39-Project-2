@@ -15,13 +15,13 @@ export default function ActorDetails() {
   // Calculate average rating of movies
   const getAvgRating = () => {
     const filteredMovies = actor?.movieActors.filter(
-      (movie) => movie.movie.imdbRating !== undefined,
+      (movie) => movie.movie?.imdbRating !== undefined,
     );
     if (!filteredMovies || filteredMovies.length === 0) {
       return "No ratings available";
     }
     const ratings = filteredMovies.map((movie) =>
-      parseFloat(movie.movie.imdbRating || "0"),
+      parseFloat(movie.movie?.imdbRating || "0"),
     );
     const avgRating =
       ratings.reduce((acc, rating) => acc + rating, 0) / ratings.length;
@@ -102,13 +102,16 @@ export default function ActorDetails() {
               <h2 className="text-xl font-semibold mb-4">Movies</h2>
               <ul className="list-disc list-inside">
                 {actor.movieActors.map((movieActor) => (
-                  <li key={movieActor.movie.id}>
+                  <li key={movieActor.movie?.id}>
                     <Link
                       className="hover:underline text-blue-800"
-                      to={`/movies/${movieActor.movie.id}`}
+                      to={`/movies/${movieActor.movie?.id}`}
                     >
-                      {movieActor.movie.title} (
-                      {new Date(movieActor.movie.releaseYear).getFullYear()})
+                      {movieActor.movie?.title} (
+                      {movieActor.movie
+                        ? new Date(movieActor.movie.releaseYear).getFullYear()
+                        : "Unknown"}
+                      )
                     </Link>
                   </li>
                 ))}
