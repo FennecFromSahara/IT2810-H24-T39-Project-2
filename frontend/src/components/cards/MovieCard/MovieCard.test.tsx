@@ -67,11 +67,11 @@ describe("MovieCard Component", () => {
   it("add attribute", () => {
     render(
       <MemoryRouter>
-        <MovieCard movie={mockMovie} data-testid="movie-card" />
+        <MovieCard movie={mockMovie} />
       </MemoryRouter>,
     );
 
-    const card = screen.getByTestId("movie-card");
+    const card = screen.getByTestId("movie-item");
     expect(card).toBeInTheDocument();
   });
 

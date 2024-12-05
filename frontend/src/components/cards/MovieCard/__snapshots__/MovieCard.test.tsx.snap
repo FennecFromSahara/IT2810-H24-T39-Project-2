@@ -4,10 +4,11 @@ exports[`MovieCard Component > snapshot 1`] = `
 <DocumentFragment>
   <a
     class="block"
+    data-testid="movie-item"
     href="/movies/1"
   >
     <div
-      class="rounded-xl border bg-card text-card-foreground shadow overflow-hidden shadow-foreground/10 hover:shadow-foreground/10 dark:shadow-foreground/5 dark:hover:shadow-foreground/5 hover:shadow-lg transition-shadow duration-300"
+      class="rounded-xl border bg-card text-card-foreground shadow overflow-hidden shadow-foreground/10 hover:ring-1 hover:ring-muted-foreground hover:shadow-foreground/10 dark:shadow-foreground/5 dark:hover:shadow-foreground/5 hover:shadow-lg transition-shadow duration-300"
     >
       <img
         alt="Inception Poster"
@@ -24,6 +25,7 @@ exports[`MovieCard Component > snapshot 1`] = `
         </h2>
         <div
           class="flex items-center text-yellow-500 mb-2"
+          data-testid="movie-item-rating"
         >
           <svg
             class="lucide lucide-star fill-current w-5 h-5"
@@ -79,7 +81,9 @@ exports[`MovieCard Component > snapshot 1`] = `
               d="M3 10h18"
             />
           </svg>
-          <span>
+          <span
+            data-testid="movie-item-releaseYear"
+          >
             16.07.2010
           </span>
         </div>

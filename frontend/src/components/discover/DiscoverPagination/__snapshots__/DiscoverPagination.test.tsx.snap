@@ -8,6 +8,7 @@ exports[`DiscoverPagination Component > snapshot 1`] = `
     <nav
       aria-label="pagination"
       class="mx-auto flex w-full justify-center"
+      data-testid="pagination-component"
       role="navigation"
     >
       <ul
@@ -15,10 +16,12 @@ exports[`DiscoverPagination Component > snapshot 1`] = `
       >
         <li
           class=""
+          data-testid="pagination-previous"
         >
           <a
             aria-label="Go to previous page"
             class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 gap-1 pl-2.5 cursor-pointer"
+            data-testid="pagination-previous-button"
           >
             <svg
               class="lucide lucide-chevron-left h-4 w-4"
@@ -43,52 +46,63 @@ exports[`DiscoverPagination Component > snapshot 1`] = `
         </li>
         <li
           class=""
+          data-testid="pagination-page-1"
         >
           <a
             class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 w-9 cursor-pointer"
+            data-testid="pagination-link-1"
           >
             1
           </a>
         </li>
         <li
           class=""
+          data-testid="pagination-page-2"
         >
           <a
             class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 w-9 cursor-pointer"
+            data-testid="pagination-link-2"
           >
             2
           </a>
         </li>
         <li
           class=""
+          data-testid="pagination-page-3"
         >
           <a
             aria-current="page"
-            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 w-9 cursor-pointer"
+            class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 w-9 cursor-pointer active"
+            data-testid="pagination-link-3"
           >
             3
           </a>
         </li>
         <li
           class=""
+          data-testid="pagination-page-4"
         >
           <a
             class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 w-9 cursor-pointer"
+            data-testid="pagination-link-4"
           >
             4
           </a>
         </li>
         <li
           class=""
+          data-testid="pagination-page-5"
         >
           <a
             class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 w-9 cursor-pointer"
+            data-testid="pagination-link-5"
           >
             5
           </a>
         </li>
         <li
           class=""
+          data-testid="pagination-ellipsis"
         >
           <span
             aria-hidden="true"
@@ -131,19 +145,23 @@ exports[`DiscoverPagination Component > snapshot 1`] = `
         </li>
         <li
           class=""
+          data-testid="pagination-page-10"
         >
           <a
             class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 w-9 cursor-pointer"
+            data-testid="pagination-link-10"
           >
             10
           </a>
         </li>
         <li
           class=""
+          data-testid="pagination-next"
         >
           <a
             aria-label="Go to next page"
             class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 gap-1 pr-2.5 cursor-pointer"
+            data-testid="pagination-next-button"
           >
             <span>
               Next
