@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import useIMDBStore from "../../lib/store/IMDBStore";
+import useIMDBStore from "../../../lib/store/IMDBStore";
 import { ArrowDownNarrowWide, Calendar, RotateCcw, Globe } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
 import { useCountries } from "@/hooks/useCountries";
 
-import { Label } from "../ui/label";
+import { Label } from "../../ui/label";
 import {
   Select,
   SelectContent,
@@ -13,8 +13,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Button } from "../ui/button";
-import { Separator } from "../ui/separator";
+import { Button } from "../../ui/button";
+import { Separator } from "../../ui/separator";
 
 /**
  * Component for filtering and sorting actors

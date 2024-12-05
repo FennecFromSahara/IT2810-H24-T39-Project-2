@@ -8,7 +8,7 @@ import {
 import { useDeleteReview } from "@/hooks/useReview";
 import { Star, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button } from "../ui/button";
+import { Button } from "../../ui/button";
 import { Review } from "@/lib/types";
 import { useState } from "react";
 

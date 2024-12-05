@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-interface IMDBStore {
+export interface IMDBStore {
   userInfo: UserInfoState;
   setUserInfo: {
     setUsername: (username: string) => void;
