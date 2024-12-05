@@ -32,7 +32,7 @@ const formSchema = z.object({
   username: z
     .string()
     .min(1, {
-      message: "Username must be at least 1 character.",
+      message: "Username cannot be empty.",
     })
     .max(20, {
       message: "Username must be at most 20 characters.",
@@ -188,6 +188,7 @@ export default function LoginPage() {
             <div
               className="bg-red-100 border p-5 border-red-400 text-red-700 px-4 py-3 rounded relative"
               role="alert"
+              aria-live="assertive"
             >
               <strong className="font-bold">Error: </strong>
               <span className="block sm:inline">{error}</span>
@@ -218,7 +219,6 @@ export default function LoginPage() {
                             isLogin ? "Enter your username" : "Enter username"
                           }
                           {...field}
-                          required
                         />
                       </FormControl>
                       <FormMessage />

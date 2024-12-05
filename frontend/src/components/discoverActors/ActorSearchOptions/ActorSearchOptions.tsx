@@ -98,7 +98,7 @@ export default function ActorSearchOptions() {
 
       {/* Country select */}
       <div className="m-2">
-        <Label htmlFor="sortBy" className="flex gap-2 items-center text-base">
+        <Label htmlFor="country" className="flex gap-2 items-center text-base">
           <Globe size={20} className="inline" />
           Nationality
         </Label>
@@ -119,7 +119,7 @@ export default function ActorSearchOptions() {
               resetPage();
             }}
           >
-            <SelectTrigger className="w-full mt-2">
+            <SelectTrigger id="country" className="w-full mt-2">
               <SelectValue placeholder="Any" />
             </SelectTrigger>
             <SelectContent>
@@ -151,7 +151,7 @@ export default function ActorSearchOptions() {
             resetPage();
           }}
         >
-          <SelectTrigger className="w-full mt-2">
+          <SelectTrigger id="sortby" className="w-full mt-2">
             <SelectValue placeholder="None" />
           </SelectTrigger>
           <SelectContent>

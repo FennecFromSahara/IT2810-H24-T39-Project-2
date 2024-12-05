@@ -33,28 +33,37 @@ export default function MovieSection() {
 
   if (loading) {
     return (
-      <div className="flex flex-1 items-center justify-center">
+      <section
+        aria-busy="true"
+        className="flex flex-1 items-center justify-center"
+      >
         <p>Loading movies...</p>
-      </div>
+      </section>
     );
   }
 
   if (error) {
     return (
-      <div className="flex flex-1 items-center justify-center">
+      <section
+        aria-live="assertive"
+        className="flex flex-1 items-center justify-center"
+      >
         <p>Error loading movies: {error.message}</p>
-      </div>
+      </section>
     );
   }
 
   if (movies.length === 0) {
     return (
-      <div className="flex flex-1 items-center justify-center">
+      <section
+        aria-live="polite"
+        className="flex flex-1 items-center justify-center"
+      >
         <p>
           No movies found with the current filters. Please try different
           options.
         </p>
-      </div>
+      </section>
     );
   }
 

@@ -104,20 +104,25 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Menu Icon */}
-        <div className="lg:hidden ml-auto pr-4">
+        <Button
+          size="icon"
+          variant="outline"
+          className="lg:hidden ml-auto mr-4"
+          aria-expanded={openDropdown}
+          aria-label="Toggle navigation menu"
+          onClick={() => setOpenDropdown(!openDropdown)}
+        >
           <Menu
             className={`${
               openDropdown ? "rotate-90" : "rotate-0"
             } transform transition-transform duration-200 hover:cursor-pointer`}
-            width={30}
-            height={30}
-            onClick={() => setOpenDropdown(!openDropdown)}
           />
-        </div>
+        </Button>
         <ModeToggle />
       </div>
       {/* Mobile Dropdown Menu */}
-      <div
+      <nav
+        aria-label="Mobile navigation menu"
         className={`${
           openDropdown ? "block" : "hidden"
         } lg:hidden bg-background relative border-t`}
@@ -163,7 +168,7 @@ export default function Navbar() {
             </>
           )}
         </div>
-      </div>
+      </nav>
     </header>
   );
 }

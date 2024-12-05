@@ -80,7 +80,7 @@ export default function ActorDetails() {
 
             <div className="flex items-center mb-4">
               <Calendar className="w-5 h-5 mr-2" />
-              <span>
+              <time dateTime={new Date(actor.birthdate).toISOString()}>
                 Birth Date:{" "}
                 {new Date(actor.birthdate)
                   .toLocaleDateString("en-GB", {
@@ -89,7 +89,7 @@ export default function ActorDetails() {
                     day: "2-digit",
                   })
                   .replace(/\//g, ".")}
-              </span>
+              </time>
             </div>
             <div className="flex items-center mb-4">
               <Star className="w-5 h-5 fill-current text-yellow-500 mr-2" />

@@ -30,69 +30,71 @@ export default function WatchlistPage() {
 
   if (!userInfo.token) {
     return (
-      <div className="flex flex-col items-center justify-center mt-20">
+      <section className="flex flex-col items-center justify-center mt-20">
         <h1 className="text-4xl text-center m-10 mx-auto">Watchlist</h1>
-        <div className="flex-1">
+        <p className="flex-1">
           Please{" "}
           <Link className="text-blue-500" to={"/login?t=login"}>
             sign in
           </Link>{" "}
           to add movies to your watchlist
-        </div>
-      </div>
+        </p>
+      </section>
     );
   }
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center mt-20">
+      <section className="flex flex-col items-center justify-center mt-20">
         <h1 className="text-4xl text-center m-10 mx-auto">Watchlist</h1>
-        Loading your watchlist
-      </div>
+        <p>Loading your watchlist</p>
+      </section>
     );
   }
 
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center mt-20">
+      <section className="flex flex-col items-center justify-center mt-20">
         <h1 className="text-4xl text-center m-10 mx-auto">Watchlist</h1>
-        An error occured while fetching your watchlist
-      </div>
+        <p>An error occured while fetching your watchlist</p>
+      </section>
     );
   }
 
   if (totalMovies == 0) {
     return (
-      <div className="flex flex-col items-center justify-center mt-20">
+      <section className="flex flex-col items-center justify-center mt-20">
         <h1 className="text-4xl text-center m-10 mx-auto">Watchlist</h1>
-        <span>
+        <p>
           Your watchlist is empty. Visit the{" "}
           <Link className="text-blue-500" to={"/discover"}>
             discover page
           </Link>{" "}
           to find movies to add.
-        </span>
-      </div>
+        </p>
+      </section>
     );
   }
 
   return (
     <>
-      <h1 className="text-4xl text-center m-10 mx-auto">
-        Watchlist ({totalMovies})
-      </h1>
+      <section>
+        <h1 className="text-4xl text-center m-10 mx-auto">
+          Watchlist ({totalMovies})
+        </h1>
 
-      <ul className="flex flex-wrap gap-4 py-4 px-2 justify-center">
-        {movies &&
-          movies.map((movie: Movie) => (
-            <li
-              key={movie.id}
-              className="w-[45%] sm:w-[45%] md:w-[30%] lg:w-[23%] xl:w-[18%] 2xl:w-[15%]"
-            >
-              <MovieCard movie={movie} />
-            </li>
-          ))}
-      </ul>
+        <ul className="flex flex-wrap gap-4 py-4 px-2 justify-center">
+          {movies &&
+            movies.map((movie: Movie) => (
+              <li
+                key={movie.id}
+                className="w-[45%] sm:w-[45%] md:w-[30%] lg:w-[23%] xl:w-[18%] 2xl:w-[15%]"
+              >
+                <MovieCard movie={movie} />
+              </li>
+            ))}
+        </ul>
+      </section>
       <DiscoverPagination
         totalPages={Math.ceil(totalMovies / 12)}
         pageState={watchlistPagination}

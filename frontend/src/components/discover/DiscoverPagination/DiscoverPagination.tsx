@@ -7,7 +7,6 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import React from "react";
 
 interface DiscoverPaginationProps {
   /**
@@ -71,61 +70,62 @@ export default function DiscoverPagination({
   })();
 
   const isNextDisabled = currentPage === totalPages;
+  const isPrevDisabled = currentPage === 1;
 
   return (
-    <section className="flex justify-center mb-5 items-center gap-5">
-      <Pagination>
-        <PaginationContent>
-          {/* Previous button */}
-          <PaginationItem>
-            <PaginationPrevious
-              className={`${
-                currentPage === 1
-                  ? "cursor-default text-muted-foreground hover:bg-background hover:text-none"
-                  : "cursor-pointer"
-              }`}
-              onClick={!(currentPage === 1) ? handlePrevPage : undefined}
-            />
-          </PaginationItem>
+    <Pagination className="flex justify-center mb-5 items-center gap-5">
+      <PaginationContent>
+        {/* Previous button */}
+        <PaginationItem>
+          <PaginationPrevious
+            className={`${
+              isPrevDisabled
+                ? "cursor-default text-muted-foreground hover:bg-background hover:text-none"
+                : "cursor-pointer"
+            }`}
+            onClick={!isPrevDisabled ? handlePrevPage : undefined}
+            aria-disabled={isPrevDisabled}
+          />
+        </PaginationItem>
 
-          {/* Dynamic Page Links */}
-          {visiblePages.map((page, index, array) => (
-            <React.Fragment key={page}>
-              {index > 0 && page > array[index - 1] + 1 && (
-                <PaginationItem>
-                  <PaginationEllipsis />
-                </PaginationItem>
-              )}
+        {/* Dynamic Page Links */}
+        {visiblePages.map((page, index, array) => (
+          <div key={page}>
+            {index > 0 && page > array[index - 1] + 1 && (
               <PaginationItem>
-                <PaginationLink
-                  className="cursor-pointer"
-                  onClick={() => {
-                    if (page !== currentPage) {
-                      setPage(page);
-                      scrollToTop();
-                    }
-                  }}
-                  isActive={page === currentPage}
-                >
-                  {page}
-                </PaginationLink>
+                <PaginationEllipsis />
               </PaginationItem>
-            </React.Fragment>
-          ))}
+            )}
+            <PaginationItem>
+              <PaginationLink
+                className="cursor-pointer"
+                onClick={() => {
+                  if (page !== currentPage) {
+                    setPage(page);
+                    scrollToTop();
+                  }
+                }}
+                isActive={page === currentPage}
+              >
+                {page}
+              </PaginationLink>
+            </PaginationItem>
+          </div>
+        ))}
 
-          {/* Next button */}
-          <PaginationItem>
-            <PaginationNext
-              className={`${
-                isNextDisabled
-                  ? "cursor-default text-muted-foreground hover:bg-background hover:text-none"
-                  : "cursor-pointer"
-              }`}
-              onClick={!isNextDisabled ? handleNextPage : undefined}
-            />
-          </PaginationItem>
-        </PaginationContent>
-      </Pagination>
-    </section>
+        {/* Next button */}
+        <PaginationItem>
+          <PaginationNext
+            className={`${
+              isNextDisabled
+                ? "cursor-default text-muted-foreground hover:bg-background hover:text-none"
+                : "cursor-pointer"
+            }`}
+            onClick={!isNextDisabled ? handleNextPage : undefined}
+            aria-disabled={isNextDisabled}
+          />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
   );
 }

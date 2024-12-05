@@ -105,9 +105,10 @@ export default function ReviewCard({
         <p data-testid="movie-details-review-text">{review.review}</p>
       </CardContent>
       <CardFooter className="justify-between">
-        <p
+        <time
           className="text-sm text-muted-foreground mt-2"
           data-testid="movie-details-review-date"
+          dateTime={new Date(review.reviewDate).toISOString()}
         >
           {new Date(review.reviewDate)
             .toLocaleDateString("en-GB", {
@@ -116,7 +117,7 @@ export default function ReviewCard({
               day: "2-digit",
             })
             .replace(/\//g, ".")}
-        </p>
+        </time>
         {review.user.username === username && (
           <Button
             onClick={() => handleDeleteReview(review.id)}

@@ -26,7 +26,10 @@ export default function ActorCard({ actor }: ActorCardProps) {
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground">{actor.Country.name}</p>
-          <p className="text-sm text-muted-foreground">
+          <time
+            dateTime={new Date(actor.birthdate).toISOString()}
+            className="text-sm text-muted-foreground"
+          >
             Born:{" "}
             {new Date(actor.birthdate)
               .toLocaleDateString("en-GB", {
@@ -35,7 +38,7 @@ export default function ActorCard({ actor }: ActorCardProps) {
                 day: "2-digit",
               })
               .replace(/\//g, ".")}
-          </p>
+          </time>
         </CardContent>
       </Card>
     </Link>

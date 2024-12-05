@@ -95,14 +95,14 @@ export default function SearchBar() {
         >
           {/* Loading State */}
           {(moviesLoading || actorsLoading) && (
-            <div className="p-4 text-center ">Loading...</div>
+            <p className="p-4 text-center ">Loading...</p>
           )}
 
           {/* Error State */}
           {(moviesError || actorsError) && (
-            <div className="p-4 text-center text-destructive">
+            <p className="p-4 text-center text-destructive">
               An error occurred while fetching results.
-            </div>
+            </p>
           )}
 
           {/* No Results */}
@@ -112,7 +112,7 @@ export default function SearchBar() {
             !actorsError &&
             movies.length === 0 &&
             actors.length === 0 && (
-              <div className="p-4 text-center">No results found.</div>
+              <p className="p-4 text-center">No results found.</p>
             )}
 
           {/* Content Container */}
