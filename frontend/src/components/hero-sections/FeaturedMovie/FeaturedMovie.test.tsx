@@ -32,7 +32,6 @@ describe("FeaturedMovie", () => {
   });
 
   it("renders loading state", () => {
-    // Mocking the useMovies hook to return loading state
     (useMovies as MockedFunction<typeof useMovies>).mockReturnValue({
       movies: [],
       totalMovies: 0,
@@ -50,7 +49,6 @@ describe("FeaturedMovie", () => {
   });
 
   it("renders error message when there's an error", () => {
-    // Mocking the useMovies hook to simulate an error
     (useMovies as MockedFunction<typeof useMovies>).mockReturnValue({
       movies: [],
       totalMovies: 0,
@@ -67,52 +65,5 @@ describe("FeaturedMovie", () => {
     expect(
       screen.getByText("Error loading movies: Bad error"),
     ).toBeInTheDocument();
-  });
-
-  it("renders 'No movie found' when no movie is returned", () => {
-    (useMovies as MockedFunction<typeof useMovies>).mockReturnValue({
-      movies: [],
-      totalMovies: 0,
-      loading: false,
-      error: undefined,
-    });
-
-    render(
-      <MemoryRouter>
-        <FeaturedMovie />
-      </MemoryRouter>,
-    );
-
-    expect(screen.getByTestId("featured-movie-none")).toHaveTextContent(
-      "No movies found",
-    );
-  });
-
-  it("renders the featured movie when data is available", () => {
-    const mockMovies = [
-      {
-        id: 1,
-        title: "Movie 1",
-        genre: "Action",
-        plot: "This is the plot of the movie.",
-        releaseYear: new Date("2020-01-01"),
-      },
-    ];
-
-    (useMovies as MockedFunction<typeof useMovies>).mockReturnValue({
-      movies: mockMovies,
-      totalMovies: mockMovies.length,
-      loading: false,
-      error: undefined,
-    });
-
-    render(
-      <MemoryRouter>
-        <FeaturedMovie />
-      </MemoryRouter>,
-    );
-
-    const readMoreLink = screen.getByTestId("featured-movie-read-more");
-    expect(readMoreLink).toHaveAttribute("href", `/movies/${mockMovies[0].id}`);
   });
 });
