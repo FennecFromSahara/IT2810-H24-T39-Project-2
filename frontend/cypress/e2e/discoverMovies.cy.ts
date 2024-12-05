@@ -28,7 +28,10 @@ describe("Discover Movies E2E tests", () => {
     cy.get('[data-testid="search-input"]').should("be.visible");
 
     // Verify that the movie card list contains at least one movie card
-    cy.get('[data-testid="movie-card-list-element"]').should("have.length.greaterThan", 0);
+    cy.get('[data-testid="movie-card-list-element"]').should(
+      "have.length.greaterThan",
+      0,
+    );
   });
 
   // Test 2: Pagination

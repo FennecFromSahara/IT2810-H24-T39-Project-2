@@ -36,7 +36,9 @@ describe("Watchlist E2E tests", () => {
     cy.get('[data-testid="movie-details-add-watchlist"]').click();
 
     // Verify that the button text changes to "Remove from Watchlist"
-    cy.get('[data-testid="movie-details-remove-watchlist"]').should("be.visible");
+    cy.get('[data-testid="movie-details-remove-watchlist"]').should(
+      "be.visible",
+    );
   });
 
   // Test 3: Go to the watchlist page and remove a movie
@@ -48,7 +50,9 @@ describe("Watchlist E2E tests", () => {
     cy.get('[data-testid="watchlist-container"]').should("be.visible");
 
     // Click on the first movie in the watchlist
-    cy.get('[data-testid="watchlist-movie-card"]').contains("Spartacus").click();
+    cy.get('[data-testid="watchlist-movie-card"]')
+      .contains("Spartacus")
+      .click();
 
     // Click the "Remove from Watchlist" button
     cy.get('[data-testid="movie-details-remove-watchlist"]').click();
@@ -56,5 +60,5 @@ describe("Watchlist E2E tests", () => {
     // Verify that the movie is removed from the watchlist
     cy.visit("/#/watchlist");
     cy.get('[data-testid="watchlist-empty"]').should("be.visible");
-  })
+  });
 });

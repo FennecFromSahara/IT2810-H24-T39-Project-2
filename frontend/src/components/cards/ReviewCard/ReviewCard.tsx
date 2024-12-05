@@ -37,7 +37,7 @@ export default function ReviewCard({
   header,
   refetch,
   resetPage,
-}: MovieCardProps) {
+}: ReviewCardProps) {
   const { deleteReview } = useDeleteReview();
 
   const [error, setError] = useState<string | null>(null);
@@ -81,7 +81,9 @@ export default function ReviewCard({
             data-testid="movie-details-review-rating"
           >
             <Star className="w-4 h-4 mr-1 text-yellow-500 fill-current" />
-            {review.rating}/10
+            {
+              review.rating
+            }/10
           </span>
         </CardTitle>
       </CardHeader>

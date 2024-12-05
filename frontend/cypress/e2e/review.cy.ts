@@ -44,10 +44,10 @@ describe("Review E2E tests", () => {
     reviewRating = 8;
 
     // Fill in the rating
-    cy.get('[data-testid="movie-details-rating-input"]')
-      .should("be.visible")
-      .clear()
-      .type(reviewRating.toString());
+    cy.get('[data-testid="movie-details-rating-input"]').should("be.visible");
+
+    // click star
+    cy.get(`[data-testid="movie-details-review-star-${reviewRating}"]`).click();
 
     // Fill in the review text
     cy.get('[data-testid="movie-details-review-textarea"]')

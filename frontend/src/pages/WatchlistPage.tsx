@@ -63,7 +63,10 @@ export default function WatchlistPage() {
 
   if (totalMovies == 0) {
     return (
-      <div className="flex flex-col items-center justify-center mt-20" data-testid="watchlist-empty">
+      <div
+        className="flex flex-col items-center justify-center mt-20"
+        data-testid="watchlist-empty"
+      >
         <h1 className="text-4xl text-center m-10 mx-auto">Watchlist</h1>
         <span>
           Your watchlist is empty. Visit the{" "}
@@ -82,7 +85,10 @@ export default function WatchlistPage() {
         Watchlist ({totalMovies})
       </h1>
 
-      <ul className="flex flex-wrap gap-4 py-4 px-2 justify-center" data-testid="watchlist-container">
+      <ul
+        className="flex flex-wrap gap-4 py-4 px-2 justify-center"
+        data-testid="watchlist-container"
+      >
         {movies &&
           movies.map((movie: Movie) => (
             <li

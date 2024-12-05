@@ -98,7 +98,10 @@ export default function ActorDetails() {
           />
           <div className="mt-6 md:mt-0 md:w-2/3">
             {/* Actor Name */}
-            <h1 className="text-4xl font-semibold mb-12" data-testid="actor-details-name">
+            <h1
+              className="text-4xl font-semibold mb-12"
+              data-testid="actor-details-name"
+            >
               {actor.fullname}
             </h1>
             {/* Biography Heading */}

@@ -320,7 +320,7 @@ export default function MovieDetails() {
                     control={form.control}
                     name="rating"
                     render={({ field }) => (
-                      <FormItem>
+                      <FormItem data-testid="movie-details-rating-input">
                         <FormLabel htmlFor="rating">Rating</FormLabel>
                         <FormControl>
                           <div className="flex items-center space-x-1">
@@ -333,6 +333,7 @@ export default function MovieDetails() {
                                 <Star
                                   key={starValue}
                                   size={24}
+                                  data-testid={`movie-details-review-star-${starValue}`}
                                   className={`cursor-pointer fill-current transition-all ${isFilled ? "text-yellow-500" : "text-gray-400"}`}
                                   onClick={() =>
                                     form.setValue("rating", starValue)
