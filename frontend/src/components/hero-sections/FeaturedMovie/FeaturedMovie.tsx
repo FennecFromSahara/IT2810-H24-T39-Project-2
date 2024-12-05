@@ -70,8 +70,8 @@ export default function FeaturedMovie() {
             </CarouselContent>
 
             {/* Carousel Navigation */}
-            <CarouselPrevious />
-            <CarouselNext />
+            <CarouselPrevious className="hidden md:flex" />
+            <CarouselNext className="hidden md:flex" />
           </Carousel>
         </div>
       )}
