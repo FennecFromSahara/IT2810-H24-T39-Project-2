@@ -7,7 +7,6 @@ Link to backend: http://it2810-39.idi.ntnu.no:3001/graphql
 
 IMDB++ is a website designed for making it easier to find new movies and actors. It also meant to provide a platform for a community of users that can share their opinions and reviews on movies. 
 
-## Navigation
 - [Features](#features)
 - [Sustainability](#sustainability)
 - [Accessibility](#accessibility)
