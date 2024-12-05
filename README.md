@@ -124,6 +124,7 @@ We used Cypress for end-to-end testing to validate complete user flows, such as 
 - Styling - TailwindCSS
 - Testing - Vitest, Cypress
 - GraphQL - Apollo
+- Components - shadcn UI
 
 IMDB++ is made in react with typescript. Apollo is used to handle the graphql queries, and zustand is used for global state management. TailwindCSS is used for styling.
 
