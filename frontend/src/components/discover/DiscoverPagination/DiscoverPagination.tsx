@@ -39,19 +39,12 @@ export default function DiscoverPagination({
   const { prevPage, nextPage, setPage } = setPagination;
   const { currentPage } = pageState;
 
-  // Function to scroll to the top of the page
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   const handlePrevPage = () => {
     prevPage();
-    scrollToTop();
   };
 
   const handleNextPage = () => {
     nextPage();
-    scrollToTop();
   };
 
   // Generate visible pages
@@ -109,7 +102,6 @@ export default function DiscoverPagination({
                 onClick={() => {
                   if (page !== currentPage) {
                     setPage(page);
-                    scrollToTop();
                   }
                 }}
                 isActive={page === currentPage}
