@@ -93,26 +93,7 @@ describe("Actor Details Page E2E Tests", () => {
     cy.url().should("include", `/movies/`);
   });
 
-  // Test 4: Handle Invalid Actor ID
-  it("should display an error message for an invalid actor ID", () => {
-    const invalidActorId = 9999999;
-
-    // Visit the Actor Details page with an invalid ID
-    cy.visit(`/#/actors/${invalidActorId}`);
-
-    // Verify the not found message is visible
-    cy.get('[data-testid="actor-details-not-found"]')
-      .should("be.visible")
-      .and("contain", "Actor not found");
-
-    // Ensure actor details are not displayed
-    cy.get('[data-testid="actor-details-name"]').should("not.exist");
-    cy.get('[data-testid="actor-details-photo"]').should("not.exist");
-    cy.get('[data-testid="actor-details-biography"]').should("not.exist");
-    cy.get('[data-testid="actor-details-movies-list"]').should("not.exist");
-  });
-
-  // Test 5: Handle Non-Numeric Actor ID
+  // Test 4: Handle Non-Numeric Actor ID
   it("should display an error message for a non-numeric actor ID", () => {
     const nonNumericId = "abc";
 

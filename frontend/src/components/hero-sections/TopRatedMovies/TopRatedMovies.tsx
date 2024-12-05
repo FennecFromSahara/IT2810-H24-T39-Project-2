@@ -40,7 +40,7 @@ export default function TopRatedMovies({ genre }: TopRatedMoviesProps) {
         </p>
       )}
 
-      <Carousel className="w-full" opts={{ slidesToScroll: "auto" }}>
+      <Carousel className="w-full" opts={{ slidesToScroll: "auto" }} data-testid="top-rated-movies-list">
         <CarouselContent className="-ml-2">
           {movies.map((movie) => (
             <CarouselItem

@@ -1,5 +1,4 @@
 import { Link, useParams } from "react-router-dom";
-import Hero from "@/components/layout/Hero";
 import { Calendar, Star, Loader2 } from "lucide-react";
 import { useActor } from "@/hooks/useActor";
 
@@ -87,12 +86,6 @@ export default function ActorDetails() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <Hero
-        backgroundImage={actor.imageurl || "/path/to/default-image.jpg"}
-        className="h-[50vh] bg-contain"
-      />
-
       {/* Main Content Section */}
       <div className="container mx-auto px-4 py-8">
         <div className="flex flex-col md:flex-row md:space-x-8">
@@ -104,6 +97,10 @@ export default function ActorDetails() {
             data-testid="actor-details-photo"
           />
           <div className="mt-6 md:mt-0 md:w-2/3">
+            {/* Actor Name */}
+            <h1 className="text-4xl font-semibold mb-12" data-testid="actor-details-name">
+              {actor.fullname}
+            </h1>
             {/* Biography Heading */}
             <h2
               className="text-2xl font-semibold mb-4"

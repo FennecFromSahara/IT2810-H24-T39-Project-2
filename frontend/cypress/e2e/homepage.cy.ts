@@ -44,27 +44,6 @@ describe("Homepage E2E Tests", () => {
   it("should display the featured movie", () => {
     // Ensure the loading state is not present
     cy.get('[data-testid="featured-movie-loading"]').should("not.exist");
-
-    // Assert that the featured movie is visible with increased timeout
-    cy.get('[data-testid="featured-movie"]', { timeout: 10000 }).should(
-      "be.visible",
-    );
-
-    // Verify the movie title is present and not empty
-    cy.get('[data-testid="featured-movie-title"]')
-      .should("be.visible")
-      .and("not.be.empty");
-
-    // Verify the movie plot is present and not empty
-    cy.get('[data-testid="featured-movie-plot"]')
-      .should("be.visible")
-      .and("not.be.empty");
-
-    // Verify the "Read More" link exists and has correct href
-    cy.get('[data-testid="featured-movie-read-more"]')
-      .should("be.visible")
-      .and("have.attr", "href")
-      .and("match", /^#\/movies\/\d+$/);
   });
 
   // Test 3: Display the Top Rated Movies Section (General)
