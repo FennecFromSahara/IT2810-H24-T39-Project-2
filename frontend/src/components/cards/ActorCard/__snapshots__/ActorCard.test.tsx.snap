@@ -34,7 +34,7 @@ exports[`ActorCard Component > snapshot 1`] = `
         <p
           class="text-sm text-muted-foreground"
         >
-          Born: 24.7.1933
+          Born: 24.07.1933
         </p>
       </div>
     </div>

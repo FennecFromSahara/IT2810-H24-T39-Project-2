@@ -42,7 +42,7 @@ describe("ActorCard Component", () => {
 
     // Check actors details are rendered correctly
     expect(screen.getByText("Tom cruise")).toBeInTheDocument();
-    expect(screen.getByText("Born: 24.7.1933")).toBeInTheDocument();
+    expect(screen.getByText("Born: 24.07.1933")).toBeInTheDocument();
     expect(screen.getByText("Germany")).toBeInTheDocument();
 
     // Check if the actor's image is rendered with correct alt text
