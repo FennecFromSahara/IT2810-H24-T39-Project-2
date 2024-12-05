@@ -1,5 +1,8 @@
 /// <reference types="cypress" />
 
+
+/* eslint-disable @typescript-eslint/no-namespace */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 declare namespace Cypress {
   interface Chainable<Subject = any> {
     /**
