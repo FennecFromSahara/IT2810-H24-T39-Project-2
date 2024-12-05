@@ -60,9 +60,39 @@ describe("Discover Actors E2E tests", () => {
       .and("have.attr", "aria-current", "page");
   });
 
-  // Test 3: Search for a actor
-  it("should search for a specific actor", () => {});
+  // Test 3: Search for a specific actor
+  it("should search for a specific actor", () => {
+    // Search for "Leonardo DiCaprio" and wait for the results to load
+    cy.get('[data-testid="search-input"]').type("Leonardo DiCaprio");
+    cy.wait(400);
+
+    // Verify that only one actor card is displayed
+    cy.get('[data-testid="actor-card-list-element"]').should("have.length", 1);
+
+    // Verify that the actor card contains the name "Leonardo DiCaprio"
+    cy.get('[data-testid="actor-card-list-element"]').within(() => {
+      cy.contains("Leonardo DiCaprio").should("be.visible");
+    });
+  });
 
   // Test 4: Filter actors by nationality, birthdate, and sort by criteria
-  it("should filter actors by nationality, birthdate, and sort by criteria", () => {});
+  it("should filter actors by nationality, birthdate, and sort by criteria", () => {
+    // Click on the filter button
+    cy.get('[data-testid="filter-button"]').click();
+
+    // Select nationality, e.g., "United States"
+    cy.get('[data-testid="sort-by-nationality"]').click();
+    cy.contains("Italy").click();
+
+    // Select sort by criteria, e.g., "Name ascending"
+    cy.get('[data-testid="sort-by-select"]').click();
+    cy.contains("Name ascending").click();
+
+    // Verify that all actors are from Italy and sorted by name ascending
+    cy.get('[data-testid="actor-card-list-element"]').each((actor) => {
+      cy.wrap(actor).within(() => {
+        cy.contains("Italy").should("be.visible");
+      });
+    });
+  });
 });

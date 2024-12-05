@@ -119,7 +119,10 @@ export default function ActorSearchOptions() {
               resetPage();
             }}
           >
-            <SelectTrigger className="w-full mt-2">
+            <SelectTrigger
+              className="w-full mt-2"
+              data-testid="sort-by-nationality"
+            >
               <SelectValue placeholder="Any" />
             </SelectTrigger>
             <SelectContent>
@@ -151,7 +154,7 @@ export default function ActorSearchOptions() {
             resetPage();
           }}
         >
-          <SelectTrigger className="w-full mt-2">
+          <SelectTrigger className="w-full mt-2" data-testid="sort-by-select">
             <SelectValue placeholder="None" />
           </SelectTrigger>
           <SelectContent>

@@ -44,7 +44,7 @@ export default function DiscoverActorsPage() {
       <div className="flex m-4 gap-2 justify-center">
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline">
+            <Button variant="outline" data-testid="filter-button">
               <SlidersHorizontal /> Filters
             </Button>
           </SheetTrigger>
@@ -65,6 +65,7 @@ export default function DiscoverActorsPage() {
           className="w-1/2"
           onChange={(e) => setNameInput(e.currentTarget.value)}
           value={nameInput}
+          data-testid="search-input"
         />
       </div>
 
