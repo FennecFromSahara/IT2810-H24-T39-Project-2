@@ -26,7 +26,12 @@ describe("Homepage E2E Tests", () => {
     // Check for the presence of the footer
     cy.get('[data-testid="footer"]').should("be.visible");
 
-    // Optionally, verify specific navbar links
+    // Verify the footer text
+    cy.get('[data-testid="footer"]').within(() => {
+      cy.contains("© 2024 IMDB++ All rights reserved.").should("be.visible");
+    });
+
+    // Verify specific navbar links
     cy.get('[data-testid="navbar"]').within(() => {
       cy.contains("Discover").should("be.visible");
       cy.contains("Actors").should("be.visible");
@@ -34,10 +39,11 @@ describe("Homepage E2E Tests", () => {
       cy.contains("Profile").should("be.visible");
     });
 
-    // Optionally, verify specific footer content
-    cy.get('[data-testid="footer"]').within(() => {
-      cy.contains("© 2024 IMDB++ All rights reserved.").should("be.visible");
-    });
+    // Test the search bar
+    cy.get('[data-testid="navbar-search-input"]').type("inters");
+    cy.wait(400);
+    cy.get('[data-testid="navbar-search-movie-result"]').should("be.visible").contains("Interstellar");
+    cy.get('[data-testid="navbar-search-actor-result"]').should("be.visible").contains("Shelley Winters");
   });
 
   // Test 2: Display Featured Movie

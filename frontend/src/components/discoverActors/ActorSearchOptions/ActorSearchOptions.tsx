@@ -173,7 +173,7 @@ export default function ActorSearchOptions() {
         </Select>
       </div>
       {/* Reset button */}
-      <Button className="m-5 gap-3 w-[100px] mx-auto" onClick={handleReset}>
+      <Button className="m-5 gap-3 w-[100px] mx-auto" onClick={handleReset} data-testid="reset-filter">
         Reset
         <RotateCcw size={20} />
       </Button>

@@ -75,7 +75,7 @@ describe("Discover Actors E2E tests", () => {
     });
   });
 
-  // Test 4: Filter actors by nationality, birthdate, and sort by criteria
+  // Test 4: Filter actors by nationality and birthdate
   it("should filter actors by nationality, birthdate, and sort by criteria", () => {
     // Click on the filter button
     cy.get('[data-testid="filter-button"]').click();
@@ -94,5 +94,11 @@ describe("Discover Actors E2E tests", () => {
         cy.contains("Italy").should("be.visible");
       });
     });
+    cy.get('[data-testid="actor-card-list-element"]').first().within(() => {
+      cy.contains("Alan Rickman").should("be.visible");
+    });
+
+    // Reset the filters
+    cy.get('[data-testid="reset-filter"]').click();
   });
 });

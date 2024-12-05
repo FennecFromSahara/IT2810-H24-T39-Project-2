@@ -135,7 +135,7 @@ export default function Navbar() {
         } lg:hidden bg-background relative border-t`}
       >
         <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
-          <SearchBar />
+          <SearchBar testid="navbar-mobile-search-bar" />
           {/* Mobile Navigation */}
           <Link to="discover" className="hover:text-muted-foreground">
             Discover
