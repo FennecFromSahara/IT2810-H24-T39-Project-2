@@ -55,7 +55,7 @@ export default function FeaturedMovie() {
 
       {/* Carousel with Featured Movies */}
       {!loading && !error && movies && movies.length > 0 && (
-        <div className="relative mx-4 md:mx-16">
+        <div className="relative mx-4 mx-16">
           <Carousel
             plugins={[autoplay.current]}
             opts={{ loop: true }}
@@ -70,8 +70,8 @@ export default function FeaturedMovie() {
             </CarouselContent>
 
             {/* Carousel Navigation */}
-            <CarouselPrevious className="hidden md:flex" />
-            <CarouselNext className="hidden md:flex" />
+            <CarouselPrevious />
+            <CarouselNext />
           </Carousel>
         </div>
       )}
