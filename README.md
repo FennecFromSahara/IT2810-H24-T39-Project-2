@@ -89,13 +89,23 @@ The website will be available at [localhost:5173](http://localhost:5173)
 
 To build frontend, run `npm run build`
 
+
 ## Backend
 **If you want to run the backend locally**
 1. From the root, navigate to the `backend`-folder
-2. If you want to run the backend locally, you need to have your own postgresql database. You can use the script in the `database` folder to populate it with data. Then:
-- Create a file named `.env` in the root of the `backend`-folder with values for `DATABASE_URL`, `JWT_SECRET` and `GOOGLE_CLIENT_ID`:
+2. If you want to run the backend locally, with your own postgres database, you can use the script in the `database` folder to populate it with data. Then:
+- Create a file named `.env` in the root of the `backend`-folder with the following variables:
 ```
 # Example
+PORT=3001
+
+# DB connection
+DB_USER=<...>
+DB_HOST=<...>
+DB_NAME=<...>
+DB_PASS=<...>
+DB_PORT=<...>
+
 DATABASE_URL="postgresql://<username>:<password>@<host>/<database>?schema=public"
 JWT_SECRET="<your-own-jwt-secret>"
 GOOGLE_CLIENT_ID="<your-own-clientid>"
