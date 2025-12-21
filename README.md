@@ -1,6 +1,6 @@
 # Context
 
-This repository contains a group project developed as part of a course at the Norwegian University of Science and Technology (NTNU).
+This repository contains a group project developed as part of the course IT2810 Web Development at NTNU.
 
 ## Deployment status
 
