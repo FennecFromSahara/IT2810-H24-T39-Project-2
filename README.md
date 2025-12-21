@@ -1,13 +1,16 @@
+# Context
+
+This repository contains a group project developed as part of a course at the Norwegian University of Science and Technology (NTNU).
+
+## Deployment status
+
+The project was originally deployed using NTNU course infrastructure. Those deployments are no longer running.
+
+The application can still be run locally by following the setup instructions below.
+
 # IMDB++
 
 IMDB++ is a website designed for making it easier to find new movies and actors. It also meant to provide a platform for a community of users that can share their opinions and reviews on movies.
-
-# Deployment status
-
-This project was originally deployed using NTNU course infrastructure.
-Those deployments are no longer running.
-
-The application can still be run locally by following the setup instructions below.
 
 - [Features](#features)
 - [Sustainability](#sustainability)
